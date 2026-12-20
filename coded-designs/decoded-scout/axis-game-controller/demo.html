@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Axis / 02 Hardware Teardown — Decoded Scout Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #121213;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.ax_page { position: relative; width: 100%; background: #121213; color: #f5f5f4; }
+.ax_nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 36px; font-size: 0.78rem;
+}
+.ax_brand { font-weight: 600; letter-spacing: -0.01em; }
+.ax_links { display: flex; gap: 28px; }
+.ax_links button, .ax_close_btn {
+  appearance: none; border: 0; background: transparent; color: rgba(245,245,244,0.72);
+  font-size: 0.76rem; cursor: pointer; transition: color 0.2s;
+}
+.ax_links button:hover, .ax_close_btn:hover { color: #ffffff; }
+
+.ax_stage { position: relative; height: 520vh; }
+.ax_sticky { position: sticky; top: 0; width: 100vw; height: 100vh; overflow: hidden; }
+.ax_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ax_hud {
+  position: absolute; left: 36px; right: 36px; bottom: 28px; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+}
+.ax_toggle_btn {
+  pointer-events: auto; appearance: none; border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(18,18,20,0.62); backdrop-filter: blur(14px);
+  color: #ffffff; font-size: 0.76rem; font-weight: 500;
+  padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: background 0.2s, border-color 0.2s;
+}
+.ax_toggle_btn.is-assembled { background: #c92228; border-color: #c92228; }
+.ax_spec { font-size: 0.78rem; color: rgba(245,245,244,0.68); }
+
+</style>
+</head>
+<body>
+
+<div class="ax_page" data-anm-axis-controller>
+  <header class="ax_nav">
+    <div class="ax_brand">Axis / 02</div>
+    <nav class="ax_links">
+      <button type="button" data-anm-ax-jump="0.34">Button</button>
+      <button type="button" data-anm-ax-jump="0.54">Circuit</button>
+      <button type="button" data-anm-ax-jump="0.96">Controller</button>
+    </nav>
+    <button class="ax_close_btn" type="button" data-anm-ax-jump="0">See it close</button>
+  </header>
+
+  <section class="ax_stage" data-anm-ax-stage>
+    <div class="ax_sticky">
+      <canvas class="ax_canvas" data-anm-ax-canvas></canvas>
+      <div class="ax_hud">
+        <button class="ax_toggle_btn" type="button" data-anm-ax-toggle>Put it together</button>
+        <div class="ax_spec">Eleven parts, four screws, no glue.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="../../../vendor/gsap.min.js"></script>
+<script src="../../../vendor/ScrollTrigger.min.js"></script>
+<script src="../../../vendor/demo-assets.js"></script>
+<script src="../../../vendor/scout-assets.js"></script>
+<script src="./frames-data.js"></script>
+<script src="./axis-game-controller.js"></script>
+</body>
+</html>

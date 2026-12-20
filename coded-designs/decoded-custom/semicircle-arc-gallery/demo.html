@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semicircle Arc Gallery</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #090909; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="semicircle-arc-gallery.css" />
+</head>
+<body>
+<div class="sag_page" data-anm-semicircle-arc>
+  <section class="sag_intro"><p>Scroll down</p></section>
+  <section class="sag_section" data-anm-sag-trigger>
+    <div class="sag_sticky">
+      <div class="sag_arc" data-anm-sag-arc></div>
+      <div class="sag_center">
+        <h1>A different view.<br><span>With every scroll.</span></h1>
+      </div>
+    </div>
+  </section>
+  <section class="sag_outro"><p>This could be your next section</p></section>
+</div>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="semicircle-arc-gallery.js"></script>
+</body>
+</html>

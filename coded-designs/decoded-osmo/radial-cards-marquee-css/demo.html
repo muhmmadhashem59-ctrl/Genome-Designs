@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radial Cards Marquee</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dedede; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="radial-cards-marquee-css.css" />
+</head>
+<body>
+<section class="rcm_section" data-anm-radial-marquee>
+  <header class="rcm_header">
+    <h1 class="rcm_title">Radial Marquee</h1>
+  </header>
+
+  <div class="rcm_wheel_stage" data-anm-rcm-stage>
+    <div class="rcm_orbit_ring" aria-hidden="true"></div>
+    <div class="rcm_wheel" data-anm-rcm-wheel></div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="radial-cards-marquee-css.js"></script>
+</body>
+</html>

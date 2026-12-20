@@ -1,0 +1,11 @@
+/* Glass Lens Zoom (glass-lens-zoom) — Decoded from references/osmo/osmo-glass-lens-zoom-1440x900.mp4 | GSAP + Webflow Compatible */
+
+.glz_section { height: 100vh; width: 100vw; background: radial-gradient(circle at 50% 40%, #efe7df, #ddd1c4); display: grid; place-items: center; }
+.glz_frame { position: relative; width: min(980px, 86vw); aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(34,20,10,0.22); cursor: none; }
+.glz_canvas { width: 100%; height: 100%; display: block; }
+.glz_hint {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  padding: 6px 14px; border-radius: 999px; pointer-events: none;
+  background: rgba(18,16,14,0.42); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.88); font-size: 0.74rem; letter-spacing: 0.02em;
+}

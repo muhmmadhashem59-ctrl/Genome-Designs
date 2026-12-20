@@ -1,0 +1,16 @@
+/* Semicircle Arc Gallery (semicircle-arc-gallery) — Decoded from references/custom/d1e44547f6f2cc235bc4de7539ac6622f370c5e204c87cdeb038b929146b0f7d.mp4 | GSAP + Webflow Compatible */
+
+.sag_page { background: #090909; color: #f4f2ee; }
+.sag_intro, .sag_outro { height: 70vh; display: grid; place-items: center; color: rgba(244,242,238,0.68); font-size: 0.92rem; }
+.sag_section { position: relative; min-height: 440vh; }
+.sag_sticky { position: sticky; top: 0; height: 100vh; width: 100vw; overflow: hidden; display: grid; place-items: center; }
+.sag_arc { position: absolute; inset: 0; pointer-events: none; }
+.sag_card {
+  position: absolute; left: 50%; top: 76%; width: 146px; height: 146px; border-radius: 14px;
+  overflow: hidden; background: #181818; border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.65); will-change: transform, opacity;
+}
+.sag_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sag_center { position: relative; z-index: 10; text-align: center; margin-top: 12vh; pointer-events: none; }
+.sag_center h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.15; }
+.sag_center h1 span { color: rgba(244,242,238,0.52); }

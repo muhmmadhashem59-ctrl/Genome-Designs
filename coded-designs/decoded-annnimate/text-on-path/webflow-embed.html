@@ -1,0 +1,50 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Text on Path (text-on-path)
+  1. Build the DOM structure from text-on-path.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<style>
+/* Text on Path (text-on-path) — Decoded from references/annnimate/annnimate-text-on-path.mp4 */
+
+.top_section { position: relative; min-height: 280vh; background: #f4f3ef; }
+.top_sticky { position: sticky; top: 0; height: 100vh; width: 100%; display: grid; place-items: center; overflow: hidden; }
+.top_svg { width: 100%; height: auto; overflow: visible; }
+.top_text { font-family: 'Georgia', serif; font-size: 32px; fill: #181816; letter-spacing: 0.01em; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Text on Path (text-on-path) — Decoded from references/annnimate/annnimate-text-on-path.mp4 */
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+  function initTextOnPath(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-text-on-path]');
+    if (!sec) return null;
+    const tp = sec.querySelector('[data-anm-tp-el]');
+    const fullText = tp.textContent.trim();
+
+    function update(p) {
+      const len = Math.max(18, Math.round((0.28 + p * 0.72) * fullText.length));
+      tp.textContent = fullText.slice(0, len);
+      tp.setAttribute('startOffset', `${((1 - p) * 4).toFixed(2)}%`);
+    }
+    update(0.65);
+
+    const st = typeof ScrollTrigger !== 'undefined' ? ScrollTrigger.create({
+      trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: (self) => update(self.progress),
+    }) : null;
+    global.__setDemoState = (v) => update(parseFloat(v) || 0.65);
+    return { destroy: () => st && st.kill() };
+  }
+  global.initTextOnPath = initTextOnPath;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initTextOnPath(document));
+  else initTextOnPath(document);
+})(window);
+});
+</script>

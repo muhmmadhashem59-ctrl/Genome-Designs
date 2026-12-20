@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concave Card Carousel</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0c0c0b;
+      color: #f5f4f0;
+      font-family: 'Georgia', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./concave-card-carousel.css" />
+</head>
+<body>
+  <section class="ccc_section" data-anm-concave-carousel>
+  <header class="ccc_header">
+    <h2>Everything in one place</h2>
+    <p>Stories, services and spaces, side by side.</p>
+  </header>
+  <div class="ccc_viewport">
+    <div class="ccc_stage" data-anm-ccc-stage>
+      <article class="ccc_card ccc_photo"><img data-demo-art="3" data-demo-style="architecture" alt="Story"><div class="ccc_overlay"><h3>Every project has a story</h3><p>Share the people and craft behind the work.</p></div></article>
+      <article class="ccc_card" style="background:#173d2c;color:#e8f5ee"><div class="ccc_solid"><h3>Share what you stand for</h3><p>Turn core values into a clear visual narrative.</p></div></article>
+      <article class="ccc_card ccc_photo"><img data-demo-art="2" data-demo-style="architecture" alt="Focus"><div class="ccc_overlay"><h3>Your work, in focus</h3><p>Give every detail the space it deserves.</p></div></article>
+      <article class="ccc_card" style="background:#c5f0cf;color:#0e2618"><div class="ccc_solid"><h3>Services, made simple</h3><p>Help visitors find the right path in seconds.</p></div></article>
+      <article class="ccc_card ccc_photo"><img data-demo-art="5" data-demo-style="architecture" alt="Places"><div class="ccc_overlay"><h3>Places worth discovering</h3><p>Curated spots worth lingering over.</p></div></article>
+      <article class="ccc_card" style="background:#dfb0f7;color:#1d0d29"><div class="ccc_solid"><h3>A collection worth exploring</h3><p>Bring archives and launches together.</p></div></article>
+    </div>
+  </div>
+  <div class="ccc_controls">
+    <button class="ccc_btn" data-anm-ccc-prev aria-label="Previous">‹</button>
+    <button class="ccc_btn" data-anm-ccc-next aria-label="Next">›</button>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/CustomEase.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./concave-card-carousel.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

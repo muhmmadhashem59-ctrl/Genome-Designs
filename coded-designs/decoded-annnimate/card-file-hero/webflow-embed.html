@@ -1,0 +1,188 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Card File Hero (card-file-hero) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.cfh_section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d0d0d;
+  color: #f3f2ee;
+  user-select: none;
+}
+.cfh_nav {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 34px;
+  font-size: 0.78rem;
+}
+.cfh_brand { font-weight: 700; font-size: 0.94rem; letter-spacing: -0.02em; }
+.cfh_nav_links { display: flex; gap: 26px; color: rgba(243,242,238,0.68); }
+.cfh_nav_links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.cfh_nav_links a:hover { color: #ffffff; }
+.cfh_bag { color: rgba(243,242,238,0.72); }
+
+.cfh_hero_top {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 24px 34px 0;
+  gap: 32px;
+  pointer-events: none;
+}
+.cfh_title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 5.8vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: #f4f3ef;
+}
+.cfh_sub {
+  margin: 0 6vw 10px 0;
+  max-width: 280px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(243,242,238,0.58);
+}
+.cfh_sub strong { color: #f4f3ef; font-weight: 600; }
+
+.cfh_deck {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.cfh_card {
+  position: absolute;
+  width: clamp(220px, 20vw, 290px);
+  height: clamp(340px, 46vh, 430px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #171719;
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: -12px 16px 42px rgba(0,0,0,0.65);
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+.cfh_card_tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: linear-gradient(180deg, rgba(28,28,31,0.96) 0%, rgba(18,18,21,0.92) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.72rem;
+}
+.cfh_card_tab strong { font-weight: 600; color: #f4f3ef; letter-spacing: -0.01em; }
+.cfh_card_tab span { color: rgba(244,243,239,0.58); font-variant-numeric: tabular-nums; }
+.cfh_card_img {
+  width: 100%;
+  height: calc(100% - 37px);
+  object-fit: cover;
+  display: block;
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  var CLUBS = [
+    { name: 'Ridge riders', price: '€180' },
+    { name: 'Century club', price: '€130' },
+    { name: 'Snow line', price: '€160' },
+    { name: 'Foreshore', price: '€90' },
+    { name: 'Night criterium', price: '€120' },
+    { name: 'Dawn riders', price: '€110' },
+    { name: 'Downhill school', price: '€190' },
+    { name: 'Hut to hut', price: '€420' },
+    { name: 'Rally league', price: '€230' },
+    { name: 'Longboard club', price: '€200' },
+    { name: 'Fog line trail', price: '€170' },
+    { name: 'Coast salt swim', price: '€110' },
+    { name: 'Road club', price: '€140' },
+    { name: 'Court nights', price: '€160' },
+    { name: 'Meadow run', price: '€120' },
+    { name: 'Gravel camp', price: '€280' }
+  ];
+
+  function initCardFileHero(root) {
+    root = root || document.querySelector('[data-anm-card-file-hero]');
+    if (!root) return null;
+    var deck = root.querySelector('[data-anm-cfh-deck]');
+    var photos = (global.DemoAssets && global.DemoAssets.PHOTOS) ? Object.values(global.DemoAssets.PHOTOS) : [];
+
+    deck.innerHTML = '';
+    var cards = [];
+
+    CLUBS.forEach(function (club, i) {
+      var card = document.createElement('article');
+      card.className = 'cfh_card';
+      card.dataset.index = String(i);
+      var src = photos.length ? photos[i % photos.length] : '';
+      card.innerHTML =
+        '<div class="cfh_card_tab"><strong>' + club.name + '</strong><span>' + club.price + '</span></div>' +
+        '<img class="cfh_card_img" src="' + src + '" alt="' + club.name + '" />';
+      deck.appendChild(card);
+      cards.push(card);
+    });
+
+    function layout(activeIdx) {
+      var W = root.clientWidth || window.innerWidth;
+      var H = root.clientHeight || window.innerHeight;
+      var n = cards.length;
+      cards.forEach(function (card, i) {
+        var t = i / (n - 1);
+        var baseX = -18 + t * (W * 0.84);
+        var baseY = H * 0.34 + t * (H * 0.50);
+        var isActive = (i === activeIdx);
+        var liftY = isActive ? -H * 0.28 : 0;
+        var shiftX = (activeIdx >= 0 && i > activeIdx) ? 26 : 0;
+        var rot = -5.5 + t * 2.5 + (isActive ? 4.2 : 0);
+
+        card.style.zIndex = String(isActive ? 35 : (10 + i));
+        if (global.gsap) {
+          global.gsap.to(card, {
+            x: baseX + shiftX,
+            y: baseY + liftY,
+            rotation: rot,
+            scale: isActive ? 1.05 : 1,
+            duration: 0.48,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+        } else {
+          card.style.transform = 'translate3d(' + (baseX + shiftX) + 'px,' + (baseY + liftY) + 'px,0) rotate(' + rot + 'deg)';
+        }
+      });
+    }
+
+    cards.forEach(function (card, idx) {
+      card.addEventListener('pointerenter', function () { layout(idx); });
+      card.addEventListener('click', function () { layout(idx); });
+    });
+    deck.addEventListener('pointerleave', function () { layout(-1); });
+    window.addEventListener('resize', function () { layout(-1); });
+
+    // Initial diagonal cascade
+    layout(-1);
+    return { focus: layout };
+  }
+
+  global.initCardFileHero = initCardFileHero;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initCardFileHero(); });
+  } else {
+    initCardFileHero();
+  }
+})(window);
+});
+</script>

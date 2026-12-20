@@ -1,0 +1,10 @@
+/* Globe Gallery (globe-gallery) — Decoded from references/osmo/osmo-globe-gallery-1440x900.mp4 */
+
+.gg_section { height: 100vh; width: 100vw; background: #000; overflow: hidden; perspective: 1100px; display: grid; place-items: center; cursor: grab; user-select: none; }
+.gg_sphere { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.gg_tile {
+  position: absolute; width: 92px; height: 74px; margin: -37px 0 0 -46px;
+  border-radius: 4px; overflow: hidden; backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.gg_tile img { width: 100%; height: 100%; object-fit: cover; display: block; }

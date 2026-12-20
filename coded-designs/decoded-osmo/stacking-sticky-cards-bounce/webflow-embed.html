@@ -1,0 +1,65 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Stacking Sticky Cards Bounce (stacking-sticky-cards-bounce)
+  1. Build the DOM structure from stacking-sticky-cards-bounce.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<style>
+/* Stacking Sticky Cards Bounce (stacking-sticky-cards-bounce) — Decoded from references/osmo/osmo-stacking-sticky-cards-bounce-1440x900.mp4 */
+
+.ssc_section { position: relative; min-height: 320vh; background: #d8cfc4; }
+.ssc_sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; display: grid; place-items: center; }
+.ssc_card {
+  position: absolute; width: min(640px, 86vw); height: 360px; border-radius: 16px;
+  padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.16); will-change: transform;
+}
+.ssc_num { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+.ssc_card h2 { margin: 0; font-size: 2.1rem; font-weight: 600; line-height: 1.08; }
+.ssc_card ul { list-style: none; padding: 0; margin: 0; font-size: 0.82rem; opacity: 0.78; line-height: 1.5; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Stacking Sticky Cards Bounce (stacking-sticky-cards-bounce) — Decoded from references/osmo/osmo-stacking-sticky-cards-bounce-1440x900.mp4 */
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+  function initStackingStickyCardsBounce(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-bounce-stack]');
+    if (!sec) return null;
+    const cards = Array.from(sec.querySelectorAll('.ssc_card'));
+
+    function update(p) {
+      const vh = window.innerHeight || 800;
+      cards.forEach((card, i) => {
+        const enterStart = i * 0.28;
+        const enterP = Math.max(0, Math.min(1, (p - enterStart) / 0.32));
+        // Springy ease-out overshoot
+        const back = 1 + 1.15 * Math.pow(enterP - 1, 3) + 0.35 * Math.pow(enterP - 1, 2);
+        const y = (1 - Math.min(1.06, back)) * (vh * 0.85) + i * 24;
+        const behind = Math.max(0, (p - (enterStart + 0.32)) * 2.2);
+        const scale = Math.max(0.88, 1 - behind * 0.06);
+        const rot = (i % 2 === 0 ? -1 : 1) * (behind * 4.5 + (1 - enterP) * 6);
+        card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.zIndex = String(i + 1);
+      });
+    }
+    update(0.55);
+
+    const st = typeof ScrollTrigger !== 'undefined' ? ScrollTrigger.create({
+      trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: (self) => update(self.progress),
+    }) : null;
+    global.__setDemoState = (v) => update(parseFloat(v) || 0.55);
+    return { destroy: () => st && st.kill() };
+  }
+  global.initStackingStickyCardsBounce = initStackingStickyCardsBounce;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initStackingStickyCardsBounce(document));
+  else initStackingStickyCardsBounce(document);
+})(window);
+});
+</script>

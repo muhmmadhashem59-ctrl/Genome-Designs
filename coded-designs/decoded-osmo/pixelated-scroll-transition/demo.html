@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixelated Scroll Transition</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #c9cac8;
+      color: #141414;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./pixelated-scroll-transition.css" />
+</head>
+<body>
+  <section class="pst_section" data-anm-pixel-scroll>
+  <div class="pst_sticky">
+    <div class="pst_under">
+      <img data-demo-art="9" data-demo-style="portrait" data-demo-w="1440" data-demo-h="900" alt="Portrait">
+      <h2>Pixelated<br>Scroll<br>Transition</h2>
+    </div>
+    <div class="pst_grid" data-anm-pst-grid></div>
+    <div class="pst_over" data-anm-pst-over>
+      <h2>Also works as<br>reveal instead of<br>cover effect</h2>
+    </div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./pixelated-scroll-transition.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

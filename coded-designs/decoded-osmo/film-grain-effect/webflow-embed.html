@@ -1,0 +1,57 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Film Grain Effect (film-grain-effect)
+  1. Build the DOM structure from film-grain-effect.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+<style>
+/* Film Grain Effect (film-grain-effect) — Decoded from references/osmo/osmo-film-grain-effect-1440x900.mp4 */
+
+.fge_section { position: relative; height: 100vh; width: 100vw; overflow: hidden; display: grid; place-items: center; }
+.fge_bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 12% 35%, #d6c5b3 0%, rgba(45,22,12,0.92) 28%, #8f4720 68%, #4d220e 100%);
+  filter: blur(22px) scale(1.1);
+}
+.fge_grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; mix-blend-mode: overlay; pointer-events: none; }
+.fge_title { position: relative; z-index: 2; margin: 0; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 900; letter-spacing: -0.02em; color: #ff9438; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Film Grain Effect (film-grain-effect) — Decoded from references/osmo/osmo-film-grain-effect-1440x900.mp4 */
+'use strict';
+(function (global) {
+  function initFilmGrainEffect(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-film-grain]');
+    if (!sec) return null;
+    const canvas = sec.querySelector('[data-anm-fge-canvas]');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 256; canvas.height = 256;
+    const imgData = ctx.createImageData(256, 256);
+
+    let last = 0, raf = 0;
+    function renderGrain(now) {
+      if (now - last > 42) { // ~24fps authentic film grain cadence
+        last = now;
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = (Math.random() * 255) | 0;
+          d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+      raf = requestAnimationFrame(renderGrain);
+    }
+    raf = requestAnimationFrame(renderGrain);
+    return { destroy: () => cancelAnimationFrame(raf) };
+  }
+  global.initFilmGrainEffect = initFilmGrainEffect;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initFilmGrainEffect(document));
+  else initFilmGrainEffect(document);
+})(window);
+});
+</script>

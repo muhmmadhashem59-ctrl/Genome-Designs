@@ -1,0 +1,90 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Spiral Gallery (spiral-gallery) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.sg_section { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #0c0c0c; perspective: 1200px; cursor: grab; user-select: none; }
+.sg_section:active { cursor: grabbing; }
+.sg_scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.sg_card {
+  position: absolute; left: 50%; top: 50%; width: 136px; height: 96px; border-radius: 6px;
+  overflow: hidden; backface-visibility: visible; will-change: transform, opacity;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.08);
+}
+.sg_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sg_hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: rgba(255,255,255,0.42); letter-spacing: 0.04em; pointer-events: none; }
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  function initSpiralGallery(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-spiral-gallery]');
+    if (!sec) return null;
+    const scene = sec.querySelector('[data-anm-sg-scene]');
+    scene.innerHTML = '';
+
+    // 44 tightly packed cards forming ONE continuous, unbroken 3D helical ribbon
+    const TOTAL = 44;
+    const cards = Array.from({ length: TOTAL }, (_, i) => {
+      const el = document.createElement('div');
+      el.className = 'sg_card';
+      const src = global.DemoAssets ? global.DemoAssets.createArtDataURL(i, 420, 300, 'all') : '';
+      el.innerHTML = `<img src="${src}" alt="Helix ${i + 1}">`;
+      scene.appendChild(el);
+      return el;
+    });
+
+    let prog = 0, target = 0, dragging = false, ly = 0, lx = 0, raf = 0;
+    const radius = 215;
+    const turns = 4.2;
+    const totalH = 1120;
+
+    function render() {
+      if (!dragging) target += 0.0016;
+      prog += (target - prog) * 0.1;
+
+      cards.forEach((c, i) => {
+        // Continuous wrapped normalized position u in [0, 1)
+        const u = ((i / TOTAL) + prog % 1 + 1) % 1;
+        const ang = u * Math.PI * 2 * turns;
+        const y = (u - 0.5) * totalH;
+        const x = Math.sin(ang) * radius;
+        const z = Math.cos(ang) * radius;
+        const rotY = (ang * 180) / Math.PI;
+        const depth = (z + radius) / (2 * radius); // 0 back .. 1 front
+        const edgeFade = Math.min(1, Math.min(u, 1 - u) * 7.5);
+        const opacity = (0.28 + depth * 0.72) * edgeFade;
+
+        c.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg)`;
+        c.style.opacity = opacity.toFixed(3);
+        c.style.filter = depth < 0.35 ? `brightness(${(0.45 + depth).toFixed(2)}) blur(${((0.35 - depth) * 4).toFixed(1)}px)` : 'none';
+      });
+      raf = requestAnimationFrame(render);
+    }
+    raf = requestAnimationFrame(render);
+
+    const onDown = (e) => { dragging = true; lx = e.clientX; ly = e.clientY; };
+    const onMove = (e) => { if (!dragging) return; target += ((e.clientY - ly) * 0.0005 + (e.clientX - lx) * 0.0004); lx = e.clientX; ly = e.clientY; };
+    const onUp = () => { dragging = false; };
+    const onWheel = (e) => { target += e.deltaY * 0.00035; };
+    sec.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    sec.addEventListener('wheel', onWheel, { passive: true });
+
+    return {
+      destroy() {
+        cancelAnimationFrame(raf);
+        sec.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        sec.removeEventListener('wheel', onWheel);
+      }
+    };
+  }
+  global.initSpiralGallery = initSpiralGallery;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initSpiralGallery(document));
+  else initSpiralGallery(document);
+})(window);
+});
+</script>

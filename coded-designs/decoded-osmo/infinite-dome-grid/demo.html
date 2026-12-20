@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Dome Grid</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #070708; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="infinite-dome-grid.css" />
+</head>
+<body>
+<section class="idg_section" data-anm-dome-grid>
+  <div class="idg_stage" data-anm-idg-stage></div>
+  <div class="idg_cursor_dot" data-anm-idg-dot aria-hidden="true"></div>
+
+  <div class="idg_modal_backdrop" data-anm-idg-modal>
+    <div class="idg_modal_card">
+      <div class="idg_modal_media"><img data-anm-idg-mimg alt="Project"></div>
+      <div class="idg_modal_info">
+        <button class="idg_close" data-anm-idg-close type="button" aria-label="Close">×</button>
+        <h2 data-anm-idg-mtitle>Tropic</h2>
+        <p data-anm-idg-mdesc>An editorial story for a travel magazine, framed through the leaves of the places it visits.</p>
+        <span class="idg_mmeta" data-anm-idg-mmeta>Editorial, 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="infinite-dome-grid.js"></script>
+</body>
+</html>

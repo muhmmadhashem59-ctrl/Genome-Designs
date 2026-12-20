@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emberline Forge Analytics Hero — Decoded Scout Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #050505;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.eml_scene {
+  position: relative; width: 100vw; min-height: 100vh; overflow: hidden;
+  background: #050505; color: #f6f4f0; padding: 18px 36px 40px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.eml_ring_canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.eml_nav {
+  position: relative; z-index: 6; width: min(1160px, 100%);
+  display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem;
+}
+.eml_brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.88rem; }
+.eml_flame {
+  width: 14px; height: 14px; border-radius: 50% 50% 50% 2px;
+  background: linear-gradient(135deg, #ff9933, #e63b14); display: inline-block;
+}
+.eml_links { display: flex; gap: 24px; color: rgba(246,244,240,0.68); }
+.eml_links a, .eml_nav_right a { color: inherit; text-decoration: none; }
+.eml_nav_right { display: flex; align-items: center; gap: 16px; }
+.eml_btn_white {
+  appearance: none; border: 0; background: #ffffff; color: #0b0b0c;
+  font-size: 0.76rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+}
+.eml_btn_dark {
+  appearance: none; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
+  color: #ffffff; font-size: 0.76rem; font-weight: 500; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+}
+
+.eml_hero { position: relative; z-index: 6; text-align: center; margin: 38px 0 34px; }
+.eml_pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  font-size: 0.68rem; color: rgba(246,244,240,0.8); margin-bottom: 16px;
+}
+.eml_pill i { width: 6px; height: 6px; border-radius: 50%; background: #ff6b26; }
+.eml_title {
+  margin: 0 0 12px; font-size: clamp(2.4rem, 4.8vw, 4rem); font-weight: 600;
+  letter-spacing: -0.04em; line-height: 1.05;
+}
+.eml_sub { margin: 0 0 22px; font-size: 0.88rem; color: rgba(246,244,240,0.64); }
+.eml_ctas { display: flex; gap: 10px; justify-content: center; }
+
+.eml_dash_wrap {
+  position: relative; z-index: 6; width: min(980px, 92vw);
+  border-radius: 16px; overflow: hidden;
+  background: rgba(15, 16, 19, 0.94);
+  border: 1px solid rgba(255, 148, 76, 0.32);
+  box-shadow: 0 0 60px rgba(255, 92, 24, 0.24), 0 32px 80px rgba(0, 0, 0, 0.85);
+}
+.eml_dash_top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.7rem; color: rgba(246,244,240,0.58);
+}
+.eml_dots { display: flex; gap: 6px; }
+.eml_dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+.eml_dash_search {
+  padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08); font-size: 0.68rem;
+}
+.eml_dash_grid { display: grid; grid-template-columns: 165px 1fr; min-height: 330px; }
+.eml_sidebar {
+  padding: 16px 12px; border-right: 1px solid rgba(255,255,255,0.07);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.eml_side_logo { font-size: 0.78rem; font-weight: 600; padding: 0 8px 12px; }
+.eml_side_item {
+  color: rgba(246,244,240,0.58); text-decoration: none; font-size: 0.74rem;
+  padding: 7px 10px; border-radius: 8px;
+}
+.eml_side_item.is-active { background: rgba(255,107,38,0.14); color: #ff8c4a; font-weight: 600; }
+.eml_main { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.eml_main_head { display: flex; justify-content: space-between; align-items: center; }
+.eml_main_head strong { display: block; font-size: 0.96rem; }
+.eml_main_head span { font-size: 0.68rem; color: rgba(246,244,240,0.52); }
+.eml_new_btn {
+  appearance: none; border: 0; background: #ff5b1f; color: #fff;
+  font-size: 0.7rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+}
+.eml_kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.eml_kpi {
+  padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.eml_kpi span { display: block; font-size: 0.66rem; color: rgba(246,244,240,0.56); }
+.eml_kpi strong { display: block; font-size: 1.32rem; margin: 5px 0 3px; font-variant-numeric: tabular-nums; }
+.eml_kpi em { font-style: normal; font-size: 0.64rem; color: #56d48a; }
+.eml_kpi--ember {
+  background: linear-gradient(135deg, #ff6a1a 0%, #e04412 100%);
+  border-color: rgba(255,190,120,0.45); color: #fff;
+}
+.eml_kpi--ember span, .eml_kpi--ember em { color: rgba(255,255,255,0.86); }
+.eml_charts_row { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; }
+.eml_chart_box {
+  padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.eml_chart_head { display: flex; justify-content: space-between; font-size: 0.7rem; margin-bottom: 8px; color: rgba(246,244,240,0.68); }
+.eml_spark { width: 100%; height: 96px; display: block; }
+.eml_heat { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.eml_heat i { aspect-ratio: 1; border-radius: 3px; display: block; }
+
+</style>
+</head>
+<body>
+
+<section class="eml_scene" data-anm-emberline>
+  <canvas class="eml_ring_canvas" data-anm-eml-canvas></canvas>
+
+  <header class="eml_nav">
+    <div class="eml_brand"><span class="eml_flame"></span> Emberline</div>
+    <nav class="eml_links">
+      <a href="#product">Product</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#resources">Resources</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="eml_nav_right">
+      <a href="#signin">Sign In</a>
+      <button class="eml_btn_white" type="button">Try it free</button>
+    </div>
+  </header>
+
+  <div class="eml_hero">
+    <div class="eml_pill"><i></i> Live cohorts &middot; Emberline 2.4 &rarr;</div>
+    <h1 class="eml_title">Operational analytics,<br>forged in real time.</h1>
+    <p class="eml_sub">Revenue, retention and spend, streamed live from your product events.</p>
+    <div class="eml_ctas">
+      <button class="eml_btn_dark" type="button">Book a demo</button>
+      <button class="eml_btn_white" type="button">Try it free &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Interactive Dark Dashboard Frame -->
+  <div class="eml_dash_wrap" data-anm-eml-dash>
+    <div class="eml_dash_top">
+      <div class="eml_dots"><i></i><i></i><i></i></div>
+      <div class="eml_dash_crumb">Analytics / <b>Revenue</b></div>
+      <div class="eml_dash_search">Search metrics, cohorts, sql...</div>
+    </div>
+    <div class="eml_dash_grid">
+      <aside class="eml_sidebar">
+        <div class="eml_side_logo">Emberline</div>
+        <a class="eml_side_item" href="#ov">Overview</a>
+        <a class="eml_side_item" href="#rp">Reports</a>
+        <a class="eml_side_item is-active" href="#an">Analytics</a>
+        <a class="eml_side_item" href="#cu">Customers</a>
+        <a class="eml_side_item" href="#co">Cohorts</a>
+        <a class="eml_side_item" href="#ca">Campaigns</a>
+      </aside>
+      <div class="eml_main">
+        <div class="eml_main_head">
+          <div>
+            <strong>Revenue Overview</strong>
+            <span>Live stream from 214,820 active sessions</span>
+          </div>
+          <button class="eml_new_btn" type="button">+ New report</button>
+        </div>
+        <div class="eml_kpis">
+          <div class="eml_kpi">
+            <span>Net revenue</span>
+            <strong>$184,920</strong>
+            <em>+14.7% vs last month</em>
+          </div>
+          <div class="eml_kpi">
+            <span>Active accounts</span>
+            <strong>3,418</strong>
+            <em>+6.2% this week</em>
+          </div>
+          <div class="eml_kpi">
+            <span>Logo churn</span>
+            <strong>2.7%</strong>
+            <em>-0.4% improving</em>
+          </div>
+          <div class="eml_kpi eml_kpi--ember">
+            <span>AI Forecast</span>
+            <strong>$212.4k</strong>
+            <em>Projected 30d run rate</em>
+          </div>
+        </div>
+        <div class="eml_charts_row">
+          <div class="eml_chart_box">
+            <div class="eml_chart_head"><span>Revenue flow</span><b>$192.4k +18%</b></div>
+            <svg viewBox="0 0 360 110" class="eml_spark">
+              <defs>
+                <linearGradient id="emlArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff6b26" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ff6b26" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,92 C40,86 70,74 115,62 C160,50 195,56 240,34 C285,18 320,26 360,10 L360,110 L0,110 Z" fill="url(#emlArea)"/>
+              <path d="M0,92 C40,86 70,74 115,62 C160,50 195,56 240,34 C285,18 320,26 360,10" fill="none" stroke="#ff7a33" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="eml_chart_box">
+            <div class="eml_chart_head"><span>Event heat</span><b>Last 7 days</b></div>
+            <div class="eml_heat" data-anm-eml-heat></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../../../vendor/gsap.min.js"></script>
+<script src="../../../vendor/demo-assets.js"></script>
+<script src="../../../vendor/scout-assets.js"></script>
+<script src="./emberline-analytics-hero.js"></script>
+</body>
+</html>

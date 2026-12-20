@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sticky Steps Basic</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e8e8e8;
+      color: #141414;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./sticky-steps-basic.css" />
+</head>
+<body>
+  <section class="ssb_section" data-anm-sticky-steps>
+  <div class="ssb_left">
+    <article class="ssb_step is-active" data-step="0"><small>FEATURE A</small><h2>Sticky Steps</h2><p>In CSS, position: sticky is a hybrid positioning method that combines the behaviors of relative and fixed positioning.</p></article>
+    <article class="ssb_step" data-step="1"><small>FEATURE B</small><h2>Hybrid positioning</h2><p>Each section highlights cleanly as it enters the viewport center while the visual frame holds steady beside it.</p></article>
+    <article class="ssb_step" data-step="2"><small>FEATURE C</small><h2>CSS Position</h2><p>Zero layout jumps and smooth crossfades keep editorial storytelling focused and effortless.</p></article>
+    <article class="ssb_step" data-step="3"><small>FEATURE D</small><h2>The last step</h2><p>As the final milestone completes, the entire sticky stage scrolls naturally into the next section.</p></article>
+  </div>
+  <div class="ssb_right">
+    <div class="ssb_oval">
+      <img class="is-active" data-demo-art="3" data-demo-style="architecture" alt="Step 1">
+      <img data-demo-art="5" data-demo-style="architecture" alt="Step 2">
+      <img data-demo-art="2" data-demo-style="architecture" alt="Step 3">
+      <img data-demo-art="1" data-demo-style="architecture" alt="Step 4">
+    </div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./sticky-steps-basic.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

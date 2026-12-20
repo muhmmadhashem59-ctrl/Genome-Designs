@@ -1,0 +1,168 @@
+/* Dock Footer (dock-footer) — Decoded from references/annnimate/annnimate-dock-footer.mp4 | GSAP + Webflow Compatible */
+
+.df_footer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #111510;
+  color: #f3f2ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 58px 46px 26px;
+}
+.df_bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(26px) brightness(0.42) saturate(0.85);
+  transform: scale(1.12);
+}
+.df_overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 65% 40%, rgba(36, 46, 30, 0.25) 0%, rgba(10, 12, 10, 0.72) 100%);
+}
+
+.df_top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+.df_brand { font-size: 0.9rem; font-weight: 700; margin-bottom: 22px; letter-spacing: -0.01em; }
+.df_headline {
+  margin: 0 0 18px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.df_desc {
+  margin: 0;
+  max-width: 280px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: rgba(243,242,238,0.56);
+}
+
+.df_columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(105px, 140px));
+  gap: 32px;
+  margin-top: 8px;
+}
+.df_col { display: flex; flex-direction: column; gap: 9px; }
+.df_col h3 { margin: 0 0 4px; font-size: 0.72rem; font-weight: 500; color: rgba(243,242,238,0.46); }
+.df_col a {
+  color: #f3f2ee;
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: opacity 0.2s;
+}
+.df_col a:hover { opacity: 0.65; }
+
+.df_dock_wrap {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 220px;
+}
+.df_dock {
+  position: relative;
+  width: 146px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(24, 25, 24, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 22px 54px rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+.df_pill_view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 6px 5px 15px;
+}
+.df_pill_btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #f3f2ee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+.df_icon_circle {
+  appearance: none;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: #f3f2ee;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.df_icon_circle:hover { background: rgba(255,255,255,0.18); }
+
+.df_card_view {
+  position: absolute;
+  inset: 0;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+}
+.df_card_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(243,242,238,0.68);
+}
+.df_card_links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.df_card_links a {
+  color: #f3f2ee;
+  text-decoration: none;
+  font-size: 1.02rem;
+  letter-spacing: -0.015em;
+  transition: opacity 0.2s;
+}
+.df_card_links a:hover { opacity: 0.65; }
+
+.df_bottom {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: rgba(243,242,238,0.44);
+}
+.df_legal { display: flex; gap: 18px; }
+.df_legal a { color: inherit; text-decoration: none; }

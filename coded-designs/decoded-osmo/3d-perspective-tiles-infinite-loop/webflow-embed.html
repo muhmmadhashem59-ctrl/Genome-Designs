@@ -1,0 +1,59 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: 3D Perspective Tiles Infinite Loop (3d-perspective-tiles-infinite-loop)
+  1. Build the DOM structure from 3d-perspective-tiles-infinite-loop.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+<style>
+/* 3D Perspective Tiles Infinite Loop (3d-perspective-tiles-infinite-loop) — Decoded from references/osmo/osmo-3d-perspective-tiles-infinite-loop-1440x900.mp4 */
+
+.ptl_section { height: 100vh; width: 100vw; background: #120d0d; overflow: hidden; perspective: 1100px; display: grid; place-items: center; cursor: grab; user-select: none; }
+.ptl_stage { position: relative; width: 340px; height: 240px; transform-style: preserve-3d; }
+.ptl_card {
+  position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
+  display: grid; place-items: center; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  will-change: transform, opacity;
+}
+.ptl_card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ptl_card span { position: relative; z-index: 2; font-size: 2rem; font-weight: 800; letter-spacing: 0.04em; color: #f6f4ef; text-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* 3D Perspective Tiles Infinite Loop (3d-perspective-tiles-infinite-loop) — Decoded from references/osmo/osmo-3d-perspective-tiles-infinite-loop-1440x900.mp4 */
+'use strict';
+(function (global) {
+  function initComp3dPerspectiveTilesInfiniteLoop(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-perspective-tiles]');
+    if (!sec) return null;
+    const cards = Array.from(sec.querySelectorAll('.ptl_card'));
+    const count = cards.length;
+    let angle = 0, vel = 0.3, raf = 0;
+
+    function render() {
+      const R = 360;
+      cards.forEach((card, i) => {
+        const deg = angle + (i / count) * 360;
+        const rad = (deg * Math.PI) / 180;
+        const x = Math.sin(rad) * R;
+        const z = Math.cos(rad) * R - R;
+        const alpha = Math.max(0.18, (Math.cos(rad) + 1) * 0.5);
+        card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${deg.toFixed(1)}deg)`;
+        card.style.opacity = alpha.toFixed(3);
+      });
+    }
+    function loop() { angle += vel; vel = vel * 0.96 + 0.04 * 0.28; render(); raf = requestAnimationFrame(loop); }
+    raf = requestAnimationFrame(loop);
+    sec.addEventListener('wheel', (e) => { vel += e.deltaY * 0.02; }, { passive: true });
+    global.__setDemoState = (v) => { angle = parseFloat(v) * 144; render(); };
+    return { destroy: () => cancelAnimationFrame(raf) };
+  }
+  global.initComp3dPerspectiveTilesInfiniteLoop = initComp3dPerspectiveTilesInfiniteLoop;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initComp3dPerspectiveTilesInfiniteLoop(document));
+  else initComp3dPerspectiveTilesInfiniteLoop(document);
+})(window);
+});
+</script>

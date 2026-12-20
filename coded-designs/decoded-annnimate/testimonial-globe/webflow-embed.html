@@ -1,0 +1,294 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Testimonial Globe (testimonial-globe) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.tg_section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #f2f0eb;
+  color: #191714;
+  user-select: none;
+  cursor: grab;
+}
+.tg_section:active { cursor: grabbing; }
+
+.tg_header {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  padding-top: 42px;
+  pointer-events: none;
+}
+.tg_eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c7569;
+  margin-bottom: 10px;
+}
+.tg_title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: #191714;
+}
+
+.tg_stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1450px;
+  perspective-origin: 50% 64%;
+  overflow: hidden;
+}
+.tg_sphere {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.tg_tile {
+  position: absolute;
+  width: 82px;
+  height: 104px;
+  margin-left: -41px;
+  margin-top: -52px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e5e0d6;
+  border: 1px solid rgba(25, 23, 20, 0.08);
+  box-shadow: 0 10px 26px rgba(25, 23, 20, 0.08);
+  backface-visibility: visible;
+  will-change: transform, opacity;
+}
+.tg_tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Soft radial ivory mist blending the lower horizon & back depth into #f2f0eb */
+.tg_mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 64%, rgba(242, 240, 235, 0) 24%, rgba(242, 240, 235, 0.55) 56%, rgba(242, 240, 235, 0.96) 78%),
+    linear-gradient(to bottom, rgba(242, 240, 235, 0.92) 0%, rgba(242, 240, 235, 0) 26%, rgba(242, 240, 235, 0) 76%, rgba(242, 240, 235, 0.96) 100%);
+  z-index: 3;
+}
+
+.tg_quotes {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.tg_card {
+  position: absolute;
+  width: min(330px, 28vw);
+  min-width: 245px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(248, 246, 241, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(25, 23, 20, 0.11);
+  box-shadow: 0 12px 32px rgba(25, 23, 20, 0.06);
+  pointer-events: auto;
+}
+.tg_card--tl { top: 24%; left: 6.5%; }
+.tg_card--mr { top: 43%; right: 6.5%; }
+.tg_card--bc { bottom: 6.5%; left: 50%; transform: translateX(-50%); }
+
+.tg_quote {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #26231e;
+  letter-spacing: -0.01em;
+}
+.tg_author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tg_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(25, 23, 20, 0.12);
+}
+.tg_author strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #191714;
+}
+.tg_author span {
+  display: block;
+  font-size: 0.7rem;
+  color: #787166;
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  function initTestimonialGlobe(root) {
+    root = root || document.querySelector('[data-anm-testimonial-globe]');
+    if (!root) return null;
+
+    var sphere = root.querySelector('[data-anm-tg-sphere]');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('[data-anm-tg-card]'));
+    var assets = (global.DemoAssets && global.DemoAssets.PHOTOS) ? Object.values(global.DemoAssets.PHOTOS) : [];
+    var avatars = root.querySelectorAll('[data-anm-tg-avatar]');
+    for (var a = 0; a < avatars.length; a++) {
+      var pIdx = (8 + a) % Math.max(1, assets.length);
+      if (assets[pIdx]) avatars[a].src = assets[pIdx];
+    }
+
+    // 46 airy tangent tiles on a Fibonacci sphere
+    var COUNT = 46;
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    var tiles = [];
+    sphere.innerHTML = '';
+
+    for (var i = 0; i < COUNT; i++) {
+      var y = 1 - (i / (COUNT - 1)) * 2; // +1 to -1
+      var rLat = Math.sqrt(Math.max(0, 1 - y * y));
+      var theta = golden * i;
+      var x = Math.cos(theta) * rLat;
+      var z = Math.sin(theta) * rLat;
+
+      var el = document.createElement('div');
+      el.className = 'tg_tile';
+      var img = document.createElement('img');
+      if (assets.length) img.src = assets[i % assets.length];
+      img.alt = 'Community member ' + (i + 1);
+      el.appendChild(img);
+      sphere.appendChild(el);
+
+      tiles.push({ el: el, x: x, y: y, z: z });
+    }
+
+    var state = {
+      rotY: 0.35,
+      rotX: -0.14,
+      velY: 0.0022,
+      targetRotX: -0.14,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    // Subtle floating motion on the 3 translucent quote cards
+    if (global.gsap) {
+      cards.forEach(function (card, idx) {
+        global.gsap.to(card, {
+          y: idx % 2 === 0 ? -9 : 9,
+          duration: 3.4 + idx * 0.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      });
+    }
+
+    function render() {
+      var R = Math.min(window.innerWidth * 0.44, window.innerHeight * 0.46);
+      var cosY = Math.cos(state.rotY), sinY = Math.sin(state.rotY);
+      var cosX = Math.cos(state.rotX), sinX = Math.sin(state.rotX);
+
+      for (var i = 0; i < tiles.length; i++) {
+        var t = tiles[i];
+        // Rotate around Y then X
+        var x1 = t.x * cosY + t.z * sinY;
+        var z1 = -t.x * sinY + t.z * cosY;
+        var y2 = t.y * cosX - z1 * sinX;
+        var z2 = t.y * sinX + z1 * cosX;
+
+        var px = x1 * R;
+        var py = y2 * R;
+        var pz = z2 * R;
+
+        // Tangent facing angles
+        var yaw = Math.atan2(x1, z2) * (180 / Math.PI);
+        var pitch = -Math.asin(Math.max(-1, Math.min(1, y2))) * (180 / Math.PI);
+
+        // Front hemisphere crisp, back hemisphere smoothly dissolves into #f2f0eb mist
+        var front = (z2 + 1) * 0.5; // 0 (far back) .. 1 (front)
+        var opacity = z2 < -0.18
+          ? Math.max(0.05, (z2 + 1) * 0.16)
+          : Math.min(1, 0.22 + Math.pow(Math.max(0, (z2 + 0.18) / 1.18), 0.72) * 0.78);
+        var scale = 0.76 + front * 0.28;
+
+        t.el.style.transform =
+          'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,' + pz.toFixed(1) + 'px) ' +
+          'rotateY(' + yaw.toFixed(1) + 'deg) rotateX(' + pitch.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        t.el.style.opacity = opacity.toFixed(3);
+        t.el.style.zIndex = String(Math.round((z2 + 1) * 100));
+      }
+    }
+
+    function tick() {
+      if (!state.dragging) {
+        state.rotY += state.velY;
+        state.velY += (0.0022 - state.velY) * 0.04;
+      }
+      state.rotX += (state.targetRotX - state.rotX) * 0.06;
+      render();
+    }
+
+    if (global.gsap && global.gsap.ticker) {
+      global.gsap.ticker.add(tick);
+    } else {
+      (function loop() { tick(); requestAnimationFrame(loop); })();
+    }
+
+    root.addEventListener('pointerdown', function (e) {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!state.dragging) {
+        var ny = (e.clientY / window.innerHeight - 0.5) * 0.24;
+        state.targetRotX = -0.14 - ny;
+        return;
+      }
+      var dx = e.clientX - state.lastX;
+      var dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.rotY += dx * 0.005;
+      state.velY = dx * 0.0028;
+      state.targetRotX = Math.max(-0.52, Math.min(0.32, state.targetRotX - dy * 0.004));
+    });
+    window.addEventListener('pointerup', function () { state.dragging = false; });
+    root.addEventListener('wheel', function (e) {
+      state.velY += (e.deltaY + e.deltaX) * 0.00018;
+    }, { passive: true });
+
+    render();
+    return { destroy: function () { if (global.gsap) global.gsap.ticker.remove(tick); } };
+  }
+
+  global.initTestimonialGlobe = initTestimonialGlobe;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initTestimonialGlobe(); });
+  } else {
+    initTestimonialGlobe();
+  }
+})(window);
+});
+</script>

@@ -1,0 +1,12 @@
+/* 3D Cards Tornado (3d-cards-tornado) — Decoded from references/osmo/osmo-3d-cards-tornado-1440x900.mp4 | GSAP + Webflow Compatible */
+
+.tor_section { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #000; perspective: 1150px; cursor: grab; user-select: none; }
+.tor_section:active { cursor: grabbing; }
+.tor_scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tor_card {
+  position: absolute; left: 50%; top: 50%; width: 146px; height: 196px; border-radius: 10px;
+  overflow: hidden; backface-visibility: visible; will-change: transform, opacity;
+  box-shadow: 0 18px 46px rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.08);
+}
+.tor_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tor_hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: rgba(255,255,255,0.38); pointer-events: none; }

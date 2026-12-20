@@ -1,0 +1,90 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: 3D Cards Tornado (3d-cards-tornado) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.tor_section { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #000; perspective: 1150px; cursor: grab; user-select: none; }
+.tor_section:active { cursor: grabbing; }
+.tor_scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tor_card {
+  position: absolute; left: 50%; top: 50%; width: 146px; height: 196px; border-radius: 10px;
+  overflow: hidden; backface-visibility: visible; will-change: transform, opacity;
+  box-shadow: 0 18px 46px rgba(0,0,0,0.75); border: 1px solid rgba(255,255,255,0.08);
+}
+.tor_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tor_hint { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: rgba(255,255,255,0.38); pointer-events: none; }
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  function init3DCardsTornado(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-tornado]');
+    if (!sec) return null;
+    const scene = sec.querySelector('[data-anm-tor-scene]');
+    scene.innerHTML = '';
+
+    // 36 tightly overlapping cards forming ONE seamless continuous helical tornado
+    const TOTAL = 36;
+    const cards = Array.from({ length: TOTAL }, (_, i) => {
+      const el = document.createElement('div');
+      el.className = 'tor_card';
+      const src = global.DemoAssets ? global.DemoAssets.createArtDataURL(i, 420, 560, 'all') : '';
+      el.innerHTML = `<img src="${src}" alt="Frame ${i + 1}">`;
+      scene.appendChild(el);
+      return el;
+    });
+
+    let prog = 0, target = 0, dragging = false, lx = 0, ly = 0, raf = 0;
+    const turns = 3.0;
+    const totalH = 980;
+
+    function render() {
+      if (!dragging) target += 0.0018;
+      prog += (target - prog) * 0.09;
+
+      cards.forEach((c, i) => {
+        const u = ((i / TOTAL) + prog % 1 + 1) % 1;
+        const ang = u * Math.PI * 2 * turns;
+        const y = (u - 0.5) * totalH;
+        // Subtle tornado taper: slightly wider in middle-upper, tighter at bottom
+        const radius = 215 + Math.sin(u * Math.PI) * 55;
+        const x = Math.sin(ang) * radius;
+        const z = Math.cos(ang) * radius;
+        const rotY = (ang * 180) / Math.PI;
+        const depth = (z + radius) / (2 * radius);
+        const edgeFade = Math.min(1, Math.min(u, 1 - u) * 6.5);
+        const opacity = (0.16 + Math.pow(depth, 1.35) * 0.84) * edgeFade;
+
+        c.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg)`;
+        c.style.opacity = opacity.toFixed(3);
+        c.style.filter = depth < 0.45 ? `brightness(${(0.32 + depth * 1.4).toFixed(2)})` : 'none';
+      });
+      raf = requestAnimationFrame(render);
+    }
+    raf = requestAnimationFrame(render);
+
+    const onDown = (e) => { dragging = true; lx = e.clientX; ly = e.clientY; };
+    const onMove = (e) => { if (!dragging) return; target += (e.clientX - lx) * 0.0007 + (e.clientY - ly) * 0.0005; lx = e.clientX; ly = e.clientY; };
+    const onUp = () => { dragging = false; };
+    const onWheel = (e) => { target += e.deltaY * 0.0004; };
+    sec.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    sec.addEventListener('wheel', onWheel, { passive: true });
+
+    return {
+      destroy() {
+        cancelAnimationFrame(raf);
+        sec.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        sec.removeEventListener('wheel', onWheel);
+      }
+    };
+  }
+  global.init3DCardsTornado = init3DCardsTornado;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init3DCardsTornado(document));
+  else init3DCardsTornado(document);
+})(window);
+});
+</script>

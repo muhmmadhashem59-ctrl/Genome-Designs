@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curved Scroll Reel</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0d0d0c;
+      color: #f3f1ec;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./curved-scroll-reel.css" />
+</head>
+<body>
+  <div class="csr_spacer">Scroll down</div>
+<section class="csr_section" data-anm-curved-reel>
+  <div class="csr_pin">
+    <div class="csr_left">
+      <h2 class="csr_heading">Selected works. <span>Seven spaces, one craft.</span></h2>
+      <ul class="csr_list" data-anm-reel-list>
+        <li class="csr_item is-active" data-index="0"><span class="csr_arrow">→</span><span>Terrace Pavilion</span></li>
+        <li class="csr_item" data-index="1"><span class="csr_arrow">→</span><span>Courtyard Residence</span></li>
+        <li class="csr_item" data-index="2"><span class="csr_arrow">→</span><span>Villa Solstice</span></li>
+        <li class="csr_item" data-index="3"><span class="csr_arrow">→</span><span>Timber Rotunda</span></li>
+        <li class="csr_item" data-index="4"><span class="csr_arrow">→</span><span>Canopy Retreat</span></li>
+        <li class="csr_item" data-index="5"><span class="csr_arrow">→</span><span>Ridge House</span></li>
+        <li class="csr_item" data-index="6"><span class="csr_arrow">→</span><span>Meadow Overlook</span></li>
+      </ul>
+    </div>
+    <div class="csr_right">
+      <div class="csr_drum" data-anm-reel-drum>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="3" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Terrace Pavilion"></div>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="5" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Courtyard Residence"></div>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="1" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Villa Solstice"></div>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="10" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Timber Rotunda"></div>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="2" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Canopy Retreat"></div>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="9" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Ridge House"></div>
+        <div class="csr_card" data-anm-reel-card><img data-demo-art="11" data-demo-style="architecture" data-demo-w="720" data-demo-h="460" alt="Meadow Overlook"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="csr_spacer">Next section</div>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/CustomEase.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./curved-scroll-reel.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year Dial</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0c0c0c; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="year-dial.css" />
+</head>
+<body>
+<section class="yd_section" data-anm-year-dial>
+  <header class="yd_head">
+    <h1 class="yd_title">Season 26</h1>
+  </header>
+
+  <div class="yd_dial_stage" data-anm-yd-stage>
+    <svg class="yd_ticks_svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" data-anm-yd-svg></svg>
+    <div class="yd_items" data-anm-yd-items></div>
+  </div>
+
+  <footer class="yd_caption">
+    <p data-anm-yd-caption>The first rackets of the year, strung by hand at dawn.</p>
+  </footer>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="year-dial.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Progressive Edge Blur Scroll (progressive-edge-blur-scroll)
+  1. Build the DOM structure from progressive-edge-blur-scroll.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+<style>
+/* Progressive Edge Blur Scroll (progressive-edge-blur-scroll) — Decoded from references/custom/preview.mp4 | GSAP + Webflow Compatible */
+
+.peb_wrap { position: relative; min-height: 100vh; background: #fff; }
+.peb_article { max-width: 580px; margin: 0 auto; padding: 26vh 24px 32vh; display: flex; flex-direction: column; gap: 38px; }
+.peb_article p { margin: 0; font-size: 1.06rem; line-height: 1.78; color: #4a4a50; }
+.peb_media { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
+.peb_media img { width: 100%; height: auto; display: block; }
+
+.peb_blur { position: fixed; left: 0; right: 0; height: 170px; pointer-events: none; z-index: 20; }
+.peb_top { top: 0; }
+.peb_bottom { bottom: 0; }
+.peb_blur > div:not(.peb_haze) {
+  position: absolute; inset: 0;
+  backdrop-filter: blur(var(--b));
+  -webkit-backdrop-filter: blur(var(--b));
+}
+.peb_top > div:not(.peb_haze) {
+  mask-image: linear-gradient(to top, transparent var(--s), #000 var(--e));
+  -webkit-mask-image: linear-gradient(to top, transparent var(--s), #000 var(--e));
+}
+.peb_bottom > div:not(.peb_haze) {
+  mask-image: linear-gradient(to bottom, transparent var(--s), #000 var(--e));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--s), #000 var(--e));
+}
+.peb_top .peb_haze { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 38%, transparent 100%); }
+.peb_bottom .peb_haze { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 38%, transparent 100%); }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Progressive Edge Blur Scroll (progressive-edge-blur-scroll) — Decoded from references/custom/preview.mp4 | GSAP + Webflow Compatible */
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+  function initProgressiveEdgeBlurScroll(root) {
+    const scope = root || document;
+    const wrap = scope.querySelector('[data-anm-edge-blur]');
+    if (!wrap) return null;
+    const blurs = wrap.querySelectorAll('.peb_blur');
+    let st = null;
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      st = ScrollTrigger.create({
+        trigger: wrap, start: 'top top', end: 'bottom bottom',
+        onUpdate: (self) => {
+          const boost = Math.min(45, Math.abs(self.getVelocity()) * 0.012);
+          gsap.to(blurs, { height: 170 + boost, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+        },
+      });
+    }
+    return { destroy: () => st && st.kill() };
+  }
+
+  global.initProgressiveEdgeBlurScroll = initProgressiveEdgeBlurScroll;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initProgressiveEdgeBlurScroll(document));
+  else initProgressiveEdgeBlurScroll(document);
+})(window);
+});
+</script>

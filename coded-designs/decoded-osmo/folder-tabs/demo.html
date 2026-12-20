@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folder Tabs</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #141816;
+      color: #f5f5f2;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./folder-tabs.css" />
+</head>
+<body>
+  <section class="ft_section" data-anm-folder-tabs>
+  <div class="ft_folder" data-anm-ft-folder>
+    <div class="ft_tabs">
+      <button class="ft_tab is-active" data-idx="0" style="--bg:#1c4723;--fg:#eef7ee">01 &nbsp;Identity</button>
+      <button class="ft_tab" data-idx="1" style="--bg:#306b34;--fg:#eef7ee">02 &nbsp;Motion</button>
+      <button class="ft_tab" data-idx="2" style="--bg:#64de37;--fg:#112612">03 &nbsp;Web</button>
+      <button class="ft_tab" data-idx="3" style="--bg:#d9f5cf;--fg:#112612">04 &nbsp;Print</button>
+    </div>
+    <div class="ft_body" data-anm-ft-body style="background:#1c4723;color:#eef7ee">
+      <div class="ft_copy">
+        <small data-anm-ft-kicker>Brand identity</small>
+        <h2 data-anm-ft-title>Marks that hold<br>up at any size</h2>
+        <p data-anm-ft-desc>Logos, type and colour built as one system, so the brand reads the same on a favicon as it does on a billboard.</p>
+        <a href="#" class="ft_btn" data-anm-ft-btn>See identity work</a>
+      </div>
+      <div class="ft_art" data-anm-ft-art>
+        <div class="ft_pill ft_p1"></div>
+        <div class="ft_pill ft_p2"></div>
+        <div class="ft_pill ft_p3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/CustomEase.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./folder-tabs.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

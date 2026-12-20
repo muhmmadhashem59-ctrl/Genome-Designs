@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scaling Media on Scroll Sticky</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dfd6db; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="scaling-media-on-scroll-sticky.css" />
+</head>
+<body>
+<section class="sms_section" data-anm-scaling-media>
+  <div class="sms_sticky">
+    <h1 class="sms_headline">Scaling<br>Media on<br>Scroll</h1>
+    <div class="sms_field" data-anm-sms-field></div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="scaling-media-on-scroll-sticky.js"></script>
+</body>
+</html>

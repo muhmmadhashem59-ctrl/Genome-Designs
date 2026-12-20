@@ -1,0 +1,79 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Semicircle Arc Gallery (semicircle-arc-gallery) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<style>
+.sag_page { background: #090909; color: #f4f2ee; }
+.sag_intro, .sag_outro { height: 70vh; display: grid; place-items: center; color: rgba(244,242,238,0.68); font-size: 0.92rem; }
+.sag_section { position: relative; min-height: 440vh; }
+.sag_sticky { position: sticky; top: 0; height: 100vh; width: 100vw; overflow: hidden; display: grid; place-items: center; }
+.sag_arc { position: absolute; inset: 0; pointer-events: none; }
+.sag_card {
+  position: absolute; left: 50%; top: 76%; width: 146px; height: 146px; border-radius: 14px;
+  overflow: hidden; background: #181818; border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.65); will-change: transform, opacity;
+}
+.sag_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sag_center { position: relative; z-index: 10; text-align: center; margin-top: 12vh; pointer-events: none; }
+.sag_center h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.15; }
+.sag_center h1 span { color: rgba(244,242,238,0.52); }
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+  function initSemicircleArcGallery(root) {
+    const scope = root || document;
+    const page = scope.querySelector('[data-anm-semicircle-arc]');
+    if (!page) return null;
+    const trig = page.querySelector('[data-anm-sag-trigger]');
+    const arc = page.querySelector('[data-anm-sag-arc]');
+    arc.innerHTML = '';
+
+    const COUNT = 12;
+    const cards = Array.from({ length: COUNT }, (_, i) => {
+      const el = document.createElement('div');
+      el.className = 'sag_card';
+      const src = global.DemoAssets ? global.DemoAssets.createArtDataURL(i, 420, 420, 'all') : '';
+      el.innerHTML = `<img src="${src}" alt="View ${i + 1}">`;
+      arc.appendChild(el);
+      return el;
+    });
+
+    function update(p) {
+      const vw = page.clientWidth || 1280;
+      const vh = window.innerHeight || 720;
+      const R = Math.min(vw * 0.35, vh * 0.56);
+      const stepDeg = 22;
+      const startAngle = -66;
+      const totalSweep = (COUNT - 7) * stepDeg;
+
+      cards.forEach((c, i) => {
+        const deg = startAngle + i * stepDeg - p * totalSweep;
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const x = Math.cos(rad) * R;
+        const y = Math.sin(rad) * R;
+        const norm = Math.abs(deg) / 96;
+        const opacity = Math.max(0, Math.min(1, 1.25 - Math.pow(norm, 2.2)));
+        c.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) rotate(${deg.toFixed(1)}deg)`;
+        c.style.opacity = opacity.toFixed(3);
+      });
+    }
+
+    update(0);
+    const st = typeof ScrollTrigger !== 'undefined' ? ScrollTrigger.create({
+      trigger: trig, start: 'top top', end: 'bottom bottom', scrub: 1.0,
+      onUpdate: (self) => update(self.progress),
+    }) : null;
+    window.addEventListener('resize', () => update(st ? st.progress : 0));
+
+    global.__setDemoState = (v) => update(parseFloat(v) || 0.5);
+    return { destroy: () => st && st.kill() };
+  }
+  global.initSemicircleArcGallery = initSemicircleArcGallery;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initSemicircleArcGallery(document));
+  else initSemicircleArcGallery(document);
+})(window);
+});
+</script>

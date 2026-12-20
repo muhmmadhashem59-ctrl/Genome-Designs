@@ -1,0 +1,6 @@
+/* Parallax Image Slider (parallax-image-slider-smooothy) — Decoded from references/osmo/osmo-parallax-image-slider-smooothy-1440x900.mp4 */
+
+.pis_section { height: 100vh; width: 100vw; background: #d8cfc4; overflow: hidden; display: flex; align-items: center; cursor: grab; user-select: none; }
+.pis_track { position: relative; width: 100%; height: 290px; }
+.pis_slide { position: absolute; top: 0; width: 390px; height: 290px; overflow: hidden; will-change: transform; }
+.pis_slide img { width: 132%; height: 100%; object-fit: cover; display: block; margin-left: -16%; will-change: transform; }

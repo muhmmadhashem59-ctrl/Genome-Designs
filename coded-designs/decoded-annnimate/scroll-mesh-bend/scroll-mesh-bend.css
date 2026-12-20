@@ -1,0 +1,5 @@
+/* Scroll Mesh Bend (scroll-mesh-bend) — Decoded from references/annnimate/annnimate-scroll-mesh-bend.mp4 */
+
+.smb_page { position: relative; min-height: 360vh; background: #f4f3ef; }
+.smb_canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+.smb_spacer { height: 360vh; }

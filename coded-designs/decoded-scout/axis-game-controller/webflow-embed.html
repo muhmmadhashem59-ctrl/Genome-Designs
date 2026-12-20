@@ -1,0 +1,137 @@
+<!-- =========================================================================
+     Axis / 02 Hardware Teardown — Webflow + GSAP Paste-Ready Embed
+     1) Paste the <style> block into Page Settings -> Inside <head> tag
+     2) Paste the HTML markup into a Webflow Embed element
+     3) Paste the <script> blocks into Page Settings -> Before </body> tag
+     4) Upload frames/frame_001.jpg..frame_0XX.jpg to your CDN/Webflow Assets and populate window.ANM_SEQ_FRAMES
+     ========================================================================= -->
+<style>
+.ax_page { position: relative; width: 100%; background: #121213; color: #f5f5f4; }
+.ax_nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 36px; font-size: 0.78rem;
+}
+.ax_brand { font-weight: 600; letter-spacing: -0.01em; }
+.ax_links { display: flex; gap: 28px; }
+.ax_links button, .ax_close_btn {
+  appearance: none; border: 0; background: transparent; color: rgba(245,245,244,0.72);
+  font-size: 0.76rem; cursor: pointer; transition: color 0.2s;
+}
+.ax_links button:hover, .ax_close_btn:hover { color: #ffffff; }
+
+.ax_stage { position: relative; height: 520vh; }
+.ax_sticky { position: sticky; top: 0; width: 100vw; height: 100vh; overflow: hidden; }
+.ax_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ax_hud {
+  position: absolute; left: 36px; right: 36px; bottom: 28px; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+}
+.ax_toggle_btn {
+  pointer-events: auto; appearance: none; border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(18,18,20,0.62); backdrop-filter: blur(14px);
+  color: #ffffff; font-size: 0.76rem; font-weight: 500;
+  padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: background 0.2s, border-color 0.2s;
+}
+.ax_toggle_btn.is-assembled { background: #c92228; border-color: #c92228; }
+.ax_spec { font-size: 0.78rem; color: rgba(245,245,244,0.68); }
+</style>
+
+<div class="ax_page" data-anm-axis-controller>
+  <header class="ax_nav">
+    <div class="ax_brand">Axis / 02</div>
+    <nav class="ax_links">
+      <button type="button" data-anm-ax-jump="0.34">Button</button>
+      <button type="button" data-anm-ax-jump="0.54">Circuit</button>
+      <button type="button" data-anm-ax-jump="0.96">Controller</button>
+    </nav>
+    <button class="ax_close_btn" type="button" data-anm-ax-jump="0">See it close</button>
+  </header>
+
+  <section class="ax_stage" data-anm-ax-stage>
+    <div class="ax_sticky">
+      <canvas class="ax_canvas" data-anm-ax-canvas></canvas>
+      <div class="ax_hud">
+        <button class="ax_toggle_btn" type="button" data-anm-ax-toggle>Put it together</button>
+        <div class="ax_spec">Eleven parts, four screws, no glue.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+'use strict';
+(function (global) {
+  function initAxisController(root) {
+    root = root || document.querySelector('[data-anm-axis-controller]');
+    if (!root) return null;
+    var canvas = root.querySelector('[data-anm-ax-canvas]');
+    var ctx = canvas.getContext('2d');
+    var stage = root.querySelector('[data-anm-ax-stage]');
+    var toggleBtn = root.querySelector('[data-anm-ax-toggle]');
+    var urls = global.ANM_SEQ_FRAMES || [];
+    var imgs = [];
+    var prog = { v: 0 };
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+    function draw() {
+      var W = window.innerWidth, H = window.innerHeight;
+      var t = Math.max(0, Math.min(1, prog.v));
+      if (imgs.length) {
+        var idx = Math.min(imgs.length - 1, Math.floor(t * (imgs.length - 1)));
+        var im = imgs[idx];
+        if (im && im.complete && im.naturalWidth > 0) {
+          var sc = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+          var dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+          ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        }
+      }
+      if (toggleBtn) {
+        var assembled = t > 0.75;
+        toggleBtn.textContent = assembled ? 'Take it apart' : 'Put it together';
+        toggleBtn.classList.toggle('is-assembled', assembled);
+      }
+    }
+
+    urls.forEach(function (u, i) {
+      var im = new Image();
+      im.onload = function () { if (i === 0) draw(); };
+      im.src = u;
+      imgs.push(im);
+    });
+    resize();
+    window.addEventListener('resize', resize);
+
+    function scrollToP(p) {
+      var maxS = Math.max(1, stage.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: p * maxS, behavior: 'smooth' });
+    }
+    root.querySelectorAll('[data-anm-ax-jump]').forEach(function (b) {
+      b.addEventListener('click', function () { scrollToP(parseFloat(b.getAttribute('data-anm-ax-jump') || '0')); });
+    });
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () { scrollToP(prog.v > 0.75 ? 0 : 1); });
+    }
+
+    if (global.gsap && global.ScrollTrigger) {
+      global.gsap.registerPlugin(global.ScrollTrigger);
+      global.gsap.to(prog, {
+        v: 1, ease: 'none', onUpdate: draw,
+        scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.35 }
+      });
+    }
+    return { setProgress: function (v) { prog.v = v; draw(); } };
+  }
+  global.initAxisController = initAxisController;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { initAxisController(); });
+  else initAxisController();
+})(window);
+</script>

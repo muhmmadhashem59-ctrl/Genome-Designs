@@ -1,0 +1,55 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Sticky Steps Basic (sticky-steps-basic)
+  1. Build the DOM structure from sticky-steps-basic.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<style>
+/* Sticky Steps Basic (sticky-steps-basic) — Decoded from references/osmo/osmo-sticky-steps-basic-1440x900.mp4 */
+
+.ssb_section { display: grid; grid-template-columns: 1fr 1fr; padding: 0 7vw; background: #e8e8e8; min-height: 280vh; }
+.ssb_left { display: flex; flex-direction: column; gap: 45vh; padding: 34vh 0 42vh; }
+.ssb_step { opacity: 0.28; transition: opacity 0.4s ease; max-width: 38ch; }
+.ssb_step.is-active { opacity: 1; }
+.ssb_step small { display: block; font-size: 0.68rem; letter-spacing: 0.08em; color: #666; margin-bottom: 8px; }
+.ssb_step h2 { margin: 0 0 10px; font-size: clamp(2rem, 3.2vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+.ssb_step p { margin: 0; font-size: 0.86rem; color: #555; line-height: 1.5; }
+.ssb_right { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+.ssb_oval { position: relative; width: min(390px, 34vw); height: min(560px, 76vh); border-radius: 999px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.14); }
+.ssb_oval img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.55s ease; }
+.ssb_oval img.is-active { opacity: 1; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Sticky Steps Basic (sticky-steps-basic) — Decoded from references/osmo/osmo-sticky-steps-basic-1440x900.mp4 */
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+  function initStickyStepsBasic(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-sticky-steps]');
+    if (!sec) return null;
+    const steps = Array.from(sec.querySelectorAll('.ssb_step'));
+    const imgs = Array.from(sec.querySelectorAll('.ssb_oval img'));
+
+    function setActive(idx) {
+      steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      imgs.forEach((im, i) => im.classList.toggle('is-active', i === idx));
+    }
+
+    const st = typeof ScrollTrigger !== 'undefined' ? ScrollTrigger.create({
+      trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: (self) => setActive(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))),
+    }) : null;
+    global.__setDemoState = (stIdx) => setActive(parseInt(stIdx, 10) || 1);
+    return { destroy: () => st && st.kill() };
+  }
+  global.initStickyStepsBasic = initStickyStepsBasic;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initStickyStepsBasic(document));
+  else initStickyStepsBasic(document);
+})(window);
+});
+</script>

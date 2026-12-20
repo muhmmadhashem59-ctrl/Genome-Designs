@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wavy Accordion</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #100907; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="wavy-accordion.css" />
+</head>
+<body>
+<section class="wa_section" data-anm-wavy-accordion>
+  <div class="wa_frame" data-anm-wa-frame>
+    <canvas class="wa_canvas" data-anm-wa-canvas></canvas>
+    <div class="wa_caption" data-anm-wa-caption>
+      <strong data-anm-wa-title>Meander</strong>
+      <span data-anm-wa-sub>Editorial, 2026</span>
+    </div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="wavy-accordion.js"></script>
+</body>
+</html>

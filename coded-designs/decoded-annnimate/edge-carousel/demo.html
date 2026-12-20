@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edge Carousel</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f5f4ef; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="edge-carousel.css" />
+</head>
+<body>
+<section class="ec_section" data-anm-edge-carousel>
+  <header class="ec_head">
+    <span class="ec_eyebrow">New season</span>
+    <h1 class="ec_title">Made for<br><span>every court</span></h1>
+  </header>
+
+  <div class="ec_canvas_wrap" data-anm-ec-wrap>
+    <canvas class="ec_canvas" data-anm-ec-canvas></canvas>
+  </div>
+
+  <p class="ec_foot">Nine pieces for the winter season, each one tested <strong>on court</strong> before it ships.</p>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="edge-carousel.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<div class="hdl_page" data-anm-hadal>
+  <header class="hdl_nav">
+    <nav class="hdl_links">
+      <a href="#clusters">Clusters</a>
+      <a href="#resources">Resources</a>
+      <a href="#company">Company</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="hdl_logo">hadal</div>
+    <button class="hdl_cli_btn" type="button">Get the CLI</button>
+  </header>
+
+  <section class="hdl_stage" data-anm-hdl-stage>
+    <div class="hdl_sticky">
+      <canvas class="hdl_canvas" data-anm-hdl-canvas></canvas>
+
+      <!-- Interactive Rebalance GPU Calculator overlaid cleanly at bottom phase -->
+      <div class="hdl_rebalance_wrap" data-anm-hdl-rebalance>
+        <div class="hdl_rebalance_card">
+          <div class="hdl_rb_title">Rebalance</div>
+          <div class="hdl_rb_box">
+            <div class="hdl_rb_row">
+              <span>Release</span>
+              <select class="hdl_select" data-anm-hdl-from>
+                <option value="H100" selected>H100</option>
+                <option value="A100">A100</option>
+                <option value="L40S">L40S</option>
+              </select>
+            </div>
+            <div class="hdl_rb_num_row">
+              <input class="hdl_num_input" type="number" value="64" min="8" step="8" data-anm-hdl-qty />
+              <span class="hdl_rate" data-anm-hdl-cost>$139.52 / hour</span>
+            </div>
+          </div>
+
+          <button class="hdl_swap_btn" type="button" aria-label="Swap GPUs" data-anm-hdl-swap>&uarr;&darr;</button>
+
+          <div class="hdl_rb_box hdl_rb_box--light">
+            <div class="hdl_rb_row">
+              <span>Reserve</span>
+              <span class="hdl_chip" data-anm-hdl-to>B200</span>
+            </div>
+            <div class="hdl_rb_num_row">
+              <strong class="hdl_out_num" data-anm-hdl-out>32</strong>
+              <span class="hdl_rate" data-anm-hdl-out-cost>$139.52 / hour</span>
+            </div>
+          </div>
+
+          <button class="hdl_reserve_btn" type="button" data-anm-hdl-cta>Reserve Capacity</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

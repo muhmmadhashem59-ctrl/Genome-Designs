@@ -1,0 +1,91 @@
+/* Card File Hero (card-file-hero) — Decoded from references/annnimate/annnimate-card-file-hero.mp4 | GSAP + Webflow Compatible */
+
+.cfh_section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d0d0d;
+  color: #f3f2ee;
+  user-select: none;
+}
+.cfh_nav {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 34px;
+  font-size: 0.78rem;
+}
+.cfh_brand { font-weight: 700; font-size: 0.94rem; letter-spacing: -0.02em; }
+.cfh_nav_links { display: flex; gap: 26px; color: rgba(243,242,238,0.68); }
+.cfh_nav_links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.cfh_nav_links a:hover { color: #ffffff; }
+.cfh_bag { color: rgba(243,242,238,0.72); }
+
+.cfh_hero_top {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 24px 34px 0;
+  gap: 32px;
+  pointer-events: none;
+}
+.cfh_title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 5.8vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: #f4f3ef;
+}
+.cfh_sub {
+  margin: 0 6vw 10px 0;
+  max-width: 280px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(243,242,238,0.58);
+}
+.cfh_sub strong { color: #f4f3ef; font-weight: 600; }
+
+.cfh_deck {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.cfh_card {
+  position: absolute;
+  width: clamp(220px, 20vw, 290px);
+  height: clamp(340px, 46vh, 430px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #171719;
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: -12px 16px 42px rgba(0,0,0,0.65);
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+.cfh_card_tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: linear-gradient(180deg, rgba(28,28,31,0.96) 0%, rgba(18,18,21,0.92) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.72rem;
+}
+.cfh_card_tab strong { font-weight: 600; color: #f4f3ef; letter-spacing: -0.01em; }
+.cfh_card_tab span { color: rgba(244,243,239,0.58); font-variant-numeric: tabular-nums; }
+.cfh_card_img {
+  width: 100%;
+  height: calc(100% - 37px);
+  object-fit: cover;
+  display: block;
+}

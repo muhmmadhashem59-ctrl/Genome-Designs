@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stacking Sticky Cards Bounce</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #d8cfc4;
+      color: #141414;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./stacking-sticky-cards-bounce.css" />
+</head>
+<body>
+  <section class="ssc_section" data-anm-bounce-stack>
+  <div class="ssc_sticky">
+    <article class="ssc_card" style="background:#ffffff;color:#141414">
+      <div class="ssc_num">1.</div>
+      <h2>Marketing</h2>
+      <ul><li>Ads Creation</li><li>SEO Setup</li><li>Email Marketing</li><li>Funnel Strategy</li><li>Analytics</li></ul>
+    </article>
+    <article class="ssc_card" style="background:#9a9c7d;color:#141414">
+      <div class="ssc_num">2.</div>
+      <h2>Branding &amp;<br>Identity</h2>
+      <ul><li>Brand Strategy</li><li>Logo Design</li><li>Visual Identity</li></ul>
+    </article>
+    <article class="ssc_card" style="background:#141414;color:#ffffff">
+      <div class="ssc_num">3.</div>
+      <h2>UX Strategy</h2>
+      <ul><li>UX Audits</li><li>Wireframes &amp; Prototypes</li><li>User Testing</li></ul>
+    </article>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./stacking-sticky-cards-bounce.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

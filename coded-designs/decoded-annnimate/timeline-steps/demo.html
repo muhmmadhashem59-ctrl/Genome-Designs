@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timeline Steps</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f4f3ef;
+      color: #181816;
+      font-family: 'Georgia', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./timeline-steps.css" />
+</head>
+<body>
+  <section class="tls_section" data-anm-timeline-steps>
+  <header class="tls_head"><h1>From order to the trailhead<br><span>in seven days.</span></h1></header>
+  <div class="tls_grid">
+    <div class="tls_media_col">
+      <div class="tls_frame" data-anm-tls-frame>
+        <div class="tls_layer" data-anm-tls-layer><img data-demo-art="3" data-demo-style="product" alt="Step 1"></div>
+        <div class="tls_layer" data-anm-tls-layer><img data-demo-art="2" data-demo-style="landscape" alt="Step 2"></div>
+        <div class="tls_layer" data-anm-tls-layer><img data-demo-art="1" data-demo-style="portrait" alt="Step 3"></div>
+        <div class="tls_layer" data-anm-tls-layer><img data-demo-art="4" data-demo-style="landscape" alt="Step 4"></div>
+        <div class="tls_final_caption" data-anm-tls-final><h2>Day 7, at the trailhead.<br><span>The ride starts tomorrow.</span></h2></div>
+      </div>
+    </div>
+    <div class="tls_steps_col">
+      <article class="tls_step"><small>01 · Day 0</small><h3>Built to your fit</h3><p>Your bike is built to your exact measurements in our workshop the day you order.</p></article>
+      <article class="tls_step"><small>02 · Day 2</small><h3>On the road</h3><p>Packed in its own crate and driven directly through the mountain passes.</p></article>
+      <article class="tls_step"><small>03 · Day 5</small><h3>Fitted by your guide</h3><p>Your guide rides the first loop with you and sets the geometry for the climb.</p></article>
+      <article class="tls_step"><small>04 · Day 6 to 7</small><h3>Set up at camp</h3><p>The tent is pitched and the bike is tuned before you land.</p></article>
+    </div>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./timeline-steps.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

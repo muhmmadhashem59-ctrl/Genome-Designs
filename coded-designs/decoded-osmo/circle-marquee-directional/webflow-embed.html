@@ -1,0 +1,70 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Circle Marquee Directional (circle-marquee-directional)
+  1. Build the DOM structure from circle-marquee-directional.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+
+<style>
+/* Circle Marquee Directional (circle-marquee-directional) — Decoded from references/osmo/osmo-circle-marquee-directional-1440x900.mp4 */
+
+.cmd_section { position: relative; height: 100vh; width: 100vw; background: #e8e5de; overflow: hidden; display: grid; place-items: center; }
+.cmd_ring { position: relative; width: 0; height: 0; }
+.cmd_tile {
+  position: absolute; width: 88px; height: 88px; margin: -44px 0 0 -44px;
+  overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  will-change: transform, opacity;
+}
+.cmd_tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Circle Marquee Directional (circle-marquee-directional) — Decoded from references/osmo/osmo-circle-marquee-directional-1440x900.mp4 */
+'use strict';
+(function (global) {
+  function initCircleMarqueeDirectional(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-circle-marquee]');
+    if (!sec) return null;
+    const ring = sec.querySelector('[data-anm-cmd-ring]');
+    ring.innerHTML = '';
+
+    const count = 12;
+    const tiles = [];
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'cmd_tile';
+      const url = global.DemoAssets ? global.DemoAssets.createArtDataURL(i, 240, 240, i % 2 ? 'portrait' : 'landscape') : '';
+      el.innerHTML = `<img src="${url}" alt="Tile ${i + 1}">`;
+      ring.appendChild(el);
+      tiles.push(el);
+    }
+
+    let angle = 0, dir = 1, raf = 0;
+    const R = Math.min(window.innerWidth, window.innerHeight) * 0.25;
+    function render() {
+      tiles.forEach((el, i) => {
+        const deg = angle + (i / count) * 360 - 90;
+        const rad = (deg * Math.PI) / 180;
+        const x = Math.cos(rad) * R;
+        const y = Math.sin(rad) * R;
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      });
+    }
+    if (typeof gsap !== 'undefined') {
+      gsap.fromTo(tiles, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.05, duration: 0.55, ease: 'expo.out' });
+    }
+    function loop() { angle += 0.35 * dir; render(); raf = requestAnimationFrame(loop); }
+    raf = requestAnimationFrame(loop);
+    sec.addEventListener('wheel', (e) => { dir = e.deltaY >= 0 ? 1 : -1; }, { passive: true });
+    global.__setDemoState = (v) => { angle = parseFloat(v) * 180; render(); };
+    return { destroy: () => cancelAnimationFrame(raf) };
+  }
+  global.initCircleMarqueeDirectional = initCircleMarqueeDirectional;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initCircleMarqueeDirectional(document));
+  else initCircleMarqueeDirectional(document);
+})(window);
+});
+</script>

@@ -1,0 +1,63 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Parallax Image Layers (parallax-image-layers)
+  1. Build the DOM structure from parallax-image-layers.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<style>
+/* Parallax Image Layers (parallax-image-layers) — Decoded from references/osmo/osmo-parallax-image-layers-1440x900.mp4 */
+
+.pil_hero { position: relative; height: 115vh; width: 100vw; overflow: hidden; background: #1c2c38; }
+.pil_layer { position: absolute; inset: 0; will-change: transform; }
+.pil_sky {
+  background: radial-gradient(circle at 50% 22%, #fff8ea 0%, rgba(255,236,204,0.35) 14%, #5a7b8c 45%, #233847 100%);
+}
+.pil_mountain {
+  background: linear-gradient(180deg, transparent 36%, #2c3f4d 36.2%, #1d2c36 100%);
+  clip-path: polygon(0 72%, 28% 48%, 54% 34%, 76% 46%, 100% 68%, 100% 100%, 0 100%);
+}
+.pil_title {
+  display: grid; place-items: center; margin: 0;
+  font-size: clamp(4.2rem, 11vw, 9.5rem); font-weight: 900; letter-spacing: -0.04em; color: #f6f4ef;
+  text-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+.pil_fg { top: auto; height: 48vh; }
+.pil_ridge_svg { width: 100%; height: 100%; display: block; }
+.pil_next { height: 100vh; background: #000; display: grid; place-items: center; font-size: 4rem; color: #fff; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Parallax Image Layers (parallax-image-layers) — Decoded from references/osmo/osmo-parallax-image-layers-1440x900.mp4 */
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+  function initParallaxImageLayers(root) {
+    const scope = root || document;
+    const hero = scope.querySelector('[data-anm-parallax-layers]');
+    if (!hero) return null;
+    const layers = Array.from(hero.querySelectorAll('.pil_layer'));
+
+    function update(p) {
+      layers.forEach((l) => {
+        const sp = parseFloat(l.dataset.speed || '0.5');
+        l.style.transform = `translate3d(0, ${(p * (1 - sp) * 260).toFixed(1)}px, 0)`;
+      });
+    }
+    update(0);
+
+    const st = typeof ScrollTrigger !== 'undefined' ? ScrollTrigger.create({
+      trigger: hero, start: 'top top', end: 'bottom top', scrub: true,
+      onUpdate: (self) => update(self.progress),
+    }) : null;
+    global.__setDemoState = (v) => update(parseFloat(v) || 0.45);
+    return { destroy: () => st && st.kill() };
+  }
+  global.initParallaxImageLayers = initParallaxImageLayers;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initParallaxImageLayers(document));
+  else initParallaxImageLayers(document);
+})(window);
+});
+</script>

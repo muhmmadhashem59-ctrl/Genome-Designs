@@ -1,0 +1,74 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Logo Stack Loader (logo-stack-loader)
+  1. Build the DOM structure from logo-stack-loader.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js" defer></script>
+
+<style>
+/* Logo Stack Loader (logo-stack-loader) — Decoded from references/osmo/osmo-logo-stack-loader-1440x900.mp4 */
+
+.lsl_page { position: relative; height: 100vh; width: 100vw; overflow: hidden; background: #f2f2f2; }
+.lsl_content { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.lsl_asterisk { font-size: 4.5rem; color: #141414; line-height: 1; }
+.lsl_replay { padding: 8px 16px; border-radius: 999px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-size: 0.78rem; }
+.lsl_overlay {
+  position: fixed; inset: 0; z-index: 40; background: #0c0c0c; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  will-change: transform;
+}
+.lsl_stack { position: relative; height: 52px; width: 220px; display: grid; place-items: center; }
+.lsl_layer {
+  position: absolute; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em;
+  color: rgba(255,255,255,0.22); will-change: transform, opacity;
+}
+.lsl_layer.is-front { color: #fff; z-index: 6; }
+.lsl_track { position: absolute; bottom: 52px; width: 96px; height: 2px; background: rgba(255,255,255,0.16); overflow: hidden; }
+.lsl_bar { width: 100%; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left center; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Logo Stack Loader (logo-stack-loader) — Decoded from references/osmo/osmo-logo-stack-loader-1440x900.mp4 */
+'use strict';
+(function (global) {
+  function initLogoStackLoader(root) {
+    const scope = root || document;
+    const page = scope.querySelector('[data-anm-logo-loader]');
+    if (!page) return null;
+    const overlay = page.querySelector('[data-anm-lsl-overlay]');
+    const layers = Array.from(page.querySelectorAll('.lsl_layer'));
+    const bar = page.querySelector('[data-anm-lsl-bar]');
+    let tl = null;
+
+    function play() {
+      if (tl) tl.kill();
+      if (typeof gsap === 'undefined') return;
+      gsap.set(overlay, { yPercent: 0 });
+      gsap.set(bar, { scaleX: 0 });
+      gsap.set(layers, { x: 0, y: 0, opacity: (i) => i === layers.length - 1 ? 1 : 0.18 + i * 0.12 });
+      tl = gsap.timeline();
+      tl.to(bar, { scaleX: 1, duration: 1.55, ease: 'power2.inOut' }, 0)
+        .to(layers.slice(0, -1), {
+          x: (i) => (layers.length - 1 - i) * 10,
+          y: (i) => (layers.length - 1 - i) * 5,
+          duration: 0.55, stagger: 0.04, ease: 'power3.out'
+        }, 0.15)
+        .to(layers.slice(0, -1), { x: 0, y: 0, opacity: 0, duration: 0.45, stagger: 0.03, ease: 'expo.in' }, 1.05)
+        .to(overlay, { yPercent: -100, duration: 0.72, ease: 'expo.inOut' }, 1.68);
+    }
+
+    page.querySelector('[data-anm-lsl-replay]')?.addEventListener('click', play);
+    play();
+    global.__setDemoState = (st) => {
+      if (tl) tl.pause(parseFloat(st) || 0.7);
+    };
+    return { destroy: () => tl && tl.kill() };
+  }
+  global.initLogoStackLoader = initLogoStackLoader;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initLogoStackLoader(document));
+  else initLogoStackLoader(document);
+})(window);
+});
+</script>

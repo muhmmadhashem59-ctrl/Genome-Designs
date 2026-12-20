@@ -1,0 +1,229 @@
+<!-- =========================================================================
+     Distill Laser Token Scanner — Webflow + GSAP Paste-Ready Embed
+     1) Paste the <style> block into Page Settings -> Inside <head> tag
+     2) Paste the HTML markup into a Webflow Embed element
+     3) Paste the <script> blocks into Page Settings -> Before </body> tag
+     
+     ========================================================================= -->
+<style>
+.dst_section {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #f7f6f2; color: #161513; display: flex; flex-direction: column;
+  padding: 20px 5vw 32px; user-select: none;
+}
+.dst_nav { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; margin-bottom: 36px; }
+.dst_links { display: flex; gap: 24px; color: #6c6a64; }
+.dst_links a, .dst_nav_r a { color: inherit; text-decoration: none; }
+.dst_nav_r { display: flex; align-items: center; gap: 12px; }
+.dst_btn_dark {
+  appearance: none; border: 0; background: #181715; color: #fff;
+  font-size: 0.74rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+}
+.dst_btn_orange {
+  appearance: none; border: 0; background: #ff571a; color: #fff;
+  font-size: 0.74rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+}
+
+.dst_hero_grid {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: end; margin-bottom: 36px;
+}
+.dst_eyebrow { display: block; font-size: 0.66rem; letter-spacing: 0.14em; color: #8c8a82; margin-bottom: 10px; }
+.dst_title { margin: 0; font-family: Georgia, serif; font-size: clamp(2.4rem, 4.4vw, 3.8rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.025em; }
+.dst_title em { font-style: italic; color: #54524c; }
+.dst_hero_r p { margin: 0 0 16px; max-width: 390px; font-size: 0.86rem; line-height: 1.55; color: #585650; }
+
+.dst_scanner_stage {
+  position: relative; flex: 1; min-height: 360px; overflow: hidden;
+  border-radius: 18px;
+}
+.dst_counter_badge {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 16;
+  text-align: center;
+}
+.dst_counter_badge span { display: block; font-size: 0.64rem; color: #828078; margin-bottom: 4px; }
+.dst_counter_badge div { display: inline-flex; gap: 6px; align-items: center; }
+.dst_counter_badge b {
+  background: #ff571a; color: #fff; font-size: 0.72rem; padding: 3px 9px; border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dst_counter_badge em {
+  font-style: normal; background: rgba(255, 87, 26, 0.12); color: #c43d0c;
+  font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+}
+
+.dst_layer { position: absolute; inset: 48px 0 0 0; overflow: hidden; }
+.dst_layer--code { clip-path: inset(0 50% 0 0); }
+.dst_layer--visual { clip-path: inset(0 0 0 50%); }
+.dst_track {
+  position: absolute; top: 10px; left: 0; height: calc(100% - 20px);
+  display: flex; gap: 28px; will-change: transform;
+}
+
+.dst_vis_card {
+  width: 440px; height: 100%; border-radius: 18px; overflow: hidden; position: relative;
+  background: #141210; color: #f6f4ef; flex-shrink: 0;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+}
+.dst_vis_card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.68); }
+.dst_vis_inner {
+  position: relative; z-index: 2; height: 100%; padding: 24px 28px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.dst_vis_top { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.dst_vis_inner h3 { margin: 0; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 400; line-height: 1.15; max-width: 300px; }
+.dst_vis_foot { font-size: 0.7rem; opacity: 0.7; }
+
+.dst_code_card {
+  width: 440px; height: 100%; padding: 22px 24px; flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem; line-height: 1.65; color: #6e6c65;
+  background: rgba(255, 255, 255, 0.55); border: 1px dashed rgba(22, 21, 19, 0.14);
+  border-radius: 18px; white-space: pre-wrap;
+}
+.dst_code_card b { color: #d84712; font-weight: 600; }
+
+.dst_laser_beam {
+  position: absolute; top: 44px; bottom: 0; left: 50%; width: 4px;
+  transform: translateX(-50%); z-index: 12;
+  background: linear-gradient(180deg, rgba(255,87,26,0) 0%, #ff6a26 14%, #fff2d6 50%, #ff571a 86%, rgba(255,87,26,0) 100%);
+  box-shadow: 0 0 26px 8px rgba(255, 87, 26, 0.68), 0 0 64px 16px rgba(255, 118, 42, 0.38);
+}
+.dst_sparks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 14; pointer-events: none; }
+</style>
+
+<section class="dst_section" data-anm-distill>
+  <header class="dst_nav">
+    <div class="dst_brand"><strong>Distill</strong></div>
+    <nav class="dst_links"><a href="#p">Product</a><a href="#u">Use cases</a><a href="#r">Resources</a><a href="#pr">Pricing</a></nav>
+    <div class="dst_nav_r"><a href="#s">Sign in</a><button class="dst_btn_dark" type="button">Start a free trial</button><button class="dst_btn_orange" type="button">Book a demo</button></div>
+  </header>
+
+  <div class="dst_hero_grid">
+    <div>
+      <span class="dst_eyebrow">AI READABILITY</span>
+      <h1 class="dst_title">Built for people.<br><em>Read by machines.</em></h1>
+    </div>
+    <div class="dst_hero_r">
+      <p>Distill detects AI agents at the edge and serves them a clean, token-light version of every page, without changing a pixel of what people see.</p>
+      <button class="dst_btn_orange" type="button">Explore Distill</button>
+    </div>
+  </div>
+
+  <!-- Live laser scanner stage -->
+  <div class="dst_scanner_stage" data-anm-dst-stage>
+    <div class="dst_counter_badge">
+      <span>Token reduction</span>
+      <div><b data-anm-dst-saved>-27,840</b> <em>89% less</em></div>
+    </div>
+
+    <!-- Left layer: Clean semantic HTML/Markdown tokens (clipped to left of laser) -->
+    <div class="dst_layer dst_layer--code">
+      <div class="dst_track" data-anm-dst-track-code></div>
+    </div>
+
+    <!-- Right layer: Rich visual marketing cards (clipped to right of laser) -->
+    <div class="dst_layer dst_layer--visual">
+      <div class="dst_track" data-anm-dst-track-visual></div>
+    </div>
+
+    <!-- Glowing orange laser beam + live spark canvas -->
+    <div class="dst_laser_beam" aria-hidden="true"></div>
+    <canvas class="dst_sparks" data-anm-dst-sparks></canvas>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+'use strict';
+(function (global) {
+  var CARDS = [
+    { brand: 'KESSLER', title: 'The Kessler vision: materials that outlast the people who made them.', meta: 'Manifesto · 6 min', tag: '<h1>The Kessler vision</h1>\n<p>Materials that outlast the people who made them.</p>\n<meta tokens="48" saved="91%"/>' },
+    { brand: 'KESSLER ALLOY', title: 'The carbon-negative structural alloy.', meta: 'Spec sheet · 4 min', tag: '<h1>Carbon-negative alloy</h1>\n<p>Zero-slag forged titanium lattice for aerospace frames.</p>\n<meta tokens="52" saved="89%"/>' },
+    { brand: 'NORTHFOLD', title: 'Quiet acoustic panels milled from recycled wool.', meta: 'Catalog · 3 min', tag: '<h1>Acoustic panels</h1>\n<p>Milled from post-industrial Nordic wool fiber.</p>\n<meta tokens="41" saved="92%"/>' },
+    { brand: 'MERID LAB', title: 'Every spoke tensioned by hand in Vienna.', meta: 'Journal · 5 min', tag: '<h1>Hand-built wheels</h1>\n<p>Laced, trued, and stress-relieved across 3 weeks.</p>\n<meta tokens="44" saved="88%"/>' }
+  ];
+
+  function initDistill(root) {
+    root = root || document.querySelector('[data-anm-distill]');
+    if (!root) return null;
+    var trackVis = root.querySelector('[data-anm-dst-track-visual]');
+    var trackCode = root.querySelector('[data-anm-dst-track-code]');
+    var savedEl = root.querySelector('[data-anm-dst-saved]');
+    var canvas = root.querySelector('[data-anm-dst-sparks]');
+    var ctx = canvas.getContext('2d');
+    var photos = (global.DemoAssets && global.DemoAssets.PHOTOS) ? Object.values(global.DemoAssets.PHOTOS) : [];
+
+    var allCards = CARDS.concat(CARDS);
+    trackVis.innerHTML = '';
+    trackCode.innerHTML = '';
+    allCards.forEach(function (c, i) {
+      var vc = document.createElement('div');
+      vc.className = 'dst_vis_card';
+      vc.innerHTML =
+        '<img src="' + (photos.length ? photos[i % photos.length] : '') + '" alt="" />' +
+        '<div class="dst_vis_inner"><div class="dst_vis_top">' + c.brand + '</div><h3>' + c.title + '</h3><div class="dst_vis_foot">' + c.meta + '</div></div>';
+      trackVis.appendChild(vc);
+
+      var cc = document.createElement('div');
+      cc.className = 'dst_code_card';
+      cc.innerHTML = '<b>&lt;article&gt;</b>\n  ' + c.tag.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '\n<b>&lt;/article&gt;</b>';
+      trackCode.appendChild(cc);
+    });
+
+    // Live ember sparks flying off the vertical laser line
+    var sparks = [];
+    for (var s = 0; s < 75; s++) {
+      sparks.push({ x: 0, y: Math.random(), vx: 0.6 + Math.random() * 2.8, vy: (Math.random() - 0.5) * 1.4, life: Math.random(), sz: 1.2 + Math.random() * 2.2 });
+    }
+    function resize() {
+      var r = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(r.width));
+      canvas.height = Math.max(1, Math.floor(r.height));
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var x = 0;
+    var loopW = CARDS.length * (440 + 28);
+    function tick() {
+      x = (x + 1.4) % loopW;
+      var tr = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+      trackVis.style.transform = tr;
+      trackCode.style.transform = tr;
+
+      if (savedEl) {
+        var val = 24200 + Math.round(Math.sin(x * 0.02) * 3800);
+        savedEl.textContent = '-' + val.toLocaleString();
+      }
+
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      var bx = W * 0.5;
+      for (var i = 0; i < sparks.length; i++) {
+        var p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy * 0.0025;
+        p.life -= 0.022;
+        if (p.life <= 0) {
+          p.x = 0;
+          p.y = 0.14 + Math.random() * 0.82;
+          p.vx = (Math.random() > 0.25 ? 1 : -0.6) * (0.8 + Math.random() * 3.0);
+          p.vy = (Math.random() - 0.5) * 1.8;
+          p.life = 0.5 + Math.random() * 0.5;
+        }
+        ctx.fillStyle = 'rgba(255, 112, 36, ' + p.life.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(bx + p.x, p.y * H, p.sz, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (global.gsap && global.gsap.ticker) global.gsap.ticker.add(tick);
+    else (function loop() { tick(); requestAnimationFrame(loop); })();
+    return { destroy: function () { if (global.gsap) global.gsap.ticker.remove(tick); } };
+  }
+  global.initDistill = initDistill;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { initDistill(); });
+  else initDistill();
+})(window);
+</script>

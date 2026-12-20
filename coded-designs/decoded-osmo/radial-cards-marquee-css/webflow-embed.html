@@ -1,0 +1,173 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Radial Cards Marquee (radial-cards-marquee-css) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.rcm_section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #dedede;
+  color: #111111;
+  user-select: none;
+}
+.rcm_header {
+  position: relative;
+  z-index: 8;
+  text-align: center;
+  padding-top: 15vh;
+  pointer-events: none;
+}
+.rcm_title {
+  margin: 0;
+  font-size: clamp(3rem, 6.8vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #111111;
+}
+
+.rcm_wheel_stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44vh;
+  bottom: 0;
+  overflow: visible;
+}
+.rcm_orbit_ring {
+  position: absolute;
+  left: 50%;
+  top: 112vh;
+  width: 196vh;
+  height: 196vh;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(17, 17, 17, 0.14);
+  pointer-events: none;
+}
+.rcm_wheel {
+  position: absolute;
+  left: 50%;
+  top: 112vh;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.rcm_card {
+  position: absolute;
+  width: clamp(230px, 22vw, 315px);
+  padding: 10px 10px 12px;
+  border-radius: 10px;
+  background: #131315;
+  color: #f4f4f2;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.22);
+  transform-origin: center center;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+}
+.rcm_card:hover {
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+}
+.rcm_card_media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1f1f23;
+}
+.rcm_card_media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rcm_card_label {
+  margin-top: 9px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(244, 244, 242, 0.86);
+  letter-spacing: -0.01em;
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  var CARDS = [
+    'Pixelate Image Render Effect',
+    'Directional List Hover',
+    'Flick Cards Slider',
+    'Face Follow Cursor (Mascot)',
+    'Liquid Glass Carousel',
+    'Infinite Dome Grid',
+    'Spatial Cards Slider',
+    'Curved Wipe Transition',
+    'Wavy Accordion',
+    'Parallax Image Layers',
+    'Folder Tabs Showcase',
+    'Number Odometer Counter'
+  ];
+
+  function initRadialCardsMarquee(root) {
+    root = root || document.querySelector('[data-anm-radial-marquee]');
+    if (!root) return null;
+    var wheel = root.querySelector('[data-anm-rcm-wheel]');
+    var photos = (global.DemoAssets && global.DemoAssets.PHOTOS) ? Object.values(global.DemoAssets.PHOTOS) : [];
+
+    wheel.innerHTML = '';
+    var items = [];
+    CARDS.forEach(function (title, i) {
+      var card = document.createElement('article');
+      card.className = 'rcm_card';
+      var src = photos.length ? photos[i % photos.length] : '';
+      card.innerHTML =
+        '<div class="rcm_card_media"><img src="' + src + '" alt="' + title + '" /></div>' +
+        '<div class="rcm_card_label">' + title + '</div>';
+      wheel.appendChild(card);
+      items.push(card);
+    });
+
+    function layoutCards() {
+      var R = window.innerHeight * 0.98;
+      var n = items.length;
+      for (var i = 0; i < n; i++) {
+        var deg = (i / n) * 360;
+        var rad = (deg - 90) * (Math.PI / 180);
+        var x = Math.cos(rad) * R;
+        var y = Math.sin(rad) * R;
+        items[i].style.left = x.toFixed(1) + 'px';
+        items[i].style.top = y.toFixed(1) + 'px';
+        items[i].style.transform = 'translate(-50%, -50%) rotate(' + deg.toFixed(2) + 'deg)';
+      }
+    }
+    layoutCards();
+    window.addEventListener('resize', layoutCards);
+
+    var state = { rot: 0, speed: 0.085, paused: false };
+    wheel.addEventListener('pointerenter', function () { state.paused = true; });
+    wheel.addEventListener('pointerleave', function () { state.paused = false; });
+
+    function tick() {
+      if (!state.paused) state.rot -= state.speed;
+      wheel.style.transform = 'rotate(' + state.rot.toFixed(3) + 'deg)';
+    }
+
+    if (global.gsap && global.gsap.ticker) {
+      global.gsap.ticker.add(tick);
+    } else {
+      (function loop() { tick(); requestAnimationFrame(loop); })();
+    }
+
+    return { destroy: function () { if (global.gsap) global.gsap.ticker.remove(tick); } };
+  }
+
+  global.initRadialCardsMarquee = initRadialCardsMarquee;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initRadialCardsMarquee(); });
+  } else {
+    initRadialCardsMarquee();
+  }
+})(window);
+});
+</script>

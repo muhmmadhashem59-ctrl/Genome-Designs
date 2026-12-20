@@ -1,0 +1,10 @@
+/* Film Grain Effect (film-grain-effect) — Decoded from references/osmo/osmo-film-grain-effect-1440x900.mp4 */
+
+.fge_section { position: relative; height: 100vh; width: 100vw; overflow: hidden; display: grid; place-items: center; }
+.fge_bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 12% 35%, #d6c5b3 0%, rgba(45,22,12,0.92) 28%, #8f4720 68%, #4d220e 100%);
+  filter: blur(22px) scale(1.1);
+}
+.fge_grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; mix-blend-mode: overlay; pointer-events: none; }
+.fge_title { position: relative; z-index: 2; margin: 0; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 900; letter-spacing: -0.02em; color: #ff9438; }

@@ -1,0 +1,294 @@
+<!-- =========================================================================
+     Folio Room Interactive Library — Webflow + GSAP Paste-Ready Embed
+     1) Paste the <style> block into Page Settings -> Inside <head> tag
+     2) Paste the HTML markup into a Webflow Embed element
+     3) Paste the <script> blocks into Page Settings -> Before </body> tag
+     
+     ========================================================================= -->
+<style>
+.frl_scene {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #f5f2eb; color: #171614; user-select: none;
+}
+.frl_nav {
+  position: relative; z-index: 20; display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 22px 32px; font-size: 0.72rem;
+}
+.frl_meta span { color: #848078; }
+.frl_brand { text-align: center; font-weight: 700; font-size: 0.94rem; line-height: 1.05; }
+.frl_shelf_btn {
+  appearance: none; border: 1px solid rgba(23,22,20,0.14); background: #fff;
+  color: #171614; font-size: 0.74rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+}
+.frl_shelf_btn span {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px;
+  border-radius: 50%; background: #171614; color: #fff; font-size: 0.66rem;
+}
+
+.frl_center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 8; text-align: center; pointer-events: none;
+}
+.frl_title {
+  margin: 0 0 12px; font-size: clamp(2.4rem, 4.4vw, 3.8rem); font-weight: 500;
+  letter-spacing: -0.04em; line-height: 1.08;
+}
+.frl_inline_book {
+  display: inline-block; width: 0.72em; height: 0.92em; vertical-align: -0.14em;
+  border-radius: 4px; background: #e84b1a; box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  transition: background 0.4s ease;
+}
+.frl_sub { margin: 0 0 18px; font-size: 0.82rem; color: #747068; }
+.frl_cta {
+  pointer-events: auto; appearance: none; border: 0; background: #171614; color: #f5f2eb;
+  font-size: 0.76rem; font-weight: 500; padding: 11px 22px; border-radius: 999px; cursor: pointer;
+}
+
+.frl_ring { position: absolute; inset: 0; z-index: 4; }
+.frl_book {
+  position: absolute; left: 50%; top: 50%; width: 136px; height: 182px;
+  margin-left: -68px; margin-top: -91px; border-radius: 4px 10px 10px 4px;
+  padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 18px 38px rgba(0,0,0,0.14); cursor: pointer;
+  border-left: 4px solid rgba(0,0,0,0.14); transition: box-shadow 0.25s;
+}
+.frl_book:hover { box-shadow: 0 26px 52px rgba(0,0,0,0.24); }
+.frl_book strong { font-size: 1.08rem; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
+.frl_book span { font-size: 0.62rem; opacity: 0.72; }
+
+.frl_detail {
+  position: fixed; inset: 0; z-index: 40; background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(18px); display: none; align-items: center; justify-content: center;
+}
+.frl_detail.is-open { display: flex; }
+.frl_close {
+  position: absolute; top: 24px; left: 28px; width: 38px; height: 38px; border-radius: 50%;
+  border: 0; background: #171614; color: #fff; font-size: 1.2rem; cursor: pointer;
+}
+.frl_detail_grid { display: grid; grid-template-columns: 320px 360px; gap: 60px; align-items: center; }
+.frl_book_3d { position: relative; width: 250px; height: 340px; perspective: 1200px; margin: 0 auto; }
+.frl_page_inside {
+  position: absolute; inset: 0; border-radius: 4px 10px 10px 4px;
+  background: #fdfcf9; border: 1px solid rgba(0,0,0,0.12); padding: 28px 24px;
+  box-shadow: 0 22px 54px rgba(0,0,0,0.12);
+}
+.frl_page_inside span { font-size: 0.62rem; letter-spacing: 0.1em; color: #8a867e; }
+.frl_page_inside h3 { margin: 10px 0 12px; font-size: 1.3rem; }
+.frl_page_inside p { font-size: 0.78rem; line-height: 1.5; color: #5c5850; }
+.frl_cover_flap {
+  position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; padding: 26px 22px;
+  background: #2f5b46; color: #fff; transform-origin: left center;
+  box-shadow: 0 24px 54px rgba(0,0,0,0.22); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.frl_book_3d.is-opened .frl_cover_flap { transform: rotateY(-132deg); }
+.frl_cover_flap strong { font-size: 1.8rem; line-height: 1.04; letter-spacing: -0.03em; }
+
+.frl_d_eyebrow { font-size: 0.66rem; letter-spacing: 0.12em; color: #827e76; }
+.frl_detail_info h2 { margin: 8px 0 4px; font-size: 2.2rem; letter-spacing: -0.03em; }
+.frl_d_author { font-size: 0.82rem; color: #726e66; margin-bottom: 20px; }
+.frl_d_stats { display: flex; gap: 26px; margin-bottom: 18px; }
+.frl_d_stats b { display: block; font-size: 1.1rem; }
+.frl_d_stats span { font-size: 0.68rem; color: #827e76; }
+.frl_d_desc { font-size: 0.84rem; line-height: 1.55; color: #4c4842; margin: 0 0 22px; }
+.frl_d_btns { display: flex; gap: 10px; }
+.frl_btn_light {
+  appearance: none; border: 1px solid rgba(23,22,20,0.2); background: #fff; color: #171614;
+  font-size: 0.76rem; font-weight: 600; padding: 11px 20px; border-radius: 999px; cursor: pointer;
+}
+
+.frl_bottom_bar {
+  position: absolute; left: 32px; right: 32px; bottom: 20px; z-index: 16;
+  display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: #78746c;
+}
+.frl_view_pills { display: flex; gap: 6px; }
+.frl_view_pills button {
+  appearance: none; border: 1px solid rgba(23,22,20,0.16); background: #fff; color: #171614;
+  font-size: 0.7rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+.frl_view_pills button.is-active { background: #171614; color: #fff; border-color: #171614; }
+</style>
+
+<section class="frl_scene" data-anm-folio-room>
+  <header class="frl_nav">
+    <div class="frl_meta"><strong>2,400</strong> books &middot; <strong>186</strong> curators<br><span>Updated every Friday</span></div>
+    <div class="frl_brand"><strong>Folio<br>Room</strong></div>
+    <button class="frl_shelf_btn" type="button" data-anm-frl-shelf-btn>My Shelf <span data-anm-frl-count>0</span></button>
+  </header>
+
+  <div class="frl_center" data-anm-frl-home>
+    <h1 class="frl_title">One Shelf for<br>Every <span class="frl_inline_book" data-anm-frl-mini></span> Curious Mind.</h1>
+    <p class="frl_sub">A digital library of design books for curious creatives.</p>
+    <button class="frl_cta" type="button" data-anm-frl-toggle-view>View Collections &rarr;</button>
+  </div>
+
+  <div class="frl_ring" data-anm-frl-ring></div>
+
+  <!-- 3D Book Detail Modal -->
+  <div class="frl_detail" data-anm-frl-detail aria-hidden="true">
+    <button class="frl_close" type="button" data-anm-frl-close>&times;</button>
+    <div class="frl_detail_grid">
+      <div class="frl_book_3d" data-anm-frl-book3d>
+        <div class="frl_page_inside">
+          <span data-anm-frl-dcat>BRANDING &middot; FOLIO ROOM</span>
+          <h3 data-anm-frl-dtitle-in>Shaping Identity</h3>
+          <p data-anm-frl-dblurb-in>Identity systems as places people want to belong to — with case files from twelve studios.</p>
+        </div>
+        <div class="frl_cover_flap" data-anm-frl-flap>
+          <strong data-anm-frl-dtitle-cov>Shaping Identity</strong>
+        </div>
+      </div>
+      <div class="frl_detail_info">
+        <span class="frl_d_eyebrow" data-anm-frl-deyebrow>BRANDING &middot; 2022</span>
+        <h2 data-anm-frl-dtitle>Shaping Identity</h2>
+        <div class="frl_d_author" data-anm-frl-dauthor>by Elena Marsh</div>
+        <div class="frl_d_stats">
+          <div><b data-anm-frl-dpages>304</b><span>pages</span></div>
+          <div><b data-anm-frl-dyear>2022</b><span>edition</span></div>
+          <div><b data-anm-frl-drating>4.9</b><span>curator score</span></div>
+        </div>
+        <p class="frl_d_desc" data-anm-frl-ddesc>Identity systems as places people want to belong to — with case files from twelve studios.</p>
+        <div class="frl_d_btns">
+          <button class="frl_cta" type="button" data-anm-frl-open-cover>Open cover</button>
+          <button class="frl_btn_light" type="button" data-anm-frl-add>Add to shelf</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frl_bottom_bar">
+    <span>Drag to browse &middot; Scroll to spin &middot; Click to inspect</span>
+    <div class="frl_view_pills">
+      <button class="is-active" type="button" data-anm-frl-mode="disk">Disk</button>
+      <button type="button" data-anm-frl-mode="grid">Grid</button>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+'use strict';
+(function (global) {
+  var BOOKS = [
+    { t: 'Small Ideas, Big Change', cat: 'STRATEGY', bg: '#e85826', fg: '#171614', a: 'M. Lind', y: 2024, p: 248, r: '4.8' },
+    { t: 'Type Weather', cat: 'TYPOGRAPHY', bg: '#3e78ff', fg: '#ffffff', a: 'K. Osei', y: 2023, p: 212, r: '4.9' },
+    { t: 'Make it Matter', cat: 'TYPOGRAPHY', bg: '#c9b8f2', fg: '#171614', a: 'Theo Brandt', y: 2025, p: 176, r: '4.6' },
+    { t: 'Shaping Identity', cat: 'BRANDING', bg: '#2f5b46', fg: '#ffffff', a: 'Elena Marsh', y: 2022, p: 304, r: '4.9' },
+    { t: 'Rules of Marks', cat: 'BRANDING', bg: '#f4f0e8', fg: '#171614', a: 'H. Vogt', y: 2024, p: 280, r: '4.7' },
+    { t: 'LOUD', cat: 'POSTERS', bg: '#ef5b1c', fg: '#171614', a: 'N. Sato', y: 2025, p: 192, r: '4.8' },
+    { t: 'GRID', cat: 'LAYOUT', bg: '#ecebe6', fg: '#171614', a: 'J. Muller', y: 2021, p: 320, r: '5.0' },
+    { t: 'Signal & Noise', cat: 'SYSTEMS', bg: '#d9df38', fg: '#171614', a: 'R. Alvarez', y: 2024, p: 264, r: '4.7' },
+    { t: 'The Honest Page', cat: 'EDITORIAL', bg: '#f8f5ef', fg: '#171614', a: 'C. Laurent', y: 2023, p: 236, r: '4.8' },
+    { t: 'Letters in Motion', cat: 'MOTION', bg: '#73b342', fg: '#171614', a: 'S. Park', y: 2025, p: 208, r: '4.9' },
+    { t: 'Form & Ink', cat: 'PRINT', bg: '#f08db4', fg: '#ffffff', a: 'A. Weber', y: 2022, p: 254, r: '4.7' },
+    { t: 'Silver Plate', cat: 'ARCHIVE', bg: '#c9c8c4', fg: '#171614', a: 'D. Novak', y: 2023, p: 290, r: '4.6' }
+  ];
+
+  function initFolioRoom(root) {
+    root = root || document.querySelector('[data-anm-folio-room]');
+    if (!root) return null;
+    var ring = root.querySelector('[data-anm-frl-ring]');
+    var mini = root.querySelector('[data-anm-frl-mini]');
+    var detail = root.querySelector('[data-anm-frl-detail]');
+    var book3d = root.querySelector('[data-anm-frl-book3d]');
+    var flap = root.querySelector('[data-anm-frl-flap]');
+    var countEl = root.querySelector('[data-anm-frl-count]');
+    var shelfCount = 0;
+
+    ring.innerHTML = '';
+    var els = [];
+    BOOKS.forEach(function (b, i) {
+      var el = document.createElement('article');
+      el.className = 'frl_book';
+      el.style.background = b.bg;
+      el.style.color = b.fg;
+      el.innerHTML = '<strong>' + b.t + '</strong><span>' + b.a + '</span>';
+      el.addEventListener('click', function () { openBook(b); });
+      ring.appendChild(el);
+      els.push(el);
+    });
+
+    function openBook(b) {
+      book3d.classList.remove('is-opened');
+      flap.style.background = b.bg;
+      flap.style.color = b.fg;
+      root.querySelector('[data-anm-frl-dtitle-cov]').textContent = b.t;
+      root.querySelector('[data-anm-frl-dtitle-in]').textContent = b.t;
+      root.querySelector('[data-anm-frl-dtitle]').textContent = b.t;
+      root.querySelector('[data-anm-frl-dauthor]').textContent = 'by ' + b.a;
+      root.querySelector('[data-anm-frl-deyebrow]').textContent = b.cat + ' · ' + b.y;
+      root.querySelector('[data-anm-frl-dpages]').textContent = String(b.p);
+      root.querySelector('[data-anm-frl-dyear]').textContent = String(b.y);
+      root.querySelector('[data-anm-frl-drating]').textContent = b.r;
+      detail.classList.add('is-open');
+      detail.setAttribute('aria-hidden', 'false');
+    }
+
+    root.querySelector('[data-anm-frl-close]').addEventListener('click', function () {
+      detail.classList.remove('is-open');
+      detail.setAttribute('aria-hidden', 'true');
+    });
+    root.querySelector('[data-anm-frl-open-cover]').addEventListener('click', function () {
+      book3d.classList.toggle('is-opened');
+    });
+    root.querySelector('[data-anm-frl-add]').addEventListener('click', function (e) {
+      shelfCount++;
+      countEl.textContent = String(shelfCount);
+      e.target.textContent = 'On your shelf ✓';
+      setTimeout(function () { e.target.textContent = 'Add to shelf'; }, 1400);
+    });
+
+    var mode = 'disk';
+    var state = { angle: 0, vel: 0.0024 };
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll('[data-anm-frl-mode]'));
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-anm-frl-mode');
+        modeBtns.forEach(function (x) { x.classList.toggle('is-active', x === btn); });
+      });
+    });
+
+    var colorIdx = 0;
+    setInterval(function () {
+      colorIdx = (colorIdx + 1) % BOOKS.length;
+      if (mini) mini.style.background = BOOKS[colorIdx].bg;
+    }, 1100);
+
+    function render() {
+      var W = root.clientWidth || window.innerWidth;
+      var H = root.clientHeight || window.innerHeight;
+      var rx = Math.max(360, W * 0.41);
+      var ry = Math.max(250, H * 0.40);
+      for (var i = 0; i < els.length; i++) {
+        if (mode === 'disk') {
+          var a = (i / els.length) * Math.PI * 2 + state.angle;
+          var x = Math.cos(a) * rx;
+          var y = Math.sin(a) * ry;
+          var deg = (Math.sin(a * 2) * 14);
+          els[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + deg.toFixed(1) + 'deg)';
+        } else {
+          var col = i % 4, row = Math.floor(i / 4);
+          var gx = (col - 1.5) * 165;
+          var gy = (row - 1) * 205;
+          els[i].style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0) rotate(0deg)';
+        }
+      }
+    }
+
+    function tick() {
+      if (mode === 'disk') {
+        state.angle += state.vel;
+        state.vel += (0.0024 - state.vel) * 0.04;
+      }
+      render();
+    }
+    if (global.gsap && global.gsap.ticker) global.gsap.ticker.add(tick);
+    else (function loop() { tick(); requestAnimationFrame(loop); })();
+    root.addEventListener('wheel', function (e) { state.vel += e.deltaY * 0.00025; }, { passive: true });
+    render();
+    return { openFirst: function () { openBook(BOOKS[3]); } };
+  }
+  global.initFolioRoom = initFolioRoom;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { initFolioRoom(); });
+  else initFolioRoom();
+})(window);
+</script>

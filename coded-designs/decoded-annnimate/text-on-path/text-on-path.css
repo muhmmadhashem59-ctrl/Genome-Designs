@@ -1,0 +1,6 @@
+/* Text on Path (text-on-path) — Decoded from references/annnimate/annnimate-text-on-path.mp4 */
+
+.top_section { position: relative; min-height: 280vh; background: #f4f3ef; }
+.top_sticky { position: sticky; top: 0; height: 100vh; width: 100%; display: grid; place-items: center; overflow: hidden; }
+.top_svg { width: 100%; height: auto; overflow: visible; }
+.top_text { font-family: 'Georgia', serif; font-size: 32px; fill: #181816; letter-spacing: 0.01em; }

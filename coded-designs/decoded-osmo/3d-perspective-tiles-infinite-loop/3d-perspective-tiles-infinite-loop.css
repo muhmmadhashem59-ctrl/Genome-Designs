@@ -1,0 +1,11 @@
+/* 3D Perspective Tiles Infinite Loop (3d-perspective-tiles-infinite-loop) — Decoded from references/osmo/osmo-3d-perspective-tiles-infinite-loop-1440x900.mp4 */
+
+.ptl_section { height: 100vh; width: 100vw; background: #120d0d; overflow: hidden; perspective: 1100px; display: grid; place-items: center; cursor: grab; user-select: none; }
+.ptl_stage { position: relative; width: 340px; height: 240px; transform-style: preserve-3d; }
+.ptl_card {
+  position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
+  display: grid; place-items: center; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  will-change: transform, opacity;
+}
+.ptl_card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ptl_card span { position: relative; z-index: 2; font-size: 2rem; font-weight: 800; letter-spacing: 0.04em; color: #f6f4ef; text-shadow: 0 4px 18px rgba(0,0,0,0.45); }

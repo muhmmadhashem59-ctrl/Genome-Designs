@@ -1,0 +1,89 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Number Odometer (number-odometer)
+  1. Build the DOM structure from number-odometer.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js" defer></script>
+
+<style>
+/* Number Odometer (number-odometer) — Decoded from references/osmo/osmo-number-odometer-1440x900.mp4 */
+
+.no_section { height: 100vh; width: 100vw; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.no_kicker { font-size: 0.72rem; letter-spacing: 0.14em; color: #7a7a7a; }
+.no_value { display: flex; align-items: center; font-size: clamp(3.4rem, 7vw, 6.2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.no_slot { height: 1em; overflow: hidden; display: inline-flex; flex-direction: column; }
+.no_strip { display: flex; flex-direction: column; will-change: transform; }
+.no_strip span { display: block; height: 1em; line-height: 1em; flex-shrink: 0; text-align: center; }
+.no_sep { padding: 0 0.04em; }
+.no_sub { font-size: 0.78rem; color: #666; }
+.no_toggle { margin-top: 24px; padding: 8px 16px; border-radius: 999px; border: 1px solid #333; background: #141414; color: #fff; cursor: pointer; font-size: 0.76rem; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Number Odometer (number-odometer) — Decoded from references/osmo/osmo-number-odometer-1440x900.mp4 */
+'use strict';
+(function (global) {
+  function initNumberOdometer(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-odometer]');
+    if (!sec) return null;
+    const valEl = sec.querySelector('[data-anm-no-val]');
+    const targetStr = '€' + (sec.dataset.target || '248.750');
+    valEl.innerHTML = '';
+
+    const strips = [];
+    Array.from(targetStr).forEach((ch) => {
+      if (/\d/.test(ch)) {
+        const slot = document.createElement('span');
+        slot.className = 'no_slot';
+        const strip = document.createElement('span');
+        strip.className = 'no_strip';
+        for (let r = 0; r < 20; r++) {
+          const d = document.createElement('span');
+          d.textContent = String(r % 10);
+          strip.appendChild(d);
+        }
+        slot.appendChild(strip);
+        valEl.appendChild(slot);
+        strips.push({ el: strip, digit: parseInt(ch, 10) });
+      } else {
+        const sep = document.createElement('span');
+        sep.className = 'no_sep';
+        sep.textContent = ch;
+        valEl.appendChild(sep);
+      }
+    });
+
+    let atTarget = false;
+    function roll(toTarget) {
+      atTarget = toTarget;
+      strips.forEach((s, idx) => {
+        const targetRow = toTarget ? (10 + s.digit) : 0;
+        const yPct = -(targetRow / 20) * 100;
+        if (typeof gsap !== 'undefined') {
+          gsap.to(s.el, { yPercent: yPct, duration: 1.35 + idx * 0.12, ease: 'expo.inOut', overwrite: 'auto' });
+        } else {
+          s.el.style.transform = `translateY(${yPct}%)`;
+        }
+      });
+    }
+
+    sec.querySelector('[data-anm-no-toggle]')?.addEventListener('click', () => roll(!atTarget));
+    roll(true);
+    global.__setDemoState = (st) => {
+      const f = parseFloat(st) || 1;
+      strips.forEach((s) => {
+        const row = (10 + s.digit) * f;
+        s.el.style.transform = `translateY(${-(row / 20) * 100}%)`;
+      });
+    };
+    return { destroy: () => {} };
+  }
+  global.initNumberOdometer = initNumberOdometer;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initNumberOdometer(document));
+  else initNumberOdometer(document);
+})(window);
+});
+</script>

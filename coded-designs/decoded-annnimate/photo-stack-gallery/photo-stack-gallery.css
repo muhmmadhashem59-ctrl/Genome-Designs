@@ -1,0 +1,27 @@
+/* Photo Stack Gallery (photo-stack-gallery) — Decoded from references/annnimate/annnimate-photo-stack-gallery.mp4 */
+
+.psg_section { position: relative; height: 100vh; width: 100vw; background: #f4f3ef; overflow: hidden; }
+.psg_topbar {
+  position: absolute; top: 22px; left: 28px; right: 28px; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: system-ui, sans-serif; font-size: 0.72rem; color: #7e7b74;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+}
+.psg_section.is-open .psg_topbar { opacity: 1; pointer-events: auto; }
+.psg_close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(24,24,22,0.2); background: #fff; cursor: pointer; font-size: 1rem; }
+.psg_copy {
+  position: absolute; left: 32%; top: 50%; transform: translateY(-50%); max-width: 260px;
+  opacity: 0; pointer-events: none; transition: opacity 0.45s ease;
+}
+.psg_section.is-open .psg_copy { opacity: 1; }
+.psg_copy h1 { margin: 0 0 6px; font-size: 2.3rem; font-weight: 400; }
+.psg_copy small { display: block; font-family: system-ui, sans-serif; font-size: 0.72rem; color: #9c9890; margin-bottom: 14px; }
+.psg_copy p { margin: 0 0 18px; font-family: system-ui, sans-serif; font-size: 0.78rem; color: #7e7b74; line-height: 1.5; }
+.psg_copy strong { font-family: system-ui, sans-serif; font-size: 0.78rem; color: #181816; }
+.psg_cards { position: absolute; inset: 0; }
+.psg_card {
+  position: absolute; left: 0; top: 0; border-radius: 22px; overflow: hidden;
+  background: #141414; cursor: pointer; box-shadow: 0 22px 54px rgba(0,0,0,0.18);
+  will-change: transform, width, height;
+}
+.psg_card img { width: 100%; height: 100%; object-fit: cover; display: block; }

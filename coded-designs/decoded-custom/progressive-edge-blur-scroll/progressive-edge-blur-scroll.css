@@ -1,0 +1,26 @@
+/* Progressive Edge Blur Scroll (progressive-edge-blur-scroll) — Decoded from references/custom/preview.mp4 | GSAP + Webflow Compatible */
+
+.peb_wrap { position: relative; min-height: 100vh; background: #fff; }
+.peb_article { max-width: 580px; margin: 0 auto; padding: 26vh 24px 32vh; display: flex; flex-direction: column; gap: 38px; }
+.peb_article p { margin: 0; font-size: 1.06rem; line-height: 1.78; color: #4a4a50; }
+.peb_media { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
+.peb_media img { width: 100%; height: auto; display: block; }
+
+.peb_blur { position: fixed; left: 0; right: 0; height: 170px; pointer-events: none; z-index: 20; }
+.peb_top { top: 0; }
+.peb_bottom { bottom: 0; }
+.peb_blur > div:not(.peb_haze) {
+  position: absolute; inset: 0;
+  backdrop-filter: blur(var(--b));
+  -webkit-backdrop-filter: blur(var(--b));
+}
+.peb_top > div:not(.peb_haze) {
+  mask-image: linear-gradient(to top, transparent var(--s), #000 var(--e));
+  -webkit-mask-image: linear-gradient(to top, transparent var(--s), #000 var(--e));
+}
+.peb_bottom > div:not(.peb_haze) {
+  mask-image: linear-gradient(to bottom, transparent var(--s), #000 var(--e));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--s), #000 var(--e));
+}
+.peb_top .peb_haze { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 38%, transparent 100%); }
+.peb_bottom .peb_haze { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 38%, transparent 100%); }

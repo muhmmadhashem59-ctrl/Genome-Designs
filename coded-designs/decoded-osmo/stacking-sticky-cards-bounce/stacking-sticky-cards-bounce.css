@@ -1,0 +1,12 @@
+/* Stacking Sticky Cards Bounce (stacking-sticky-cards-bounce) — Decoded from references/osmo/osmo-stacking-sticky-cards-bounce-1440x900.mp4 */
+
+.ssc_section { position: relative; min-height: 320vh; background: #d8cfc4; }
+.ssc_sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; display: grid; place-items: center; }
+.ssc_card {
+  position: absolute; width: min(640px, 86vw); height: 360px; border-radius: 16px;
+  padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.16); will-change: transform;
+}
+.ssc_num { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+.ssc_card h2 { margin: 0; font-size: 2.1rem; font-weight: 600; line-height: 1.08; }
+.ssc_card ul { list-style: none; padding: 0; margin: 0; font-size: 0.82rem; opacity: 0.78; line-height: 1.5; }

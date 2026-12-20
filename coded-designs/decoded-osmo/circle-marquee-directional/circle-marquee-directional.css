@@ -1,0 +1,10 @@
+/* Circle Marquee Directional (circle-marquee-directional) — Decoded from references/osmo/osmo-circle-marquee-directional-1440x900.mp4 */
+
+.cmd_section { position: relative; height: 100vh; width: 100vw; background: #e8e5de; overflow: hidden; display: grid; place-items: center; }
+.cmd_ring { position: relative; width: 0; height: 0; }
+.cmd_tile {
+  position: absolute; width: 88px; height: 88px; margin: -44px 0 0 -44px;
+  overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  will-change: transform, opacity;
+}
+.cmd_tile img { width: 100%; height: 100%; object-fit: cover; display: block; }

@@ -1,0 +1,64 @@
+.dfh_page { position: relative; width: 100%; background: #0c1522; color: #f6f8fb; }
+.dfh_nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px; pointer-events: none;
+}
+.dfh_nav_left, .dfh_nav_right { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+.dfh_pill {
+  appearance: none; border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(16, 26, 40, 0.35); backdrop-filter: blur(12px);
+  color: #f6f8fb; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+}
+.dfh_pill.is-active, .dfh_pill:hover { background: #ffffff; color: #0c1522; border-color: #ffffff; }
+.dfh_brand { text-align: center; pointer-events: auto; }
+.dfh_brand strong { display: block; font-size: 0.92rem; font-weight: 600; }
+.dfh_brand span { display: block; font-size: 0.68rem; opacity: 0.7; }
+.dfh_nav_right a {
+  color: rgba(246,248,251,0.88); text-decoration: none; font-size: 0.72rem;
+  font-weight: 600; letter-spacing: 0.08em; padding: 6px 10px;
+}
+
+.dfh_scroll_stage { position: relative; height: 420vh; }
+.dfh_sticky { position: sticky; top: 0; width: 100vw; height: 100vh; overflow: hidden; }
+.dfh_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.dfh_hero_overlay {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: center; padding-left: 3vw;
+}
+.dfh_word_deep {
+  font-size: clamp(5rem, 15vw, 14rem); font-weight: 800; letter-spacing: -0.04em;
+  line-height: 0.85; color: rgba(255,255,255,0.92);
+}
+.dfh_word_frost {
+  font-family: Georgia, 'Times New Roman', serif; font-style: italic;
+  font-size: clamp(3.6rem, 9.5vw, 8.6rem); font-weight: 400; line-height: 0.9;
+  color: rgba(255,255,255,0.94); margin-left: 10vw; margin-top: -1vw;
+}
+
+.dfh_room_card {
+  position: absolute; left: 32px; bottom: 32px; z-index: 12;
+  width: min(410px, calc(100vw - 64px));
+  padding: 24px 26px; border-radius: 14px;
+  background: rgba(14, 18, 24, 0.72);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,0.16);
+  opacity: 0; pointer-events: none; transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.dfh_room_card.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.dfh_room_head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.dfh_room_head h2 { margin: 0; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.025em; }
+.dfh_room_head span { font-size: 0.78rem; opacity: 0.6; }
+.dfh_room_lead { margin: 0 0 8px; font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+.dfh_room_body { margin: 0 0 18px; font-size: 0.8rem; line-height: 1.5; color: rgba(246,248,251,0.72); }
+.dfh_room_btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.dfh_room_btns button {
+  appearance: none; border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.08); color: #ffffff;
+  font-size: 0.74rem; font-weight: 500; padding: 9px 15px; border-radius: 999px;
+  cursor: pointer; transition: background 0.2s;
+}
+.dfh_room_btns button:hover { background: rgba(255,255,255,0.22); }

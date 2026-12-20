@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spatial Cards Slider</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #54423b;
+      color: #f5f3ee;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./spatial-cards-slider-gsap.css" />
+</head>
+<body>
+  <section class="scs_section" data-anm-spatial-slider>
+  <div class="scs_viewport">
+    <div class="scs_stage" data-anm-scs-stage>
+      <article class="scs_card"><img data-demo-art="2" data-demo-style="landscape" alt="Grass"><span>GRASS</span></article>
+      <article class="scs_card"><img data-demo-art="1" data-demo-style="portrait" alt="Steps"><span>STEPS</span></article>
+      <article class="scs_card"><img data-demo-art="10" data-demo-style="portrait" alt="Skin"><span>SKIN</span></article>
+      <article class="scs_card"><img data-demo-art="4" data-demo-style="portrait" alt="Cap"><span>CAP</span></article>
+      <article class="scs_card"><img data-demo-art="5" data-demo-style="product" alt="Wood"><span>WOOD</span></article>
+    </div>
+  </div>
+  <div class="scs_controls">
+    <button class="scs_btn" data-anm-scs-prev>Prev</button>
+    <div class="scs_dots" data-anm-scs-dots></div>
+    <button class="scs_btn is-light" data-anm-scs-next>Next</button>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/CustomEase.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./spatial-cards-slider-gsap.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

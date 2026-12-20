@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Mega Navbar</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #140c08; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="floating-mega-navbar.css" />
+</head>
+<body>
+<div class="fmn_page" data-anm-floating-mega-navbar>
+  <header class="fmn_header" data-anm-fmn-header>
+    <div class="fmn_bar" data-anm-fmn-bar>
+      <a class="fmn_logo" href="#top" aria-label="Home">
+        <span class="fmn_mark"></span>
+      </a>
+
+      <nav class="fmn_nav" aria-label="Main navigation">
+        <button class="fmn_trigger" type="button" data-anm-fmn-trigger="explore">
+          Explore <span class="fmn_chev">&rsaquo;</span>
+        </button>
+        <button class="fmn_trigger" type="button" data-anm-fmn-trigger="experiences">
+          Experiences <span class="fmn_chev">&rsaquo;</span>
+        </button>
+        <button class="fmn_trigger" type="button" data-anm-fmn-trigger="destinations">
+          Destinations <span class="fmn_chev">&rsaquo;</span>
+        </button>
+        <a class="fmn_plain_link" href="#about">About</a>
+      </nav>
+
+      <a class="fmn_cta" href="#contact">Contact</a>
+    </div>
+
+    <!-- Safe hover bridge + morphing mega dropdown container -->
+    <div class="fmn_dropdown_bridge" data-anm-fmn-bridge>
+      <!-- Explore split panel with live photo swap -->
+      <div class="fmn_panel fmn_panel--explore" data-anm-fmn-panel="explore">
+        <div class="fmn_explore_list">
+          <button class="fmn_explore_item is-active" type="button" data-anm-fmn-swap="0">
+            <strong>Canyons</strong>
+            <span>Dramatic sandstone landscapes shaped by time.</span>
+          </button>
+          <button class="fmn_explore_item" type="button" data-anm-fmn-swap="1">
+            <strong>Forests</strong>
+            <span>Ancient woodlands filled with wildlife and trails.</span>
+          </button>
+          <button class="fmn_explore_item" type="button" data-anm-fmn-swap="2">
+            <strong>Mountains</strong>
+            <span>From alpine peaks to highland adventures.</span>
+          </button>
+          <button class="fmn_explore_item" type="button" data-anm-fmn-swap="3">
+            <strong>Coastlines</strong>
+            <span>Rugged shores, cliffs, and endless horizons.</span>
+          </button>
+        </div>
+        <div class="fmn_explore_preview">
+          <img data-anm-fmn-preview alt="Destination preview" />
+        </div>
+      </div>
+
+      <!-- Experiences 2-column visual card panel -->
+      <div class="fmn_panel fmn_panel--experiences" data-anm-fmn-panel="experiences">
+        <a class="fmn_exp_card" href="#guided">
+          <img data-anm-fmn-exp="0" alt="Guided Tours" />
+          <div class="fmn_exp_meta">
+            <strong>Guided Tours</strong>
+            <span>Expert-led journeys through remarkable places.</span>
+          </div>
+        </a>
+        <a class="fmn_exp_card" href="#private">
+          <img data-anm-fmn-exp="1" alt="Private Expeditions" />
+          <div class="fmn_exp_meta">
+            <strong>Private Expeditions</strong>
+            <span>Adventures tailored to your interests.</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Destinations compact single-column panel -->
+      <div class="fmn_panel fmn_panel--destinations" data-anm-fmn-panel="destinations">
+        <a class="fmn_dest_link" href="#na">North America</a>
+        <a class="fmn_dest_link" href="#sa">South America</a>
+        <a class="fmn_dest_link" href="#af">Africa</a>
+        <a class="fmn_dest_link" href="#ap">Asia Pacific</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="fmn_hero">
+    <img class="fmn_hero_bg" data-anm-fmn-hero alt="Sandstone canyon backdrop" />
+    <div class="fmn_hero_vignette" aria-hidden="true"></div>
+    <span class="fmn_scroll_cue">( scroll down )</span>
+  </section>
+  <section class="fmn_spacer"></section>
+</div>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="floating-mega-navbar.js"></script>
+</body>
+</html>

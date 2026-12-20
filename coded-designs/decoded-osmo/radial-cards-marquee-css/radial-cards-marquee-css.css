@@ -1,0 +1,90 @@
+/* Radial Cards Marquee (radial-cards-marquee-css) — Decoded from references/osmo/osmo-radial-cards-marquee-css-1440x900.mp4 | GSAP + Webflow Compatible */
+
+.rcm_section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #dedede;
+  color: #111111;
+  user-select: none;
+}
+.rcm_header {
+  position: relative;
+  z-index: 8;
+  text-align: center;
+  padding-top: 15vh;
+  pointer-events: none;
+}
+.rcm_title {
+  margin: 0;
+  font-size: clamp(3rem, 6.8vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #111111;
+}
+
+.rcm_wheel_stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44vh;
+  bottom: 0;
+  overflow: visible;
+}
+.rcm_orbit_ring {
+  position: absolute;
+  left: 50%;
+  top: 112vh;
+  width: 196vh;
+  height: 196vh;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(17, 17, 17, 0.14);
+  pointer-events: none;
+}
+.rcm_wheel {
+  position: absolute;
+  left: 50%;
+  top: 112vh;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.rcm_card {
+  position: absolute;
+  width: clamp(230px, 22vw, 315px);
+  padding: 10px 10px 12px;
+  border-radius: 10px;
+  background: #131315;
+  color: #f4f4f2;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.22);
+  transform-origin: center center;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+}
+.rcm_card:hover {
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+}
+.rcm_card_media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1f1f23;
+}
+.rcm_card_media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rcm_card_label {
+  margin-top: 9px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(244, 244, 242, 0.86);
+  letter-spacing: -0.01em;
+}

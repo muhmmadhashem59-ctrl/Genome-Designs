@@ -1,0 +1,243 @@
+<!-- =========================================================================
+     Sakura Ronin Cinematic Hero — Webflow + GSAP Paste-Ready Embed
+     1) Paste the <style> block into Page Settings -> Inside <head> tag
+     2) Paste the HTML markup into a Webflow Embed element
+     3) Paste the <script> blocks into Page Settings -> Before </body> tag
+     
+     ========================================================================= -->
+<style>
+.skr_scene {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #f6eee8; color: #24191b; user-select: none;
+}
+.skr_art {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(100%) contrast(1.1) brightness(1.18);
+  opacity: 0.14;
+  will-change: filter, opacity, transform;
+}
+.skr_petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+
+.skr_bar {
+  position: absolute; left: 0; right: 0; height: 68px; z-index: 20;
+  background: #140f11; color: rgba(246, 238, 232, 0.84);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 36px; font-size: 0.7rem; letter-spacing: 0.16em;
+}
+.skr_bar--top { top: 0; }
+.skr_bar--bot { bottom: 0; }
+.skr_act_label { display: flex; align-items: center; gap: 14px; }
+.skr_act_label b { font-size: 1.15rem; color: #e87a90; }
+.skr_act_label em { font-style: italic; letter-spacing: 0.06em; }
+.skr_skip {
+  appearance: none; border: 0; background: transparent; color: rgba(246,238,232,0.8);
+  font-size: 0.7rem; letter-spacing: 0.16em; cursor: pointer;
+}
+
+.skr_nav {
+  position: absolute; top: 24px; left: 38px; right: 38px; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.72rem; letter-spacing: 0.18em; opacity: 0;
+}
+.skr_nav_brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.skr_nav_brand i {
+  font-style: normal; background: #c53445; color: #fff;
+  width: 24px; height: 24px; display: grid; place-items: center; border-radius: 3px;
+}
+.skr_nav_links { display: flex; gap: 26px; }
+.skr_nav_links a { color: #24191b; text-decoration: none; font-weight: 500; }
+
+.skr_hero_left {
+  position: absolute; left: 5.5vw; top: 50%; transform: translateY(-48%); z-index: 12;
+  max-width: 340px; opacity: 0;
+}
+.skr_kanji_lockup { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.skr_big_kanji { font-family: Georgia, serif; font-size: 4.8rem; line-height: 0.92; font-weight: 700; color: #1b1214; }
+.skr_vert_jp { writing-mode: vertical-rl; font-size: 0.76rem; letter-spacing: 0.2em; color: #6e5358; padding-top: 6px; }
+.skr_seal {
+  background: #c53445; color: #fff; font-size: 0.85rem; padding: 4px 6px;
+  border-radius: 3px; margin-top: 42px;
+}
+.skr_title {
+  margin: 0 0 14px; font-family: Georgia, serif; font-size: clamp(2rem, 3.3vw, 2.9rem);
+  font-weight: 400; letter-spacing: 0.18em; line-height: 1.15;
+}
+.skr_poem {
+  margin: 0 0 24px; font-family: Georgia, serif; font-style: italic;
+  font-size: 0.84rem; line-height: 1.6; color: #5f484d;
+}
+.skr_cta {
+  appearance: none; border: 0; padding: 0; display: inline-flex; align-items: center;
+  background: #231619; color: #f6eee8; border-radius: 4px; overflow: hidden;
+  cursor: pointer; font-size: 0.72rem; letter-spacing: 0.18em; font-weight: 600;
+}
+.skr_cta_seal { background: #c53445; padding: 13px 14px; font-size: 0.9rem; }
+.skr_cta span:last-child { padding: 0 20px; }
+.skr_replay {
+  display: block; margin-top: 16px; appearance: none; border: 0; background: transparent;
+  color: #6e5358; font-size: 0.76rem; font-style: italic; cursor: pointer;
+}
+.skr_hint {
+  position: absolute; left: 5.5vw; bottom: 26px; z-index: 12;
+  font-size: 0.74rem; font-style: italic; color: #6e5358; opacity: 0;
+}
+</style>
+
+<section class="skr_scene" data-anm-sakura-ronin>
+  <img class="skr_art" data-anm-skr-art alt="Sakura Ronin watercolor painting" />
+  <canvas class="skr_petals" data-anm-skr-canvas></canvas>
+
+  <!-- Retracting cinema letterbox bars -->
+  <div class="skr_bar skr_bar--top" data-anm-skr-top>
+    <span>SAKURA RONIN &nbsp;&middot;&nbsp; A FILM IN WIND AND INK</span>
+    <span>I &nbsp; II &nbsp; III</span>
+  </div>
+  <div class="skr_bar skr_bar--bot" data-anm-skr-bot>
+    <div class="skr_act_label"><b data-anm-skr-kanji>落</b> <em data-anm-skr-act>I &nbsp; THE FALL — One petal. One breath.</em></div>
+    <button class="skr_skip" type="button" data-anm-skr-skip>SKIP INTRO</button>
+  </div>
+
+  <!-- Act III Interactive Hero Overlay -->
+  <header class="skr_nav" data-anm-skr-ui>
+    <div class="skr_nav_brand"><i>桜</i> SAKURA RONIN</div>
+    <nav class="skr_nav_links">
+      <a href="#legend">I &nbsp; LEGEND</a>
+      <a href="#way">II &nbsp; THE WAY</a>
+      <a href="#art">III &nbsp; ART</a>
+    </nav>
+  </header>
+
+  <div class="skr_hero_left" data-anm-skr-ui>
+    <div class="skr_kanji_lockup">
+      <span class="skr_big_kanji">桜</span>
+      <span class="skr_vert_jp">風と花の道</span>
+      <span class="skr_seal">侍</span>
+    </div>
+    <h1 class="skr_title">SAKURA<br>RONIN</h1>
+    <p class="skr_poem">One petal falls. The wind remembers.<br>The blade waits.</p>
+    <button class="skr_cta" type="button">
+      <span class="skr_cta_seal">道</span>
+      <span>ENTER THE LEGEND &rarr;</span>
+    </button>
+    <button class="skr_replay" type="button" data-anm-skr-replay>&orarr; Watch again</button>
+  </div>
+
+  <div class="skr_hint" data-anm-skr-ui>Move to stir the wind. Click to send a gust.</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+'use strict';
+(function (global) {
+  function initSakuraRonin(root) {
+    root = root || document.querySelector('[data-anm-sakura-ronin]');
+    if (!root) return null;
+    var art = root.querySelector('[data-anm-skr-art]');
+    var canvas = root.querySelector('[data-anm-skr-canvas]');
+    var ctx = canvas.getContext('2d');
+    var barTop = root.querySelector('[data-anm-skr-top]');
+    var barBot = root.querySelector('[data-anm-skr-bot]');
+    var uiEls = Array.prototype.slice.call(root.querySelectorAll('[data-anm-skr-ui]'));
+    var kanjiEl = root.querySelector('[data-anm-skr-kanji]');
+    var actEl = root.querySelector('[data-anm-skr-act]');
+    var skipBtn = root.querySelector('[data-anm-skr-skip]');
+    var replayBtn = root.querySelector('[data-anm-skr-replay]');
+
+    if (art && global.SCOUT_ASSETS && global.SCOUT_ASSETS.sakura_ronin) {
+      art.src = global.SCOUT_ASSETS.sakura_ronin;
+    }
+
+    // Live interactive sakura petal wind particle system
+    var petals = [];
+    var windX = 1.4, windY = 0.6;
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (var i = 0; i < 42; i++) {
+      petals.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 4 + Math.random() * 6,
+        vx: 0.8 + Math.random() * 1.4,
+        vy: 0.4 + Math.random() * 0.9,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.05,
+        alpha: 0.45 + Math.random() * 0.45
+      });
+    }
+
+    function drawPetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        p.x += p.vx * windX;
+        p.y += p.vy + windY * 0.25 + Math.sin(p.rot) * 0.4;
+        p.rot += p.vrot;
+        if (p.x > canvas.width + 20) p.x = -20;
+        if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = 'rgba(232, 138, 160, ' + p.alpha.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      windX += (1.3 - windX) * 0.03;
+      windY += (0.5 - windY) * 0.03;
+    }
+
+    root.addEventListener('pointermove', function (e) {
+      windX = 1.2 + (e.clientX / window.innerWidth) * 2.2;
+      windY = (e.clientY / window.innerHeight - 0.5) * 2.5;
+    });
+    root.addEventListener('click', function () { windX = 6.5; });
+
+    if (global.gsap && global.gsap.ticker) global.gsap.ticker.add(drawPetals);
+    else (function loop() { drawPetals(); requestAnimationFrame(loop); })();
+
+    // 3-Act Ink-to-Full-Color Reveal Timeline
+    var tl = null;
+    function playIntro(immediate) {
+      if (tl) tl.kill();
+      if (!global.gsap) return;
+      if (immediate) {
+        global.gsap.set([barTop, barBot], { yPercent: function (i) { return i === 0 ? -105 : 105; } });
+        global.gsap.set(art, { opacity: 1, filter: 'grayscale(0%) contrast(1.03) brightness(1)', scale: 1 });
+        global.gsap.set(uiEls, { opacity: 1, y: 0 });
+        return;
+      }
+      global.gsap.set([barTop, barBot], { yPercent: 0 });
+      global.gsap.set(art, { opacity: 0.14, filter: 'grayscale(100%) contrast(1.1) brightness(1.18)', scale: 1.06 });
+      global.gsap.set(uiEls, { opacity: 0, y: 16 });
+      kanjiEl.textContent = '落';
+      actEl.textContent = 'I  THE FALL — One petal. One breath.';
+
+      tl = global.gsap.timeline();
+      tl.to(art, { opacity: 0.55, duration: 1.0, ease: 'power2.out' }, 0.3);
+      tl.add(function () {
+        kanjiEl.textContent = '風';
+        actEl.textContent = 'II  THE GUIDING WIND — Where the wind passes, the land remembers.';
+      }, 1.3);
+      tl.to(art, { opacity: 1, filter: 'grayscale(0%) contrast(1.03) brightness(1)', scale: 1, duration: 1.5, ease: 'power3.out' }, 1.35);
+      tl.to(barTop, { yPercent: -105, duration: 0.85, ease: 'expo.inOut' }, 2.65);
+      tl.to(barBot, { yPercent: 105, duration: 0.85, ease: 'expo.inOut' }, 2.65);
+      tl.to(uiEls, { opacity: 1, y: 0, stagger: 0.1, duration: 0.75, ease: 'power3.out' }, 3.05);
+    }
+
+    skipBtn.addEventListener('click', function () { playIntro(true); });
+    replayBtn.addEventListener('click', function () { playIntro(false); });
+    playIntro(false);
+
+    return { skip: function () { playIntro(true); }, replay: function () { playIntro(false); } };
+  }
+  global.initSakuraRonin = initSakuraRonin;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { initSakuraRonin(); });
+  else initSakuraRonin();
+})(window);
+</script>

@@ -1,0 +1,19 @@
+/* Liquid Glass Carousel (liquid-glass-carousel) — Decoded from references/osmo/osmo-liquid-glass-carousel-1440x900.mp4 | GSAP + Webflow Compatible */
+
+.lgc_section {
+  height: 100vh; width: 100vw;
+  background: radial-gradient(circle at 50% 50%, #e4ddd2 0%, #d6cec3 56%, #cbc2b6 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 40px 0 38px; overflow: hidden; cursor: grab; user-select: none;
+}
+.lgc_section:active { cursor: grabbing; }
+.lgc_head { text-align: center; position: relative; z-index: 4; }
+.lgc_head strong { display: block; font-size: 0.86rem; font-weight: 600; color: #24201c; letter-spacing: -0.01em; }
+.lgc_head span { display: block; font-size: 0.7rem; color: #7a7268; margin-top: 2px; }
+.lgc_gl_wrap { width: 100vw; height: 62vh; position: relative; }
+.lgc_gl_wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+.lgc_pill {
+  position: relative; z-index: 4; padding: 6px 12px; border-radius: 6px;
+  background: rgba(36,32,28,0.07); font-size: 0.68rem; font-weight: 600; color: #3a342e;
+  font-variant-numeric: tabular-nums;
+}

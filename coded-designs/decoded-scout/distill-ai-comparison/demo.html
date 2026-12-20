@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Distill Laser Token Scanner — Decoded Scout Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f7f6f2;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.dst_section {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #f7f6f2; color: #161513; display: flex; flex-direction: column;
+  padding: 20px 5vw 32px; user-select: none;
+}
+.dst_nav { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; margin-bottom: 36px; }
+.dst_links { display: flex; gap: 24px; color: #6c6a64; }
+.dst_links a, .dst_nav_r a { color: inherit; text-decoration: none; }
+.dst_nav_r { display: flex; align-items: center; gap: 12px; }
+.dst_btn_dark {
+  appearance: none; border: 0; background: #181715; color: #fff;
+  font-size: 0.74rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+}
+.dst_btn_orange {
+  appearance: none; border: 0; background: #ff571a; color: #fff;
+  font-size: 0.74rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+}
+
+.dst_hero_grid {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: end; margin-bottom: 36px;
+}
+.dst_eyebrow { display: block; font-size: 0.66rem; letter-spacing: 0.14em; color: #8c8a82; margin-bottom: 10px; }
+.dst_title { margin: 0; font-family: Georgia, serif; font-size: clamp(2.4rem, 4.4vw, 3.8rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.025em; }
+.dst_title em { font-style: italic; color: #54524c; }
+.dst_hero_r p { margin: 0 0 16px; max-width: 390px; font-size: 0.86rem; line-height: 1.55; color: #585650; }
+
+.dst_scanner_stage {
+  position: relative; flex: 1; min-height: 360px; overflow: hidden;
+  border-radius: 18px;
+}
+.dst_counter_badge {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 16;
+  text-align: center;
+}
+.dst_counter_badge span { display: block; font-size: 0.64rem; color: #828078; margin-bottom: 4px; }
+.dst_counter_badge div { display: inline-flex; gap: 6px; align-items: center; }
+.dst_counter_badge b {
+  background: #ff571a; color: #fff; font-size: 0.72rem; padding: 3px 9px; border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dst_counter_badge em {
+  font-style: normal; background: rgba(255, 87, 26, 0.12); color: #c43d0c;
+  font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+}
+
+.dst_layer { position: absolute; inset: 48px 0 0 0; overflow: hidden; }
+.dst_layer--code { clip-path: inset(0 50% 0 0); }
+.dst_layer--visual { clip-path: inset(0 0 0 50%); }
+.dst_track {
+  position: absolute; top: 10px; left: 0; height: calc(100% - 20px);
+  display: flex; gap: 28px; will-change: transform;
+}
+
+.dst_vis_card {
+  width: 440px; height: 100%; border-radius: 18px; overflow: hidden; position: relative;
+  background: #141210; color: #f6f4ef; flex-shrink: 0;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+}
+.dst_vis_card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.68); }
+.dst_vis_inner {
+  position: relative; z-index: 2; height: 100%; padding: 24px 28px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.dst_vis_top { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.dst_vis_inner h3 { margin: 0; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 400; line-height: 1.15; max-width: 300px; }
+.dst_vis_foot { font-size: 0.7rem; opacity: 0.7; }
+
+.dst_code_card {
+  width: 440px; height: 100%; padding: 22px 24px; flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem; line-height: 1.65; color: #6e6c65;
+  background: rgba(255, 255, 255, 0.55); border: 1px dashed rgba(22, 21, 19, 0.14);
+  border-radius: 18px; white-space: pre-wrap;
+}
+.dst_code_card b { color: #d84712; font-weight: 600; }
+
+.dst_laser_beam {
+  position: absolute; top: 44px; bottom: 0; left: 50%; width: 4px;
+  transform: translateX(-50%); z-index: 12;
+  background: linear-gradient(180deg, rgba(255,87,26,0) 0%, #ff6a26 14%, #fff2d6 50%, #ff571a 86%, rgba(255,87,26,0) 100%);
+  box-shadow: 0 0 26px 8px rgba(255, 87, 26, 0.68), 0 0 64px 16px rgba(255, 118, 42, 0.38);
+}
+.dst_sparks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 14; pointer-events: none; }
+
+</style>
+</head>
+<body>
+
+<section class="dst_section" data-anm-distill>
+  <header class="dst_nav">
+    <div class="dst_brand"><strong>Distill</strong></div>
+    <nav class="dst_links"><a href="#p">Product</a><a href="#u">Use cases</a><a href="#r">Resources</a><a href="#pr">Pricing</a></nav>
+    <div class="dst_nav_r"><a href="#s">Sign in</a><button class="dst_btn_dark" type="button">Start a free trial</button><button class="dst_btn_orange" type="button">Book a demo</button></div>
+  </header>
+
+  <div class="dst_hero_grid">
+    <div>
+      <span class="dst_eyebrow">AI READABILITY</span>
+      <h1 class="dst_title">Built for people.<br><em>Read by machines.</em></h1>
+    </div>
+    <div class="dst_hero_r">
+      <p>Distill detects AI agents at the edge and serves them a clean, token-light version of every page, without changing a pixel of what people see.</p>
+      <button class="dst_btn_orange" type="button">Explore Distill</button>
+    </div>
+  </div>
+
+  <!-- Live laser scanner stage -->
+  <div class="dst_scanner_stage" data-anm-dst-stage>
+    <div class="dst_counter_badge">
+      <span>Token reduction</span>
+      <div><b data-anm-dst-saved>-27,840</b> <em>89% less</em></div>
+    </div>
+
+    <!-- Left layer: Clean semantic HTML/Markdown tokens (clipped to left of laser) -->
+    <div class="dst_layer dst_layer--code">
+      <div class="dst_track" data-anm-dst-track-code></div>
+    </div>
+
+    <!-- Right layer: Rich visual marketing cards (clipped to right of laser) -->
+    <div class="dst_layer dst_layer--visual">
+      <div class="dst_track" data-anm-dst-track-visual></div>
+    </div>
+
+    <!-- Glowing orange laser beam + live spark canvas -->
+    <div class="dst_laser_beam" aria-hidden="true"></div>
+    <canvas class="dst_sparks" data-anm-dst-sparks></canvas>
+  </div>
+</section>
+
+<script src="../../../vendor/gsap.min.js"></script>
+<script src="../../../vendor/demo-assets.js"></script>
+<script src="../../../vendor/scout-assets.js"></script>
+<script src="./distill-ai-comparison.js"></script>
+</body>
+</html>

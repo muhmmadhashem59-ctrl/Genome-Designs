@@ -1,0 +1,212 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Curtain Reveal Footer (curtain-reveal-footer) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<style>
+.crf_page {
+  position: relative;
+  width: 100%;
+  background: #0b0b0b;
+  color: #f4f2ee;
+}
+.crf_top_curtain {
+  position: relative;
+  z-index: 6;
+  height: 75vh;
+  background: #0b0b0b;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  color: rgba(244, 242, 238, 0.85);
+}
+
+.crf_reveal_zone {
+  position: relative;
+  height: 220vh;
+}
+.crf_sticky_stage {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.crf_bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.72) contrast(1.06);
+}
+.crf_bg_tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0.14) 38%, rgba(11, 11, 11, 0.25) 100%);
+}
+
+.crf_hero_copy {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.crf_title {
+  margin: 0 0 22px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.crf_cta_row { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.crf_pill {
+  appearance: none;
+  border: 0;
+  background: #f4f2ee;
+  color: #161412;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.crf_arrow_btn {
+  appearance: none;
+  border: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #6c462e;
+  color: #f4f2ee;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Genuinely translucent frosted glass footer so the aerial road shines through */
+.crf_glass_footer {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 42px 54px 28px;
+  background: rgba(20, 17, 14, 0.44);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  will-change: transform;
+}
+.crf_top_grid, .crf_links_grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+}
+.crf_tagline {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.24;
+  color: #f6f4ef;
+}
+.crf_meta_label {
+  display: block;
+  font-size: 0.68rem;
+  color: rgba(244, 242, 238, 0.56);
+  margin-bottom: 6px;
+}
+.crf_meta_block a, .crf_meta_block p {
+  margin: 0;
+  color: #f6f4ef;
+  text-decoration: none;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.crf_rule {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 34px 0 28px;
+}
+.crf_col { display: flex; flex-direction: column; gap: 9px; }
+.crf_col h3 { margin: 0 0 6px; font-size: 0.68rem; font-weight: 500; color: rgba(244,242,238,0.52); }
+.crf_col a { color: #f6f4ef; text-decoration: none; font-size: 0.82rem; transition: opacity 0.2s; }
+.crf_col a:hover { opacity: 0.68; }
+
+.crf_bottom_bar {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  color: rgba(244, 242, 238, 0.54);
+}
+.crf_legal { display: flex; gap: 18px; }
+.crf_legal a { color: inherit; text-decoration: none; }
+.crf_back_top {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(244, 242, 238, 0.72);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  function initCurtainRevealFooter(root) {
+    root = root || document.querySelector('[data-anm-curtain-footer]');
+    if (!root) return null;
+
+    var bg = root.querySelector('[data-anm-crf-bg]');
+    var photos = (global.DemoAssets && global.DemoAssets.PHOTOS) ? Object.values(global.DemoAssets.PHOTOS) : [];
+    if (bg && photos[4]) bg.src = photos[4];
+
+    var hero = root.querySelector('[data-anm-crf-hero]');
+    var footer = root.querySelector('[data-anm-crf-footer]');
+    var topBtn = root.querySelector('[data-anm-crf-top]');
+    var zone = root.querySelector('.crf_reveal_zone');
+
+    if (topBtn) {
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    if (global.gsap && global.ScrollTrigger) {
+      global.gsap.registerPlugin(global.ScrollTrigger);
+      var tl = global.gsap.timeline({
+        scrollTrigger: {
+          trigger: zone,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.45
+        }
+      });
+      tl.to(hero, { y: -140, opacity: 0, duration: 0.45, ease: 'none' }, 0);
+      tl.fromTo(footer, { yPercent: 105 }, { yPercent: 0, duration: 0.75, ease: 'none' }, 0.12);
+      global.ScrollTrigger.refresh();
+    } else if (footer) {
+      footer.style.transform = 'translateY(0%)';
+    }
+
+    return { destroy: function () {} };
+  }
+
+  global.initCurtainRevealFooter = initCurtainRevealFooter;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initCurtainRevealFooter(); });
+  } else {
+    initCurtainRevealFooter();
+  }
+})(window);
+});
+</script>

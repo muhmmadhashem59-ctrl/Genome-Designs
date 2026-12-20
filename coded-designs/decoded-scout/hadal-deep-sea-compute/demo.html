@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hadal Deep-Sea Compute — Decoded Scout Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #06080b;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.hdl_page { position: relative; width: 100%; background: #06080b; color: #f4f7fb; }
+.hdl_nav {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 40;
+  width: min(820px, calc(100vw - 32px));
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px 8px 18px; border-radius: 999px;
+  background: rgba(12, 16, 22, 0.72); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.hdl_links { display: flex; gap: 18px; }
+.hdl_links a { color: rgba(244,247,251,0.74); text-decoration: none; font-size: 0.74rem; }
+.hdl_logo { font-weight: 700; letter-spacing: -0.02em; font-size: 0.9rem; }
+.hdl_cli_btn {
+  appearance: none; border: 0; background: #14a8cc; color: #04131a;
+  font-size: 0.72rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+}
+
+.hdl_stage { position: relative; height: 540vh; }
+.hdl_sticky { position: sticky; top: 0; width: 100vw; height: 100vh; overflow: hidden; }
+.hdl_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.hdl_rebalance_wrap {
+  position: absolute; inset: 0; z-index: 16;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transform: translateY(28px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.hdl_rebalance_wrap.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.hdl_rebalance_card {
+  width: min(390px, calc(100vw - 40px));
+  padding: 18px; border-radius: 14px;
+  background: rgba(16, 19, 24, 0.92); backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hdl_rb_title { font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+.hdl_rb_box {
+  background: #1b1f26; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 14px 16px;
+}
+.hdl_rb_box--light { background: #f2f4f7; color: #0b0e12; }
+.hdl_rb_row { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; opacity: 0.72; margin-bottom: 6px; }
+.hdl_select {
+  background: #0d1015; color: #ffffff; border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 6px; padding: 3px 8px; font-size: 0.74rem; font-weight: 600;
+}
+.hdl_chip {
+  background: #0b0e12; color: #ffffff; border-radius: 6px;
+  padding: 3px 9px; font-size: 0.72rem; font-weight: 600;
+}
+.hdl_rb_num_row { display: flex; justify-content: space-between; align-items: baseline; }
+.hdl_num_input {
+  width: 110px; background: transparent; border: 0; color: inherit;
+  font-size: 1.9rem; font-weight: 600; outline: none; font-variant-numeric: tabular-nums;
+}
+.hdl_out_num { font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hdl_rate { font-size: 0.72rem; opacity: 0.65; }
+.hdl_swap_btn {
+  align-self: center; margin: -14px 0; z-index: 3;
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2); background: #10141a; color: #ffffff;
+  cursor: pointer; font-size: 0.85rem;
+}
+.hdl_reserve_btn {
+  margin-top: 6px; appearance: none; border: 0; border-radius: 8px;
+  background: #14b4d8; color: #04131a; font-size: 0.82rem; font-weight: 600;
+  padding: 13px; cursor: pointer; transition: filter 0.2s;
+}
+.hdl_reserve_btn:hover { filter: brightness(1.1); }
+
+</style>
+</head>
+<body>
+
+<div class="hdl_page" data-anm-hadal>
+  <header class="hdl_nav">
+    <nav class="hdl_links">
+      <a href="#clusters">Clusters</a>
+      <a href="#resources">Resources</a>
+      <a href="#company">Company</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="hdl_logo">hadal</div>
+    <button class="hdl_cli_btn" type="button">Get the CLI</button>
+  </header>
+
+  <section class="hdl_stage" data-anm-hdl-stage>
+    <div class="hdl_sticky">
+      <canvas class="hdl_canvas" data-anm-hdl-canvas></canvas>
+
+      <!-- Interactive Rebalance GPU Calculator overlaid cleanly at bottom phase -->
+      <div class="hdl_rebalance_wrap" data-anm-hdl-rebalance>
+        <div class="hdl_rebalance_card">
+          <div class="hdl_rb_title">Rebalance</div>
+          <div class="hdl_rb_box">
+            <div class="hdl_rb_row">
+              <span>Release</span>
+              <select class="hdl_select" data-anm-hdl-from>
+                <option value="H100" selected>H100</option>
+                <option value="A100">A100</option>
+                <option value="L40S">L40S</option>
+              </select>
+            </div>
+            <div class="hdl_rb_num_row">
+              <input class="hdl_num_input" type="number" value="64" min="8" step="8" data-anm-hdl-qty />
+              <span class="hdl_rate" data-anm-hdl-cost>$139.52 / hour</span>
+            </div>
+          </div>
+
+          <button class="hdl_swap_btn" type="button" aria-label="Swap GPUs" data-anm-hdl-swap>&uarr;&darr;</button>
+
+          <div class="hdl_rb_box hdl_rb_box--light">
+            <div class="hdl_rb_row">
+              <span>Reserve</span>
+              <span class="hdl_chip" data-anm-hdl-to>B200</span>
+            </div>
+            <div class="hdl_rb_num_row">
+              <strong class="hdl_out_num" data-anm-hdl-out>32</strong>
+              <span class="hdl_rate" data-anm-hdl-out-cost>$139.52 / hour</span>
+            </div>
+          </div>
+
+          <button class="hdl_reserve_btn" type="button" data-anm-hdl-cta>Reserve Capacity</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="../../../vendor/gsap.min.js"></script>
+<script src="../../../vendor/ScrollTrigger.min.js"></script>
+<script src="../../../vendor/demo-assets.js"></script>
+<script src="../../../vendor/scout-assets.js"></script>
+<script src="./frames-data.js"></script>
+<script src="./hadal-deep-sea-compute.js"></script>
+</body>
+</html>

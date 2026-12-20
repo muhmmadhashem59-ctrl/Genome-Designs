@@ -1,0 +1,117 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Curved Scroll Reel (curved-scroll-reel)
+  1. Build the DOM structure from curved-scroll-reel.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js" defer></script>
+
+<style>
+/* Curved Scroll Reel (curved-scroll-reel) — Decoded from references/custom/2939e6ca806d459674b5ee0fb5f58131822c6b0ddc46fd8bde987eaf5ca5262b.mp4 */
+
+.csr_spacer { height: 55vh; display: grid; place-items: center; color: #7a7872; font-size: 0.9rem; font-family: system-ui, sans-serif; }
+.csr_section { position: relative; min-height: 460vh; background: #0d0d0c; }
+.csr_pin {
+  position: sticky; top: 0; height: 100vh; width: 100%;
+  display: grid; grid-template-columns: 1fr 1.15fr; align-items: center;
+  padding: 0 7vw; overflow: hidden;
+}
+.csr_left { z-index: 2; }
+.csr_heading { font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 400; margin: 0 0 3.2rem; color: #f3f1ec; line-height: 1.25; max-width: 22ch; }
+.csr_heading span { color: #7e7b74; }
+.csr_list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+.csr_item {
+  display: flex; align-items: center; gap: 0.55rem; cursor: pointer;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem); color: #54524c;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.csr_arrow { opacity: 0; transform: translateX(-8px); transition: opacity 0.28s ease, transform 0.28s ease; }
+.csr_item.is-active { color: #f7f5f0; }
+.csr_item.is-active .csr_arrow { opacity: 1; transform: translateX(0); }
+.csr_right { position: relative; height: 100vh; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
+.csr_drum { position: relative; width: min(440px, 38vw); height: min(290px, 26vw); transform-style: preserve-3d; }
+.csr_card {
+  position: absolute; inset: 0; border-radius: 6px; overflow: hidden;
+  backface-visibility: hidden; will-change: transform, opacity;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.csr_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 768px) {
+  .csr_pin { grid-template-columns: 1fr; padding: 2rem 6vw; }
+  .csr_drum { width: 82vw; height: 52vw; }
+}
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Curved Scroll Reel (curved-scroll-reel) — Decoded from references/custom/2939e6ca806d459674b5ee0fb5f58131822c6b0ddc46fd8bde987eaf5ca5262b.mp4 */
+'use strict';
+(function (global) {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+  function initCurvedScrollReel(root) {
+    const scope = root || document;
+    const section = scope.querySelector('[data-anm-curved-reel]');
+    if (!section) return null;
+    const cards = Array.from(section.querySelectorAll('[data-anm-reel-card]'));
+    const items = Array.from(section.querySelectorAll('.csr_item'));
+    const count = cards.length;
+    const stepAngle = 32;
+    const radius = 560;
+    let activeIdx = 0;
+
+    function render(progress) {
+      const floatIdx = progress * (count - 1);
+      const nearest = Math.round(floatIdx);
+      if (nearest !== activeIdx) {
+        activeIdx = nearest;
+        items.forEach((it, i) => it.classList.toggle('is-active', i === activeIdx));
+      }
+      cards.forEach((card, i) => {
+        const delta = i - floatIdx;
+        const angleDeg = -delta * stepAngle;
+        const rad = (angleDeg * Math.PI) / 180;
+        const y = Math.sin(rad) * radius * -1;
+        const z = (Math.cos(rad) - 1) * radius;
+        const absD = Math.abs(delta);
+        const opacity = Math.max(0, 1 - absD * 0.42);
+        const scale = Math.max(0.76, 1 - absD * 0.08);
+        card.style.transform = `translate3d(0, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${angleDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(100 - Math.round(absD * 10));
+      });
+    }
+
+    render(0);
+
+    const st = typeof ScrollTrigger !== 'undefined' ? ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+      onUpdate: (self) => render(self.progress),
+    }) : null;
+
+    items.forEach((item, idx) => {
+      item.addEventListener('click', () => {
+        const frac = idx / Math.max(1, count - 1);
+        if (st) {
+          const targetY = st.start + (st.end - st.start) * frac;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          render(frac);
+        }
+      });
+    });
+
+    global.__setDemoState = (val) => render(parseFloat(val) || 0);
+    return { destroy: () => st && st.kill(), refresh: () => ScrollTrigger && ScrollTrigger.refresh() };
+  }
+  global.initCurvedScrollReel = initCurvedScrollReel;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initCurvedScrollReel(document));
+  else initCurvedScrollReel(document);
+})(window);
+});
+</script>

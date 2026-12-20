@@ -1,0 +1,84 @@
+<!-- =====================================================================
+  WEBFLOW CUSTOM CODE EMBED: Mask Slider (mask-slider)
+  1. Build the DOM structure from mask-slider.html in Webflow Designer with the
+     exact data-anm-* custom attributes (and upload your images to Webflow Assets).
+  2. Paste this entire snippet into Page Settings -> Before </body> tag.
+====================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js" defer></script>
+
+<style>
+/* Mask Slider (mask-slider) — Decoded from references/annnimate/annnimate-mask-slider.mp4 */
+
+.ms_section { height: 100vh; width: 100vw; background: #141413; display: flex; flex-direction: column; justify-content: center; gap: 36px; overflow: hidden; padding: 0 4vw; }
+.ms_viewport { width: 100%; overflow: visible; }
+.ms_track { display: flex; gap: 3.2vw; will-change: transform; }
+.ms_slide {
+  flex: 0 0 28vw; min-width: 260px; aspect-ratio: 3 / 4;
+  clip-path: url(#ms-clip); -webkit-clip-path: url(#ms-clip);
+  overflow: hidden; background: #1e1e1c;
+}
+.ms_slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ms_bar { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: #9c9890; }
+.ms_arrows { display: flex; gap: 10px; }
+.ms_btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22);
+  background: transparent; color: #fff; cursor: pointer; display: grid; place-items: center;
+}
+.ms_btn.is-solid { background: #fff; color: #141413; border-color: #fff; }
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+/* Mask Slider (mask-slider) — Decoded from references/annnimate/annnimate-mask-slider.mp4 */
+'use strict';
+(function (global) {
+  function initMaskSlider(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-mask-slider]');
+    if (!sec) return null;
+    const track = sec.querySelector('[data-anm-ms-track]');
+    const slides = Array.from(sec.querySelectorAll('.ms_slide'));
+    const labelEl = sec.querySelector('[data-anm-ms-label]');
+    const countEl = sec.querySelector('[data-anm-ms-count]');
+    const clipPath = document.getElementById('ms-clip-path');
+    const state = { idx: 1, warp: 0 };
+
+    function setWarp(w) {
+      if (!clipPath) return;
+      const bw = Math.max(-0.08, Math.min(0.08, w));
+      const d = `M 0.04,0.03 Q 0.5,${(0.03 - Math.abs(bw) * 0.45).toFixed(4)} 0.96,0.03 Q ${(0.98 + bw).toFixed(4)},0.5 0.96,0.97 Q 0.5,${(0.97 + Math.abs(bw) * 0.45).toFixed(4)} 0.04,0.97 Q ${(0.02 + bw).toFixed(4)},0.5 0.04,0.03 Z`;
+      clipPath.setAttribute('d', d);
+    }
+
+    function go(nextIdx) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, nextIdx));
+      const dir = Math.sign(clamped - state.idx) || 1;
+      state.idx = clamped;
+      const stepPx = (slides[0].offsetWidth + window.innerWidth * 0.032);
+      const targetX = -(state.idx - 1) * stepPx;
+      labelEl.textContent = slides[state.idx].dataset.title || '';
+      countEl.textContent = `${String(state.idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+      if (typeof gsap !== 'undefined') {
+        gsap.to(track, { x: targetX, duration: 0.78, ease: 'expo.inOut' });
+        gsap.timeline()
+          .to(state, { warp: dir * 0.075, duration: 0.32, ease: 'power2.out', onUpdate: () => setWarp(state.warp) })
+          .to(state, { warp: 0, duration: 0.46, ease: 'expo.out', onUpdate: () => setWarp(state.warp) });
+      } else {
+        track.style.transform = `translate3d(${targetX}px,0,0)`;
+      }
+    }
+
+    sec.querySelector('[data-anm-ms-prev]')?.addEventListener('click', () => go(state.idx - 1));
+    sec.querySelector('[data-anm-ms-next]')?.addEventListener('click', () => go(state.idx + 1));
+    go(1);
+
+    global.__setDemoState = (st) => { go(parseInt(st, 10) || 2); setWarp(0.065); };
+    return { destroy: () => {} };
+  }
+  global.initMaskSlider = initMaskSlider;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initMaskSlider(document));
+  else initMaskSlider(document);
+})(window);
+});
+</script>

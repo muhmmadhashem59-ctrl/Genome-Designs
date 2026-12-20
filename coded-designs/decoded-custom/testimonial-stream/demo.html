@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonial Stream</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0a0a0a; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="testimonial-stream.css" />
+</head>
+<body>
+<section class="ts_section" data-anm-testimonial-stream>
+  <div class="ts_sticky_hero" data-anm-ts-hero>
+    <h1 class="ts_headline">Our work,<br>their words</h1>
+    <span class="ts_scroll_hint">Scroll to explore</span>
+  </div>
+
+  <div class="ts_stream" data-anm-ts-stream></div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="testimonial-stream.js"></script>
+</body>
+</html>

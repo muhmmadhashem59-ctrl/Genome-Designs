@@ -1,0 +1,279 @@
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.stpl_wrap {
+  --stpl-bg:      #f2f2ef;
+  --stpl-pill:    #fafaf8;
+  --stpl-fg:      #141314;
+  --stpl-soft:    #9a9a96;
+  --stpl-dim:     #9a9a96;
+  --stpl-focus:   rgba(16, 16, 16, 0.3);
+  --stpl-margin:  clamp(20px, 2.8vw, 48px);
+  --stpl-gutter:  clamp(12px, 1.4vw, 24px);
+  --stpl-display: clamp(40px, 4.2vw, 80px);
+  --stpl-num:     clamp(76px, 9.4vw, 152px);
+  --stpl-peek:    0.22;
+  --stpl-open:    1;
+  --stpl-sans:    'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --stpl-serif:   'Geist Serif', Georgia, serif;
+}
+
+.stpl_wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100svh + var(--stpl-steps, 5) * var(--stpl-step-h, 70) * 1vh);
+  background: var(--stpl-bg, #f2f2ef);
+  color: var(--stpl-fg, #141314);
+  font-family: var(--stpl-sans, 'Switzer', sans-serif);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stpl_stats {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stpl_stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--stpl-gutter, 20px);
+  padding: 0 var(--stpl-margin, 40px);
+  align-items: center;
+}
+
+.stpl_tones {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stpl_tone {
+  position: absolute;
+  inset: 0;
+}
+
+.stpl_side,
+.stpl_pill_slot,
+.stpl_closing {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+}
+
+.stpl_side_left {
+  grid-column: 1 / 4;
+}
+
+.stpl_pill_slot {
+  grid-column: 4 / 10;
+  justify-self: center;
+}
+
+.stpl_side_right {
+  grid-column: 10 / 13;
+}
+
+.stpl_label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.stpl_index {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  overflow: clip;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.stpl_index_ghost {
+  visibility: hidden;
+}
+
+.stpl_index_strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+.stpl_index_face {
+  display: block;
+  height: 1.2em;
+}
+
+.stpl_index_total {
+  color: var(--stpl-dim, #9a9a96);
+}
+
+.stpl_pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.44em;
+  border-radius: 999px;
+  background: var(--stpl-pill, #fafaf8);
+  font-family: var(--stpl-serif, serif);
+  font-size: var(--stpl-num, 120px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  clip-path: inset(0 calc((1 - var(--stpl-open, 1)) * 50%) round 999px);
+}
+
+/* The mask fills the pill: one face tall plus a 0.34em band above and below where the tilted neighbours peek through; it fades out to nothing at both rims. */
+.stpl_num {
+  position: relative;
+  display: block;
+  height: 1.68em;
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 4%, rgba(0, 0, 0, var(--stpl-peek, 0.22)) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, var(--stpl-peek, 0.22)) 82%, rgba(0, 0, 0, 0) 96%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 4%, rgba(0, 0, 0, var(--stpl-peek, 0.22)) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, var(--stpl-peek, 0.22)) 82%, rgba(0, 0, 0, 0) 96%, rgba(0, 0, 0, 0) 100%);
+}
+
+.stpl_num_ghost {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.stpl_num_strip {
+  position: absolute;
+  top: 0.34em;
+  left: 0;
+  right: 0;
+  display: block;
+  height: 1em;
+}
+
+.stpl_num_face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  height: 1em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stpl_desc {
+  display: grid;
+  max-width: 340px;
+}
+
+.stpl_desc_item {
+  grid-area: 1 / 1;
+  margin: 0 0 -0.2em;
+  padding-bottom: 0.2em;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--stpl-soft, #9a9a96);
+}
+
+.stpl_closing {
+  grid-column: 1 / 13;
+  justify-self: center;
+  margin: 0;
+  font-family: var(--stpl-serif, serif);
+  font-size: var(--stpl-display, 60px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.stpl_closing_line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.stpl_closing_line_two {
+  color: var(--stpl-dim, #9a9a96);
+}
+
+.stpl_closing_inner {
+  display: block;
+}
+
+.stpl_wrap :focus-visible {
+  outline: 1px solid var(--stpl-focus, #1010104d);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .stpl_wrap {
+    --stpl-num: clamp(64px, 21vw, 104px);
+  }
+
+  .stpl_stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    row-gap: 28px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .stpl_side_left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .stpl_pill_slot {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .stpl_side_right {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .stpl_desc {
+    max-width: 300px;
+  }
+
+  .stpl_closing {
+    grid-column: 1;
+    grid-row: 1 / 6;
+    align-self: center;
+  }
+}

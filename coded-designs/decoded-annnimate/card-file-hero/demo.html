@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card File Hero</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0d0d0d; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="card-file-hero.css" />
+</head>
+<body>
+<section class="cfh_section" data-anm-card-file-hero>
+  <header class="cfh_nav">
+    <div class="cfh_brand">Merid</div>
+    <nav class="cfh_nav_links">
+      <a href="#passes">Passes</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#journal">Journal</a>
+      <a href="#stores">Stores</a>
+    </nav>
+    <div class="cfh_bag">Bag (0)</div>
+  </header>
+
+  <div class="cfh_hero_top">
+    <h1 class="cfh_title">Season passes<br>for every club</h1>
+    <p class="cfh_sub">One card for each club we ride, run and swim with, <strong>from &euro;90</strong> a season.</p>
+  </div>
+
+  <div class="cfh_deck" data-anm-cfh-deck></div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="card-file-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progressive Edge Blur Scroll</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+  <link rel="stylesheet" href="progressive-edge-blur-scroll.css" />
+</head>
+<body>
+<div class="peb_wrap" data-anm-edge-blur>
+  <div class="peb_blur peb_top" aria-hidden="true">
+    <div style="--b:0.5px;--s:0%;--e:14%"></div>
+    <div style="--b:1.5px;--s:8%;--e:28%"></div>
+    <div style="--b:3px;--s:18%;--e:42%"></div>
+    <div style="--b:6px;--s:30%;--e:56%"></div>
+    <div style="--b:12px;--s:42%;--e:70%"></div>
+    <div style="--b:20px;--s:55%;--e:84%"></div>
+    <div style="--b:32px;--s:68%;--e:96%"></div>
+    <div class="peb_haze"></div>
+  </div>
+
+  <article class="peb_article">
+    <p>Design systems feel calmest when the viewport edges soften rather than hard-clip scrolling prose and photography. By stacking eight logarithmic backdrop-filter planes with overlapping alpha masks, content dissolves seamlessly into pure white air.</p>
+    <figure class="peb_media"><img data-demo-art="0" data-demo-style="architecture" data-demo-w="900" data-demo-h="600" alt="Concrete Pavilion"></figure>
+    <p>Unlike a single flat blur strip, progressive feathering prevents any visible hard seam across high-contrast photography and crisp sans-serif typography. Each layer contributes a progressively wider Gaussian radius toward the screen boundary.</p>
+    <figure class="peb_media"><img data-demo-art="1" data-demo-style="architecture" data-demo-w="900" data-demo-h="600" alt="Travertine Courtyard"></figure>
+    <p>Scroll continuously up or down to watch both the top and bottom optical feathers blend paragraphs and full-bleed photography smoothly into the viewport margin.</p>
+    <figure class="peb_media"><img data-demo-art="2" data-demo-style="landscape" data-demo-w="900" data-demo-h="600" alt="Alpine Valley"></figure>
+    <p>Built for zero-jank GPU compositing in both standalone HTML and Webflow Custom Code, with GSAP ScrollTrigger velocity modulation.</p>
+  </article>
+
+  <div class="peb_blur peb_bottom" aria-hidden="true">
+    <div style="--b:0.5px;--s:0%;--e:14%"></div>
+    <div style="--b:1.5px;--s:8%;--e:28%"></div>
+    <div style="--b:3px;--s:18%;--e:42%"></div>
+    <div style="--b:6px;--s:30%;--e:56%"></div>
+    <div style="--b:12px;--s:42%;--e:70%"></div>
+    <div style="--b:20px;--s:55%;--e:84%"></div>
+    <div style="--b:32px;--s:68%;--e:96%"></div>
+    <div class="peb_haze"></div>
+  </div>
+</div>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="progressive-edge-blur-scroll.js"></script>
+</body>
+</html>

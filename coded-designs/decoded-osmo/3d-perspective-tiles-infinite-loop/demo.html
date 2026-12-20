@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Perspective Tiles Infinite Loop</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #120d0d;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./3d-perspective-tiles-infinite-loop.css" />
+</head>
+<body>
+  <section class="ptl_section" data-anm-perspective-tiles>
+  <div class="ptl_stage" data-anm-ptl-stage>
+    <article class="ptl_card"><img data-demo-art="0" data-demo-style="landscape" alt="Rock"><span>ROCK</span></article>
+    <article class="ptl_card"><img data-demo-art="3" data-demo-style="architecture" alt="Relax"><span>RELAX</span></article>
+    <article class="ptl_card"><img data-demo-art="7" data-demo-style="landscape" alt="Grow"><span>GROW</span></article>
+    <article class="ptl_card"><img data-demo-art="4" data-demo-style="landscape" alt="Drift"><span>DRIFT</span></article>
+    <article class="ptl_card"><img data-demo-art="8" data-demo-style="portrait" alt="Glow"><span>GLOW</span></article>
+  </div>
+</section>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./3d-perspective-tiles-infinite-loop.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

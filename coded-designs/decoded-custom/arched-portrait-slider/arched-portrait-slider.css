@@ -1,0 +1,22 @@
+/* Arched Portrait Slider (arched-portrait-slider) — Decoded from references/custom/5bf6077c24e841ad916c5d995eb6dbeb49c3beebdaeb9dc09ebbe55c9a7bed20.mp4 | GSAP + Webflow Compatible */
+
+.aps_section { position: relative; min-height: 520vh; background: #090909; color: #f5f3ef; }
+.aps_sticky { position: sticky; top: 0; height: 100vh; width: 100vw; overflow: hidden; display: grid; place-items: center; }
+.aps_intro { position: absolute; left: 8vw; top: 50%; transform: translateY(-50%); z-index: 4; pointer-events: none; will-change: transform, opacity; }
+.aps_intro h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.2rem, 3.8vw, 3.2rem); line-height: 1.12; color: rgba(245,243,239,0.48); }
+.aps_intro strong { color: #fff; font-weight: 400; }
+
+.aps_stage { position: relative; z-index: 6; width: 100%; height: 100%; }
+.aps_card {
+  position: absolute; left: 50%; top: 50%; width: min(295px, 24vw);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  will-change: transform, opacity;
+}
+.aps_frame {
+  width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.88); background: #161616;
+  box-shadow: 0 28px 64px rgba(0,0,0,0.65);
+}
+.aps_frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aps_name { font-size: 0.84rem; color: rgba(255,255,255,0.72); letter-spacing: 0.01em; opacity: 0; transition: opacity 0.3s; }
+.aps_card.is-center .aps_name { opacity: 1; color: #fff; }

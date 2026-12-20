@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoom-Out Bento Grid</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0c0c0b;
+      color: #f7f5f0;
+      font-family: 'Georgia', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <link rel="stylesheet" href="./zoom-out-bento-grid.css" />
+</head>
+<body>
+  <div class="zbg_spacer">Scroll down</div>
+<section class="zbg_section" data-anm-zoom-bento>
+  <div class="zbg_sticky">
+    <div class="zbg_grid" data-anm-zbg-grid>
+      <div class="zbg_tile"><img data-demo-art="2" data-demo-style="architecture" alt="Tile 1"></div>
+      <div class="zbg_tile"><img data-demo-art="5" data-demo-style="landscape" alt="Tile 2"></div>
+      <div class="zbg_tile"><img data-demo-art="4" data-demo-style="landscape" alt="Tile 3"></div>
+      <div class="zbg_tile"><img data-demo-art="1" data-demo-style="architecture" alt="Tile 4"></div>
+      <div class="zbg_tile zbg_center">
+        <img data-demo-art="3" data-demo-style="architecture" data-demo-w="1280" data-demo-h="800" alt="Hero Villa">
+        <h2 class="zbg_title" data-anm-zbg-title>Somewhere to<br>slow down.</h2>
+      </div>
+      <div class="zbg_tile"><img data-demo-art="7" data-demo-style="landscape" alt="Tile 6"></div>
+      <div class="zbg_tile"><img data-demo-art="10" data-demo-style="architecture" alt="Tile 7"></div>
+      <div class="zbg_tile"><img data-demo-art="11" data-demo-style="landscape" alt="Tile 8"></div>
+      <div class="zbg_tile"><img data-demo-art="9" data-demo-style="landscape" alt="Tile 9"></div>
+    </div>
+  </div>
+</section>
+<div class="zbg_spacer">Next section</div>
+  <script src="../../../vendor/gsap.min.js"></script>
+  <script src="../../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../../vendor/demo-assets.js"></script>
+  <script src="./zoom-out-bento-grid.js"></script>
+  <script>
+    // Support deterministic frame inspection via ?scroll=0..1 or ?t=0..1
+    window.addEventListener('load', () => {
+      if (window.DemoAssets) window.DemoAssets.hydrateDemoImages(document);
+      const params = new URLSearchParams(window.location.search);
+      const s = params.get('scroll');
+      if (s !== null) {
+        const frac = Math.max(0, Math.min(1, parseFloat(s) || 0));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo(0, Math.round(maxScroll * frac));
+        if (window.ScrollTrigger) ScrollTrigger.update();
+      }
+      const state = params.get('state');
+      if (state !== null && typeof window.__setDemoState === 'function') {
+        window.__setDemoState(state);
+      }
+    });
+  </script>
+</body>
+</html>

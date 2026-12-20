@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Obelisk Studio Monolith Hero — Decoded Scout Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d0c12;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.obk_scene {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #0d0c12; color: #f6f4fb; display: grid; place-items: center;
+}
+.obk_frame {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 26px 38px 30px;
+}
+.obk_bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.obk_tint {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(14, 11, 20, 0.72) 0%, rgba(14, 11, 20, 0.24) 55%, rgba(14, 11, 20, 0.45) 100%);
+}
+.obk_nav, .obk_mid, .obk_bottom { position: relative; z-index: 6; }
+.obk_nav { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; }
+.obk_brand { font-weight: 700; letter-spacing: 0.08em; }
+.obk_nav_meta { line-height: 1.35; }
+.obk_nav_meta span { color: rgba(246,244,251,0.58); font-size: 0.68rem; }
+.obk_cta_white {
+  appearance: none; border: 0; background: #ffffff; color: #121018;
+  font-size: 0.74rem; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+}
+
+.obk_mid { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.obk_eyebrow { display: block; font-size: 0.66rem; letter-spacing: 0.14em; color: rgba(246,244,251,0.72); margin-bottom: 14px; }
+.obk_title {
+  margin: 0; font-size: clamp(2.8rem, 5.4vw, 4.8rem); font-weight: 500;
+  letter-spacing: -0.04em; line-height: 0.98;
+}
+.obk_title em { font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+
+.obk_disciplines { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.obk_disc_head { font-size: 0.62rem; letter-spacing: 0.16em; opacity: 0.56; margin-bottom: 4px; }
+.obk_disc_btn {
+  appearance: none; border: 0; background: transparent; color: rgba(246,244,251,0.52);
+  font-size: 0.8rem; cursor: pointer; padding: 4px 0; transition: color 0.2s;
+}
+.obk_disc_btn i { font-style: normal; opacity: 0.55; margin-right: 6px; font-size: 0.68rem; }
+.obk_disc_btn.is-active, .obk_disc_btn:hover { color: #ffffff; font-weight: 600; }
+
+.obk_bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.obk_bottom_l { display: flex; align-items: center; gap: 24px; max-width: 560px; }
+.obk_bottom_l p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: rgba(246,244,251,0.78); }
+
+.obk_mini_card {
+  display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px;
+  border-radius: 12px; background: rgba(246, 244, 251, 0.88); color: #16141d;
+  backdrop-filter: blur(18px); min-width: 290px;
+}
+.obk_mini_card img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; }
+.obk_mini_card span { display: block; font-size: 0.58rem; letter-spacing: 0.12em; color: #6c6878; }
+.obk_mini_card strong { display: block; font-size: 0.86rem; margin: 2px 0; }
+.obk_mini_card p { margin: 0; font-size: 0.7rem; color: #545060; }
+
+</style>
+</head>
+<body>
+
+<section class="obk_scene" data-anm-obelisk>
+  <div class="obk_frame" data-anm-obk-frame>
+    <img class="obk_bg" data-anm-obk-bg alt="Obsidian monolith at twilight" />
+    <div class="obk_tint" aria-hidden="true"></div>
+
+    <header class="obk_nav" data-anm-obk-ui>
+      <div class="obk_brand">&#9670; OBELISK&reg;</div>
+      <div class="obk_nav_meta">Independent studio<br><span>Identity &middot; Digital &middot; Motion</span></div>
+      <div class="obk_nav_meta">Barcelona<br><span>08:40 CET</span></div>
+      <button class="obk_cta_white" type="button">Start a project</button>
+    </header>
+
+    <div class="obk_mid" data-anm-obk-ui>
+      <div class="obk_hero_left">
+        <span class="obk_eyebrow">01 &middot; BRAND SYSTEMS FOR THE NEXT CHAPTER</span>
+        <h1 class="obk_title">Presence is<br>not found.<br><em>It&rsquo;s designed.</em></h1>
+      </div>
+
+      <aside class="obk_disciplines">
+        <span class="obk_disc_head">CAPABILITIES</span>
+        <button class="obk_disc_btn is-active" type="button" data-anm-obk-disc="0"><i>01</i> Identity</button>
+        <button class="obk_disc_btn" type="button" data-anm-obk-disc="1"><i>02</i> Digital</button>
+        <button class="obk_disc_btn" type="button" data-anm-obk-disc="2"><i>03</i> Motion</button>
+        <button class="obk_disc_btn" type="button" data-anm-obk-disc="3"><i>04</i> Direction</button>
+      </aside>
+    </div>
+
+    <footer class="obk_bottom" data-anm-obk-ui>
+      <div class="obk_bottom_l">
+        <p>We shape identities, digital products and motion worlds for ambitious brands moving the unfamiliar forward.</p>
+        <button class="obk_cta_white" type="button">Discover the project &rarr;</button>
+      </div>
+      <div class="obk_mini_card">
+        <img data-anm-obk-thumb alt="" />
+        <div>
+          <span>SELECTED DISCIPLINE</span>
+          <strong data-anm-obk-dtitle>Identity</strong>
+          <p data-anm-obk-ddesc>Narrative, naming and visual systems.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script src="../../../vendor/gsap.min.js"></script>
+<script src="../../../vendor/demo-assets.js"></script>
+<script src="../../../vendor/scout-assets.js"></script>
+<script src="./obelisk-studio-hero.js"></script>
+</body>
+</html>

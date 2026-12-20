@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sakura Ronin Cinematic Hero — Decoded Scout Demo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f6eee8;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+.skr_scene {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #f6eee8; color: #24191b; user-select: none;
+}
+.skr_art {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(100%) contrast(1.1) brightness(1.18);
+  opacity: 0.14;
+  will-change: filter, opacity, transform;
+}
+.skr_petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+
+.skr_bar {
+  position: absolute; left: 0; right: 0; height: 68px; z-index: 20;
+  background: #140f11; color: rgba(246, 238, 232, 0.84);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 36px; font-size: 0.7rem; letter-spacing: 0.16em;
+}
+.skr_bar--top { top: 0; }
+.skr_bar--bot { bottom: 0; }
+.skr_act_label { display: flex; align-items: center; gap: 14px; }
+.skr_act_label b { font-size: 1.15rem; color: #e87a90; }
+.skr_act_label em { font-style: italic; letter-spacing: 0.06em; }
+.skr_skip {
+  appearance: none; border: 0; background: transparent; color: rgba(246,238,232,0.8);
+  font-size: 0.7rem; letter-spacing: 0.16em; cursor: pointer;
+}
+
+.skr_nav {
+  position: absolute; top: 24px; left: 38px; right: 38px; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.72rem; letter-spacing: 0.18em; opacity: 0;
+}
+.skr_nav_brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.skr_nav_brand i {
+  font-style: normal; background: #c53445; color: #fff;
+  width: 24px; height: 24px; display: grid; place-items: center; border-radius: 3px;
+}
+.skr_nav_links { display: flex; gap: 26px; }
+.skr_nav_links a { color: #24191b; text-decoration: none; font-weight: 500; }
+
+.skr_hero_left {
+  position: absolute; left: 5.5vw; top: 50%; transform: translateY(-48%); z-index: 12;
+  max-width: 340px; opacity: 0;
+}
+.skr_kanji_lockup { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.skr_big_kanji { font-family: Georgia, serif; font-size: 4.8rem; line-height: 0.92; font-weight: 700; color: #1b1214; }
+.skr_vert_jp { writing-mode: vertical-rl; font-size: 0.76rem; letter-spacing: 0.2em; color: #6e5358; padding-top: 6px; }
+.skr_seal {
+  background: #c53445; color: #fff; font-size: 0.85rem; padding: 4px 6px;
+  border-radius: 3px; margin-top: 42px;
+}
+.skr_title {
+  margin: 0 0 14px; font-family: Georgia, serif; font-size: clamp(2rem, 3.3vw, 2.9rem);
+  font-weight: 400; letter-spacing: 0.18em; line-height: 1.15;
+}
+.skr_poem {
+  margin: 0 0 24px; font-family: Georgia, serif; font-style: italic;
+  font-size: 0.84rem; line-height: 1.6; color: #5f484d;
+}
+.skr_cta {
+  appearance: none; border: 0; padding: 0; display: inline-flex; align-items: center;
+  background: #231619; color: #f6eee8; border-radius: 4px; overflow: hidden;
+  cursor: pointer; font-size: 0.72rem; letter-spacing: 0.18em; font-weight: 600;
+}
+.skr_cta_seal { background: #c53445; padding: 13px 14px; font-size: 0.9rem; }
+.skr_cta span:last-child { padding: 0 20px; }
+.skr_replay {
+  display: block; margin-top: 16px; appearance: none; border: 0; background: transparent;
+  color: #6e5358; font-size: 0.76rem; font-style: italic; cursor: pointer;
+}
+.skr_hint {
+  position: absolute; left: 5.5vw; bottom: 26px; z-index: 12;
+  font-size: 0.74rem; font-style: italic; color: #6e5358; opacity: 0;
+}
+
+</style>
+</head>
+<body>
+
+<section class="skr_scene" data-anm-sakura-ronin>
+  <img class="skr_art" data-anm-skr-art alt="Sakura Ronin watercolor painting" />
+  <canvas class="skr_petals" data-anm-skr-canvas></canvas>
+
+  <!-- Retracting cinema letterbox bars -->
+  <div class="skr_bar skr_bar--top" data-anm-skr-top>
+    <span>SAKURA RONIN &nbsp;&middot;&nbsp; A FILM IN WIND AND INK</span>
+    <span>I &nbsp; II &nbsp; III</span>
+  </div>
+  <div class="skr_bar skr_bar--bot" data-anm-skr-bot>
+    <div class="skr_act_label"><b data-anm-skr-kanji>落</b> <em data-anm-skr-act>I &nbsp; THE FALL — One petal. One breath.</em></div>
+    <button class="skr_skip" type="button" data-anm-skr-skip>SKIP INTRO</button>
+  </div>
+
+  <!-- Act III Interactive Hero Overlay -->
+  <header class="skr_nav" data-anm-skr-ui>
+    <div class="skr_nav_brand"><i>桜</i> SAKURA RONIN</div>
+    <nav class="skr_nav_links">
+      <a href="#legend">I &nbsp; LEGEND</a>
+      <a href="#way">II &nbsp; THE WAY</a>
+      <a href="#art">III &nbsp; ART</a>
+    </nav>
+  </header>
+
+  <div class="skr_hero_left" data-anm-skr-ui>
+    <div class="skr_kanji_lockup">
+      <span class="skr_big_kanji">桜</span>
+      <span class="skr_vert_jp">風と花の道</span>
+      <span class="skr_seal">侍</span>
+    </div>
+    <h1 class="skr_title">SAKURA<br>RONIN</h1>
+    <p class="skr_poem">One petal falls. The wind remembers.<br>The blade waits.</p>
+    <button class="skr_cta" type="button">
+      <span class="skr_cta_seal">道</span>
+      <span>ENTER THE LEGEND &rarr;</span>
+    </button>
+    <button class="skr_replay" type="button" data-anm-skr-replay>&orarr; Watch again</button>
+  </div>
+
+  <div class="skr_hint" data-anm-skr-ui>Move to stir the wind. Click to send a gust.</div>
+</section>
+
+<script src="../../../vendor/gsap.min.js"></script>
+<script src="../../../vendor/demo-assets.js"></script>
+<script src="../../../vendor/scout-assets.js"></script>
+<script src="./sakura-ronin-intro.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Logo Stack Loader (logo-stack-loader) — Decoded from references/osmo/osmo-logo-stack-loader-1440x900.mp4 */
+
+.lsl_page { position: relative; height: 100vh; width: 100vw; overflow: hidden; background: #f2f2f2; }
+.lsl_content { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.lsl_asterisk { font-size: 4.5rem; color: #141414; line-height: 1; }
+.lsl_replay { padding: 8px 16px; border-radius: 999px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-size: 0.78rem; }
+.lsl_overlay {
+  position: fixed; inset: 0; z-index: 40; background: #0c0c0c; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  will-change: transform;
+}
+.lsl_stack { position: relative; height: 52px; width: 220px; display: grid; place-items: center; }
+.lsl_layer {
+  position: absolute; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em;
+  color: rgba(255,255,255,0.22); will-change: transform, opacity;
+}
+.lsl_layer.is-front { color: #fff; z-index: 6; }
+.lsl_track { position: absolute; bottom: 52px; width: 96px; height: 2px; background: rgba(255,255,255,0.16); overflow: hidden; }
+.lsl_bar { width: 100%; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left center; }

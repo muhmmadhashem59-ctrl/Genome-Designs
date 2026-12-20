@@ -1,0 +1,165 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Infinite Dome Grid (infinite-dome-grid) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.idg_section { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #070708; perspective: 1200px; cursor: none; user-select: none; }
+.idg_stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.idg_tile {
+  position: absolute; left: 50%; top: 50%; width: 254px; height: 254px; border-radius: 18px;
+  overflow: hidden; background: #141416; border: 1px solid rgba(255,255,255,0.06);
+  will-change: transform, filter; cursor: none;
+  filter: brightness(0.32) saturate(0.75);
+  transition: filter 0.42s cubic-bezier(0.16,1,0.3,1), border-color 0.35s ease;
+}
+.idg_tile.is-lit { filter: brightness(1.02) saturate(1.05); border-color: rgba(255,255,255,0.28); }
+.idg_tile.is-near { filter: brightness(0.54) saturate(0.9); }
+.idg_tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1); }
+.idg_tile.is-lit img { transform: scale(1.04); }
+.idg_tile_label {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 14px;
+  display: flex; justify-content: space-between; font-size: 0.72rem; color: rgba(255,255,255,0.9);
+  background: linear-gradient(0deg, rgba(0,0,0,0.68), transparent);
+}
+.idg_tile_label span:last-child { opacity: 0.58; }
+
+.idg_cursor_dot {
+  position: fixed; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 14px rgba(255,255,255,0.75);
+  pointer-events: none; z-index: 30; transform: translate(-50%, -50%);
+}
+
+.idg_modal_backdrop {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; cursor: default;
+  background: rgba(6,6,8,0.68); backdrop-filter: blur(12px);
+  opacity: 0; pointer-events: none;
+}
+.idg_modal_backdrop.is-open { pointer-events: auto; }
+.idg_modal_card {
+  width: min(760px, 88vw); height: min(420px, 68vh); border-radius: 22px; overflow: hidden;
+  background: #fff; color: #161614; display: grid; grid-template-columns: 1fr 1.1fr;
+  box-shadow: 0 36px 90px rgba(0,0,0,0.65); transform: scale(0.92);
+}
+.idg_modal_media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.idg_modal_info { position: relative; padding: 36px 34px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.idg_modal_info h2 { margin: 0; font-size: 1.55rem; font-weight: 500; letter-spacing: -0.02em; }
+.idg_modal_info p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: #6c6a64; }
+.idg_mmeta { font-size: 0.74rem; color: #9c9a92; margin-top: 8px; }
+.idg_close { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e4e2dc; background: #faf9f6; cursor: pointer; font-size: 1.1rem; color: #333; }
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  const PROJECTS = [
+    ['Tropic', 'Editorial, 2026'], ['Padel', 'Product, 2026'], ['Blur', 'Motion, 2026'], ['Riviera', 'Identity, 2025'],
+    ['Azure', 'Campaign, 2026'], ['Stallion', 'Direction, 2025'], ['Prism', 'Packaging, 2026'], ['Oak', 'Architecture, 2026'],
+    ['Solstice', 'Editorial, 2026'], ['Vesper', 'Space, 2025'], ['Canyon', 'Film, 2026'], ['Dune', 'Lookbook, 2026'],
+    ['Nordic', 'Architecture, 2026'], ['Granite', 'Craft, 2025'], ['Velvet', 'Portrait, 2026'], ['Merid', 'Gear, 2026'],
+  ];
+
+  function initInfiniteDomeGrid(root) {
+    const scope = root || document;
+    const sec = scope.querySelector('[data-anm-dome-grid]');
+    if (!sec) return null;
+    const stage = sec.querySelector('[data-anm-idg-stage]');
+    const dot = sec.querySelector('[data-anm-idg-dot]');
+    const modal = sec.querySelector('[data-anm-idg-modal]');
+    const mCard = modal.querySelector('.idg_modal_card');
+    stage.innerHTML = '';
+
+    const COLS = 6, ROWS = 5, GAP_X = 274, GAP_Y = 274;
+    const TOTAL_W = COLS * GAP_X, TOTAL_H = ROWS * GAP_Y;
+    const tiles = [];
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const idx = (r * COLS + c) % PROJECTS.length;
+        const [title, meta] = PROJECTS[idx];
+        const src = global.DemoAssets ? global.DemoAssets.createArtDataURL(idx, 520, 520, 'all') : '';
+        const el = document.createElement('div');
+        el.className = 'idg_tile';
+        el.innerHTML = `<img src="${src}" alt="${title}"><div class="idg_tile_label"><span>${title}</span><span>${meta}</span></div>`;
+        el.addEventListener('click', () => { if (!dragMoved) openModal(title, meta, src); });
+        stage.appendChild(el);
+        tiles.push({ el, col: c, row: r });
+      }
+    }
+
+    function openModal(title, meta, src) {
+      modal.querySelector('[data-anm-idg-mimg]').src = src;
+      modal.querySelector('[data-anm-idg-mtitle]').textContent = title;
+      modal.querySelector('[data-anm-idg-mmeta]').textContent = meta;
+      modal.classList.add('is-open');
+      if (typeof gsap !== 'undefined') {
+        gsap.to(modal, { opacity: 1, duration: 0.32, ease: 'power2.out', overwrite: 'auto' });
+        gsap.to(mCard, { scale: 1, duration: 0.45, ease: 'expo.out', overwrite: 'auto' });
+      }
+    }
+    function closeModal() {
+      modal.classList.remove('is-open');
+      if (typeof gsap !== 'undefined') {
+        gsap.to(modal, { opacity: 0, duration: 0.24, ease: 'power2.in', overwrite: 'auto' });
+        gsap.to(mCard, { scale: 0.92, duration: 0.24, overwrite: 'auto' });
+      }
+    }
+    modal.querySelector('[data-anm-idg-close]')?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    let ox = 0, oy = 0, tx = 0, ty = 0;
+    let cursorX = (sec.clientWidth || 1280) * 0.5, cursorY = (sec.clientHeight || 720) * 0.5;
+    let dragging = false, dragMoved = false, lx = 0, ly = 0, raf = 0;
+
+    function render() {
+      if (!dragging) { tx += 0.28; ty += 0.12; }
+      ox += (tx - ox) * 0.085;
+      oy += (ty - oy) * 0.085;
+      const vw = sec.clientWidth || 1280, vh = sec.clientHeight || 720;
+      const cxRel = cursorX - vw * 0.5, cyRel = cursorY - vh * 0.5;
+
+      tiles.forEach((t) => {
+        let x = ((t.col * GAP_X - ox) % TOTAL_W + TOTAL_W) % TOTAL_W - TOTAL_W * 0.5;
+        let y = ((t.row * GAP_Y - oy) % TOTAL_H + TOTAL_H) % TOTAL_H - TOTAL_H * 0.5;
+        const nx = x / (vw * 0.65), ny = y / (vh * 0.65);
+        const dist2 = nx * nx + ny * ny;
+        const z = -dist2 * 190;
+        const rotY = -nx * 22, rotX = ny * 18;
+        const sc = Math.max(0.76, 1.04 - dist2 * 0.12);
+
+        // Per-tile cursor spotlight distance check (matches Osmo MP4!)
+        const dCursor = Math.hypot(x - cxRel, y - cyRel);
+        t.el.classList.toggle('is-lit', dCursor < 155);
+        t.el.classList.toggle('is-near', dCursor >= 155 && dCursor < 320);
+        t.el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      });
+
+      dot.style.left = `${cursorX}px`;
+      dot.style.top = `${cursorY}px`;
+      raf = requestAnimationFrame(render);
+    }
+    raf = requestAnimationFrame(render);
+
+    const onMove = (e) => {
+      cursorX = e.clientX; cursorY = e.clientY;
+      if (dragging) {
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        if (Math.hypot(dx, dy) > 4) dragMoved = true;
+        tx -= dx * 1.4; ty -= dy * 1.4;
+        lx = e.clientX; ly = e.clientY;
+      }
+    };
+    const onDown = (e) => { dragging = true; dragMoved = false; lx = e.clientX; ly = e.clientY; };
+    const onUp = () => { dragging = false; };
+    const onWheel = (e) => { tx += e.deltaX * 0.8 + e.deltaY * 0.5; ty += e.deltaY * 0.6; };
+
+    sec.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    sec.addEventListener('wheel', onWheel, { passive: true });
+    return { destroy: () => { cancelAnimationFrame(raf); sec.removeEventListener('pointerdown', onDown); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); sec.removeEventListener('wheel', onWheel); } };
+  }
+  global.initInfiniteDomeGrid = initInfiniteDomeGrid;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initInfiniteDomeGrid(document));
+  else initInfiniteDomeGrid(document);
+})(window);
+});
+</script>

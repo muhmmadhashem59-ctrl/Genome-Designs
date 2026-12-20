@@ -1,0 +1,75 @@
+.skr_scene {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  background: #f6eee8; color: #24191b; user-select: none;
+}
+.skr_art {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(100%) contrast(1.1) brightness(1.18);
+  opacity: 0.14;
+  will-change: filter, opacity, transform;
+}
+.skr_petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+
+.skr_bar {
+  position: absolute; left: 0; right: 0; height: 68px; z-index: 20;
+  background: #140f11; color: rgba(246, 238, 232, 0.84);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 36px; font-size: 0.7rem; letter-spacing: 0.16em;
+}
+.skr_bar--top { top: 0; }
+.skr_bar--bot { bottom: 0; }
+.skr_act_label { display: flex; align-items: center; gap: 14px; }
+.skr_act_label b { font-size: 1.15rem; color: #e87a90; }
+.skr_act_label em { font-style: italic; letter-spacing: 0.06em; }
+.skr_skip {
+  appearance: none; border: 0; background: transparent; color: rgba(246,238,232,0.8);
+  font-size: 0.7rem; letter-spacing: 0.16em; cursor: pointer;
+}
+
+.skr_nav {
+  position: absolute; top: 24px; left: 38px; right: 38px; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.72rem; letter-spacing: 0.18em; opacity: 0;
+}
+.skr_nav_brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.skr_nav_brand i {
+  font-style: normal; background: #c53445; color: #fff;
+  width: 24px; height: 24px; display: grid; place-items: center; border-radius: 3px;
+}
+.skr_nav_links { display: flex; gap: 26px; }
+.skr_nav_links a { color: #24191b; text-decoration: none; font-weight: 500; }
+
+.skr_hero_left {
+  position: absolute; left: 5.5vw; top: 50%; transform: translateY(-48%); z-index: 12;
+  max-width: 340px; opacity: 0;
+}
+.skr_kanji_lockup { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.skr_big_kanji { font-family: Georgia, serif; font-size: 4.8rem; line-height: 0.92; font-weight: 700; color: #1b1214; }
+.skr_vert_jp { writing-mode: vertical-rl; font-size: 0.76rem; letter-spacing: 0.2em; color: #6e5358; padding-top: 6px; }
+.skr_seal {
+  background: #c53445; color: #fff; font-size: 0.85rem; padding: 4px 6px;
+  border-radius: 3px; margin-top: 42px;
+}
+.skr_title {
+  margin: 0 0 14px; font-family: Georgia, serif; font-size: clamp(2rem, 3.3vw, 2.9rem);
+  font-weight: 400; letter-spacing: 0.18em; line-height: 1.15;
+}
+.skr_poem {
+  margin: 0 0 24px; font-family: Georgia, serif; font-style: italic;
+  font-size: 0.84rem; line-height: 1.6; color: #5f484d;
+}
+.skr_cta {
+  appearance: none; border: 0; padding: 0; display: inline-flex; align-items: center;
+  background: #231619; color: #f6eee8; border-radius: 4px; overflow: hidden;
+  cursor: pointer; font-size: 0.72rem; letter-spacing: 0.18em; font-weight: 600;
+}
+.skr_cta_seal { background: #c53445; padding: 13px 14px; font-size: 0.9rem; }
+.skr_cta span:last-child { padding: 0 20px; }
+.skr_replay {
+  display: block; margin-top: 16px; appearance: none; border: 0; background: transparent;
+  color: #6e5358; font-size: 0.76rem; font-style: italic; cursor: pointer;
+}
+.skr_hint {
+  position: absolute; left: 5.5vw; bottom: 26px; z-index: 12;
+  font-size: 0.74rem; font-style: italic; color: #6e5358; opacity: 0;
+}

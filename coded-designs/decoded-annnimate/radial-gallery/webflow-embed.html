@@ -1,0 +1,158 @@
+<!-- WEBFLOW CUSTOM CODE EMBED: Radial Gallery (radial-gallery) — Paste into Page Settings -> Before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<style>
+.rg_section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f3ee;
+  color: #161614;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  cursor: grab;
+}
+.rg_section:active { cursor: grabbing; }
+.rg_wheel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rg_card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(136px, 12vw, 182px);
+  height: clamp(92px, 8.2vw, 122px);
+  margin-left: calc(clamp(136px, 12vw, 182px) / -2);
+  margin-top: calc(clamp(92px, 8.2vw, 122px) / -2);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #dfddd6;
+  box-shadow: 0 14px 34px rgba(20, 20, 18, 0.12);
+  will-change: transform;
+}
+.rg_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.rg_center {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  max-width: 340px;
+}
+.rg_title {
+  margin: 0 0 14px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+.rg_title span { color: #9c9a92; }
+.rg_sub {
+  margin: 0 auto 22px;
+  max-width: 260px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #7c7a72;
+}
+.rg_sub strong { color: #161614; font-weight: 600; }
+.rg_cta {
+  appearance: none;
+  border: 0;
+  background: #141414;
+  color: #f4f3ee;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+'use strict';
+(function (global) {
+  function initRadialGallery(root) {
+    root = root || document.querySelector('[data-anm-radial-gallery]');
+    if (!root) return null;
+    var wheel = root.querySelector('[data-anm-rg-wheel]');
+    var photos = (global.DemoAssets && global.DemoAssets.PHOTOS) ? Object.values(global.DemoAssets.PHOTOS) : [];
+
+    var COUNT = 14;
+    wheel.innerHTML = '';
+    var cards = [];
+    for (var i = 0; i < COUNT; i++) {
+      var el = document.createElement('div');
+      el.className = 'rg_card';
+      var img = document.createElement('img');
+      if (photos.length) img.src = photos[i % photos.length];
+      img.alt = 'Route ' + (i + 1);
+      el.appendChild(img);
+      wheel.appendChild(el);
+      cards.push(el);
+    }
+
+    var state = { angle: 0, vel: 0.0022, dragging: false, lastX: 0 };
+
+    function render() {
+      var W = root.clientWidth || window.innerWidth;
+      var H = root.clientHeight || window.innerHeight;
+      var rxInner = Math.max(300, W * 0.31);
+      var rxOuter = Math.max(430, W * 0.47);
+      var ryInner = Math.max(230, H * 0.34);
+      var ryOuter = Math.max(330, H * 0.48);
+
+      for (var i = 0; i < cards.length; i++) {
+        var ring = i % 2; // two-wing staggered inner & outer starburst
+        var a = (i / COUNT) * Math.PI * 2 + state.angle * (ring === 0 ? 1 : -0.65);
+        var clearCenter = 1 + Math.pow(Math.abs(Math.sin(a)), 3) * 0.24;
+        var rx = (ring === 0 ? rxInner : rxOuter) * clearCenter;
+        var ry = (ring === 0 ? ryInner : ryOuter) * clearCenter;
+        var x = Math.cos(a) * rx;
+        var y = Math.sin(a) * ry;
+        var deg = Math.atan2(y, x) * (180 / Math.PI);
+        cards[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + deg.toFixed(1) + 'deg)';
+      }
+    }
+
+    function tick() {
+      if (!state.dragging) {
+        state.angle += state.vel;
+        state.vel += (0.0022 - state.vel) * 0.04;
+      }
+      render();
+    }
+
+    if (global.gsap && global.gsap.ticker) {
+      global.gsap.ticker.add(tick);
+    } else {
+      (function loop() { tick(); requestAnimationFrame(loop); })();
+    }
+
+    root.addEventListener('wheel', function (e) { state.vel += e.deltaY * 0.00028; }, { passive: true });
+    root.addEventListener('pointerdown', function (e) { state.dragging = true; state.lastX = e.clientX; });
+    window.addEventListener('pointermove', function (e) {
+      if (!state.dragging) return;
+      var dx = e.clientX - state.lastX;
+      state.lastX = e.clientX;
+      state.angle += dx * 0.0045;
+      state.vel = dx * 0.002;
+    });
+    window.addEventListener('pointerup', function () { state.dragging = false; });
+
+    render();
+    return { destroy: function () { if (global.gsap) global.gsap.ticker.remove(tick); } };
+  }
+
+  global.initRadialGallery = initRadialGallery;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initRadialGallery(); });
+  } else {
+    initRadialGallery();
+  }
+})(window);
+});
+</script>

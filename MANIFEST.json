@@ -1,0 +1,1807 @@
+{
+  "pack_name": "All Designs Master Pack (Annnimate + Osmo + Custom Decoded)",
+  "total_coded_designs": 73,
+  "starter_pack_count": 22,
+  "decoded_from_mp4_count": 51,
+  "reference_mp4_count": 53,
+  "notes": [
+    "annnimate-diagonal-gallery.mp4 is byte-identical to coded-designs/annnimate-starter-pack/diagonal-gallery/preview.mp4.",
+    "annnimate-floating-navbar.mp4 matches coded-designs/annnimate-starter-pack/floating-navbar/.",
+    "All 51 unique MP4s were decoded frame-by-frame into HTML/CSS/JS/JSX + offline demo.html and verified in headless Chromium via CDP with 0 JS runtime errors."
+  ],
+  "designs": [
+    {
+      "slug": "accordion",
+      "title": "Accordion",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/accordion",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/accordion/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "accordion.css",
+        "accordion.html",
+        "accordion.js",
+        "accordion.jsx",
+        "accordion.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "ascii-overlay",
+      "title": "Ascii Overlay",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/ascii-overlay",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/ascii-overlay/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "ascii-overlay.css",
+        "ascii-overlay.html",
+        "ascii-overlay.js",
+        "ascii-overlay.jsx",
+        "ascii-overlay.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "curtain-slider",
+      "title": "Curtain Slider",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/curtain-slider",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/curtain-slider/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "curtain-slider.css",
+        "curtain-slider.html",
+        "curtain-slider.js",
+        "curtain-slider.jsx",
+        "curtain-slider.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "diagonal-gallery",
+      "title": "Diagonal Gallery",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/diagonal-gallery",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/diagonal-gallery/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "diagonal-gallery.css",
+        "diagonal-gallery.html",
+        "diagonal-gallery.js",
+        "diagonal-gallery.jsx",
+        "diagonal-gallery.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "dual-scramble",
+      "title": "Dual Scramble",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/dual-scramble",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/dual-scramble/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "dual-scramble.css",
+        "dual-scramble.html",
+        "dual-scramble.js",
+        "dual-scramble.jsx",
+        "dual-scramble.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "echo-headline",
+      "title": "Echo Headline",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/echo-headline",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/echo-headline/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "echo-headline.css",
+        "echo-headline.html",
+        "echo-headline.js",
+        "echo-headline.jsx",
+        "echo-headline.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "elastic-divider",
+      "title": "Elastic Divider",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/elastic-divider",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/elastic-divider/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "elastic-divider.css",
+        "elastic-divider.html",
+        "elastic-divider.js",
+        "elastic-divider.jsx",
+        "elastic-divider.vue",
+        "example.jsx",
+        "example.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "feature-dialog",
+      "title": "Feature Dialog",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/feature-dialog",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/feature-dialog/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "feature-dialog.css",
+        "feature-dialog.html",
+        "feature-dialog.js",
+        "feature-dialog.jsx",
+        "feature-dialog.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "floating-navbar",
+      "title": "Floating Navbar",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/floating-navbar",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/floating-navbar/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "floating-navbar.css",
+        "floating-navbar.html",
+        "floating-navbar.js",
+        "floating-navbar.jsx",
+        "floating-navbar.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "gooey-preloader",
+      "title": "Gooey Preloader",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/gooey-preloader",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/gooey-preloader/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "gooey-preloader.css",
+        "gooey-preloader.html",
+        "gooey-preloader.js",
+        "gooey-preloader.jsx",
+        "gooey-preloader.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "hover-index",
+      "title": "Hover Index",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/hover-index",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/hover-index/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "hover-index.css",
+        "hover-index.html",
+        "hover-index.js",
+        "hover-index.jsx",
+        "hover-index.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "image-fly-in",
+      "title": "Image Fly In",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/image-fly-in",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/image-fly-in/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "image-fly-in.css",
+        "image-fly-in.html",
+        "image-fly-in.js",
+        "image-fly-in.jsx",
+        "image-fly-in.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "magnetic-tag-cloud",
+      "title": "Magnetic Tag Cloud",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/magnetic-tag-cloud",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/magnetic-tag-cloud/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "magnetic-tag-cloud.css",
+        "magnetic-tag-cloud.html",
+        "magnetic-tag-cloud.js",
+        "magnetic-tag-cloud.jsx",
+        "magnetic-tag-cloud.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "multi-level-drawer-menu",
+      "title": "Multi Level Drawer Menu",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/multi-level-drawer-menu",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/multi-level-drawer-menu/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "multi-level-drawer-menu.css",
+        "multi-level-drawer-menu.html",
+        "multi-level-drawer-menu.js",
+        "multi-level-drawer-menu.jsx",
+        "multi-level-drawer-menu.vue",
+        "preview.mp4"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "pricing",
+      "title": "Pricing",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/pricing",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/pricing/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "pricing.css",
+        "pricing.html",
+        "pricing.js",
+        "pricing.jsx",
+        "pricing.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "process-rail",
+      "title": "Process Rail",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/process-rail",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/process-rail/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "process-rail.css",
+        "process-rail.html",
+        "process-rail.js",
+        "process-rail.jsx",
+        "process-rail.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "rotating-words",
+      "title": "Rotating Words",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/rotating-words",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/rotating-words/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "rotating-words.css",
+        "rotating-words.html",
+        "rotating-words.js",
+        "rotating-words.jsx",
+        "rotating-words.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "scale-slider",
+      "title": "Scale Slider",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/scale-slider",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/scale-slider/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "scale-slider.css",
+        "scale-slider.html",
+        "scale-slider.js",
+        "scale-slider.jsx",
+        "scale-slider.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "split-flap-board",
+      "title": "Split Flap Board",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/split-flap-board",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/split-flap-board/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "split-flap-board.css",
+        "split-flap-board.html",
+        "split-flap-board.js",
+        "split-flap-board.jsx",
+        "split-flap-board.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "stacking-cards",
+      "title": "Stacking Cards",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/stacking-cards",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/stacking-cards/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "stacking-cards.css",
+        "stacking-cards.html",
+        "stacking-cards.js",
+        "stacking-cards.jsx",
+        "stacking-cards.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "stat-pill",
+      "title": "Stat Pill",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/stat-pill",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/stat-pill/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "stat-pill.css",
+        "stat-pill.html",
+        "stat-pill.js",
+        "stat-pill.jsx",
+        "stat-pill.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "text-reveal",
+      "title": "Text Reveal",
+      "collection": "annnimate-starter-pack",
+      "source_type": "starter-pack-preserved",
+      "code_dir": "coded-designs/annnimate-starter-pack/text-reveal",
+      "reference_mp4": "coded-designs/annnimate-starter-pack/text-reveal/preview.mp4",
+      "demo_html": null,
+      "files": [
+        "example.jsx",
+        "example.vue",
+        "preview.mp4",
+        "text-reveal.css",
+        "text-reveal.html",
+        "text-reveal.js",
+        "text-reveal.jsx",
+        "text-reveal.vue"
+      ],
+      "audit_status": "preserved-official"
+    },
+    {
+      "slug": "curved-scroll-reel",
+      "title": "Curved Scroll Reel",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/curved-scroll-reel",
+      "reference_mp4": "references/custom/2939e6ca806d459674b5ee0fb5f58131822c6b0ddc46fd8bde987eaf5ca5262b.mp4",
+      "demo_html": "coded-designs/decoded-custom/curved-scroll-reel/demo.html",
+      "description": "Sticky list index on the left synced with a 3D cylindrical curved vertical photo reel on the right.",
+      "plugins": [
+        "ScrollTrigger",
+        "CustomEase"
+      ],
+      "files": [
+        "curved-scroll-reel.css",
+        "curved-scroll-reel.html",
+        "curved-scroll-reel.js",
+        "curved-scroll-reel.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "floating-mega-navbar",
+      "title": "Floating Mega Navbar",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/floating-mega-navbar",
+      "reference_mp4": "references/custom/522184d8579fc4a04179d6dee011d39fe9956e3f9929202cfe33afb615122190.mp4",
+      "demo_html": "coded-designs/decoded-custom/floating-mega-navbar/demo.html",
+      "description": "Full-width hero navigation with hover-activated mega dropdowns (live image switcher, dual cards, list) that collapses into a floating pill on scroll.",
+      "plugins": [
+        "ScrollTrigger",
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "floating-mega-navbar.css",
+        "floating-mega-navbar.html",
+        "floating-mega-navbar.js",
+        "floating-mega-navbar.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "arched-portrait-slider",
+      "title": "Arched Portrait Slider",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/arched-portrait-slider",
+      "reference_mp4": "references/custom/5bf6077c24e841ad916c5d995eb6dbeb49c3beebdaeb9dc09ebbe55c9a7bed20.mp4",
+      "demo_html": "coded-designs/decoded-custom/arched-portrait-slider/demo.html",
+      "description": "Scroll-driven portrait cards sweeping along a wide circular arc, rotating upright at center with white border and name label.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "arched-portrait-slider.css",
+        "arched-portrait-slider.html",
+        "arched-portrait-slider.js",
+        "arched-portrait-slider.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "testimonial-stream",
+      "title": "Testimonial Stream",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/testimonial-stream",
+      "reference_mp4": "references/custom/8d5d5a768e67ea6289aa7faf43780c89d285f478b1376f62553edeaa6d7eec94.mp4",
+      "demo_html": "coded-designs/decoded-custom/testimonial-stream/demo.html",
+      "description": "Centered pinned editorial serif headline with alternating photo and tinted quote cards rising smoothly across z-layers on scroll.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "testimonial-stream.css",
+        "testimonial-stream.html",
+        "testimonial-stream.js",
+        "testimonial-stream.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "concave-card-carousel",
+      "title": "Concave Card Carousel",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/concave-card-carousel",
+      "reference_mp4": "references/custom/979352e6ff9eaab040bd697739f2b7ebb750bfd609e417ba8db231153a47e96a.mp4",
+      "demo_html": "coded-designs/decoded-custom/concave-card-carousel/demo.html",
+      "description": "Five-card concave cylindrical 3D carousel with alternating photo and pastel cards, prev/next buttons, and smooth drag looping.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "concave-card-carousel.css",
+        "concave-card-carousel.html",
+        "concave-card-carousel.js",
+        "concave-card-carousel.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "curtain-reveal-footer",
+      "title": "Curtain Reveal Footer",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/curtain-reveal-footer",
+      "reference_mp4": "references/custom/c5f184ccd855ea24dbdd848c707ce98e25552322aea4cb077c2771e757d7cf42.mp4",
+      "demo_html": "coded-designs/decoded-custom/curtain-reveal-footer/demo.html",
+      "description": "Full-bleed dark CTA hero that transitions on scroll into a rising frosted-glass footer curtain with staggered link columns.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "curtain-reveal-footer.css",
+        "curtain-reveal-footer.html",
+        "curtain-reveal-footer.js",
+        "curtain-reveal-footer.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "zoom-out-bento-grid",
+      "title": "Zoom-Out Bento Grid",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/zoom-out-bento-grid",
+      "reference_mp4": "references/custom/cb9b482b9fce25137ecdf8e9348a049c158ea2725c31c6da09fa7eb5b4c609fa.mp4",
+      "demo_html": "coded-designs/decoded-custom/zoom-out-bento-grid/demo.html",
+      "description": "Full-bleed architectural hero image that zooms out on scroll into the center tile of a 3x3 photo mosaic while display copy reveals character by character.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "webflow-embed.html",
+        "zoom-out-bento-grid.css",
+        "zoom-out-bento-grid.html",
+        "zoom-out-bento-grid.js",
+        "zoom-out-bento-grid.jsx"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "semicircle-arc-gallery",
+      "title": "Semicircle Arc Gallery",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/semicircle-arc-gallery",
+      "reference_mp4": "references/custom/d1e44547f6f2cc235bc4de7539ac6622f370c5e204c87cdeb038b929146b0f7d.mp4",
+      "demo_html": "coded-designs/decoded-custom/semicircle-arc-gallery/demo.html",
+      "description": "Square photo cards orbiting along a semi-circular arch above a centered serif headline as the user scrolls.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "semicircle-arc-gallery.css",
+        "semicircle-arc-gallery.html",
+        "semicircle-arc-gallery.js",
+        "semicircle-arc-gallery.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "liquid-glass-navbar",
+      "title": "Liquid Glass Navbar",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/liquid-glass-navbar",
+      "reference_mp4": "references/custom/deab03d45f51b35732976f6804779b672b84f3e56d7df8d2ac4823736816a383.mp4",
+      "demo_html": "coded-designs/decoded-custom/liquid-glass-navbar/demo.html",
+      "description": "Draggable frosted liquid-glass pill navigation bar with SVG optical displacement filter, interactive account menu, and live backdrop switcher.",
+      "plugins": [
+        "Draggable"
+      ],
+      "files": [
+        "demo.html",
+        "liquid-glass-navbar.css",
+        "liquid-glass-navbar.html",
+        "liquid-glass-navbar.js",
+        "liquid-glass-navbar.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "progressive-edge-blur-scroll",
+      "title": "Progressive Edge Blur Scroll",
+      "collection": "decoded-custom",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-custom/progressive-edge-blur-scroll",
+      "reference_mp4": "references/custom/preview.mp4",
+      "demo_html": "coded-designs/decoded-custom/progressive-edge-blur-scroll/demo.html",
+      "description": "Editorial reading layout with multi-layered progressive backdrop blur and mask feathering at both top and bottom viewport edges.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "progressive-edge-blur-scroll.css",
+        "progressive-edge-blur-scroll.html",
+        "progressive-edge-blur-scroll.js",
+        "progressive-edge-blur-scroll.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "card-file-hero",
+      "title": "Card File Hero",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/card-file-hero",
+      "reference_mp4": "references/annnimate/annnimate-card-file-hero.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/card-file-hero/demo.html",
+      "description": "Diagonal fanned stack of club pass cards where sweeping or hovering lifts the active card cleanly upward out of the deck.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "card-file-hero.css",
+        "card-file-hero.html",
+        "card-file-hero.js",
+        "card-file-hero.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "dock-footer",
+      "title": "Dock Footer",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/dock-footer",
+      "reference_mp4": "references/annnimate/annnimate-dock-footer.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/dock-footer/demo.html",
+      "description": "Full-viewport atmospheric dark footer with a bottom floating pill dock that morphs smoothly into a rounded navigation card with staggered links.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "dock-footer.css",
+        "dock-footer.html",
+        "dock-footer.js",
+        "dock-footer.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "edge-carousel",
+      "title": "Edge Carousel",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/edge-carousel",
+      "reference_mp4": "references/annnimate/annnimate-edge-carousel.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/edge-carousel/demo.html",
+      "description": "Horizontal infinite carousel of circular product tiles that stretch horizontally with chromatic blue/red refraction near the viewport edges.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "edge-carousel.css",
+        "edge-carousel.html",
+        "edge-carousel.js",
+        "edge-carousel.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "horizon-gradient",
+      "title": "Horizon Gradient",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/horizon-gradient",
+      "reference_mp4": "references/annnimate/annnimate-horizon-gradient.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/horizon-gradient/demo.html",
+      "description": "Full-bleed glowing curved planetary horizon arc that sweeps and inverts smoothly between warm daylight sections and deep midnight sky on scroll.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "horizon-gradient.css",
+        "horizon-gradient.html",
+        "horizon-gradient.js",
+        "horizon-gradient.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "mask-slider",
+      "title": "Mask Slider",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/mask-slider",
+      "reference_mp4": "references/annnimate/annnimate-mask-slider.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/mask-slider/demo.html",
+      "description": "Dark three-up photo slider where each card's rounded-rectangle mask dynamically bows into a barrel/pincushion curve proportional to slide velocity.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "mask-slider.css",
+        "mask-slider.html",
+        "mask-slider.js",
+        "mask-slider.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "orb-process",
+      "title": "Orb Process",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/orb-process",
+      "reference_mp4": "references/annnimate/annnimate-orb-process.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/orb-process/demo.html",
+      "description": "Five-step orbital process showcase with a live swirling organic marble orb, rotating ring nodes, drawing SVG progress arc, and rolling step index.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "orb-process.css",
+        "orb-process.html",
+        "orb-process.js",
+        "orb-process.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "orbit-gallery",
+      "title": "Orbit Gallery",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/orbit-gallery",
+      "reference_mp4": "references/annnimate/annnimate-orbit-gallery.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/orbit-gallery/demo.html",
+      "description": "Ten rounded-square product tiles orbiting smoothly around a centered editorial headline with pointer drag and wheel inertia.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "orbit-gallery.css",
+        "orbit-gallery.html",
+        "orbit-gallery.js",
+        "orbit-gallery.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "photo-stack-gallery",
+      "title": "Photo Stack Gallery",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/photo-stack-gallery",
+      "reference_mp4": "references/annnimate/annnimate-photo-stack-gallery.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/photo-stack-gallery/demo.html",
+      "description": "Centered stacked photo deck that expands on click into a vertical thumbnail rail, editorial copy column, and active large showcase card.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "photo-stack-gallery.css",
+        "photo-stack-gallery.html",
+        "photo-stack-gallery.js",
+        "photo-stack-gallery.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "preview-menu",
+      "title": "Preview Menu",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/preview-menu",
+      "reference_mp4": "references/annnimate/annnimate-preview-menu.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/preview-menu/demo.html",
+      "description": "Minimal hero with a top trigger that dims the page and drops a centered dark floating navigation card with a hover-synced 3-photo preview strip.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "preview-menu.css",
+        "preview-menu.html",
+        "preview-menu.js",
+        "preview-menu.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "radial-gallery",
+      "title": "Radial Gallery",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/radial-gallery",
+      "reference_mp4": "references/annnimate/annnimate-radial-gallery.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/radial-gallery/demo.html",
+      "description": "Centered editorial hero surrounded by a swirling two-wing starburst radial cloud of rounded photo cards driven by wheel/scroll inertia.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "radial-gallery.css",
+        "radial-gallery.html",
+        "radial-gallery.js",
+        "radial-gallery.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "scroll-mesh-bend",
+      "title": "Scroll Mesh Bend",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/scroll-mesh-bend",
+      "reference_mp4": "references/annnimate/annnimate-scroll-mesh-bend.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/scroll-mesh-bend/demo.html",
+      "description": "Scattered editorial product gallery rendered via WebGL/Canvas where every image mesh bends vertically in proportion to scroll velocity.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "scroll-mesh-bend.css",
+        "scroll-mesh-bend.html",
+        "scroll-mesh-bend.js",
+        "scroll-mesh-bend.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "spiral-gallery",
+      "title": "Spiral Gallery",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/spiral-gallery",
+      "reference_mp4": "references/annnimate/annnimate-spiral-gallery.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/spiral-gallery/demo.html",
+      "description": "Dark full-viewport 3D vertical DNA helix spiral of photo cards rotating smoothly in perspective with drag and wheel inertia.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "spiral-gallery.css",
+        "spiral-gallery.html",
+        "spiral-gallery.js",
+        "spiral-gallery.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "testimonial-globe",
+      "title": "Testimonial Globe",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/testimonial-globe",
+      "reference_mp4": "references/annnimate/annnimate-testimonial-globe.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/testimonial-globe/demo.html",
+      "description": "Editorial testimonial section with a 3D rotating Fibonacci sphere of photo tiles and three floating frosted quote cards.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "testimonial-globe.css",
+        "testimonial-globe.html",
+        "testimonial-globe.js",
+        "testimonial-globe.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "text-on-path",
+      "title": "Text on Path",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/text-on-path",
+      "reference_mp4": "references/annnimate/annnimate-text-on-path.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/text-on-path/demo.html",
+      "description": "Full-bleed wavy SVG path where serif typography reveals character-by-character and glides smoothly along the curve on scroll.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "text-on-path.css",
+        "text-on-path.html",
+        "text-on-path.js",
+        "text-on-path.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "timeline-steps",
+      "title": "Timeline Steps",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/timeline-steps",
+      "reference_mp4": "references/annnimate/annnimate-timeline-steps.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/timeline-steps/demo.html",
+      "description": "Sticky square photo frame with 45-degree diagonal clip-path wipes synced to scrolling milestones, expanding full-bleed on the final step.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "timeline-steps.css",
+        "timeline-steps.html",
+        "timeline-steps.js",
+        "timeline-steps.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "year-dial",
+      "title": "Year Dial",
+      "collection": "decoded-annnimate",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-annnimate/year-dial",
+      "reference_mp4": "references/annnimate/annnimate-year-dial.mp4",
+      "demo_html": "coded-designs/decoded-annnimate/year-dial/demo.html",
+      "description": "Dark rotary vertical season watch dial with radial ticks, month labels, glowing active circular badges, and synced bottom caption.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "webflow-embed.html",
+        "year-dial.css",
+        "year-dial.html",
+        "year-dial.js",
+        "year-dial.jsx"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "3d-cards-tornado",
+      "title": "3D Cards Tornado",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/3d-cards-tornado",
+      "reference_mp4": "references/osmo/osmo-3d-cards-tornado-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/3d-cards-tornado/demo.html",
+      "description": "Dark 3D helical tornado of overlapping rounded photo cards rotating continuously with perspective depth and drag/wheel control.",
+      "plugins": [],
+      "files": [
+        "3d-cards-tornado.css",
+        "3d-cards-tornado.html",
+        "3d-cards-tornado.js",
+        "3d-cards-tornado.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "3d-perspective-tiles-infinite-loop",
+      "title": "3D Perspective Tiles Infinite Loop",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/3d-perspective-tiles-infinite-loop",
+      "reference_mp4": "references/osmo/osmo-3d-perspective-tiles-infinite-loop-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/3d-perspective-tiles-infinite-loop/demo.html",
+      "description": "Dark horizontal 3D perspective carousel with bold centered keywords (ROCK, RELAX, GROW), depth-angled flanking cards, and infinite looping.",
+      "plugins": [],
+      "files": [
+        "3d-perspective-tiles-infinite-loop.css",
+        "3d-perspective-tiles-infinite-loop.html",
+        "3d-perspective-tiles-infinite-loop.js",
+        "3d-perspective-tiles-infinite-loop.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "circle-marquee-directional",
+      "title": "Circle Marquee Directional",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/circle-marquee-directional",
+      "reference_mp4": "references/osmo/osmo-circle-marquee-directional-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/circle-marquee-directional/demo.html",
+      "description": "Minimal light ring of 12 square photo tiles staggered into view and orbiting smoothly with scroll-direction reversal.",
+      "plugins": [],
+      "files": [
+        "circle-marquee-directional.css",
+        "circle-marquee-directional.html",
+        "circle-marquee-directional.js",
+        "circle-marquee-directional.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "curved-wipe-page-transition",
+      "title": "Curved Wipe Page Transition",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/curved-wipe-page-transition",
+      "reference_mp4": "references/osmo/osmo-curved-wipe-page-transition-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/curved-wipe-page-transition/demo.html",
+      "description": "Full-screen dark curved SVG curtain wipe with centered brand mark transitioning seamlessly between Page A and Page B.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "curved-wipe-page-transition.css",
+        "curved-wipe-page-transition.html",
+        "curved-wipe-page-transition.js",
+        "curved-wipe-page-transition.jsx",
+        "demo.html",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "film-grain-effect",
+      "title": "Film Grain Effect",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/film-grain-effect",
+      "reference_mp4": "references/osmo/osmo-film-grain-effect-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/film-grain-effect/demo.html",
+      "description": "Full-bleed 24fps animated procedural film grain overlay composited over a warm atmospheric gradient with bold display typography.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "film-grain-effect.css",
+        "film-grain-effect.html",
+        "film-grain-effect.js",
+        "film-grain-effect.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "folder-tabs",
+      "title": "Folder Tabs",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/folder-tabs",
+      "reference_mp4": "references/osmo/osmo-folder-tabs-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/folder-tabs/demo.html",
+      "description": "Four-tab stacked manila folder interface with distinct green palette themes, animated tab elevation, staggered copy reveal, and geometric art cards.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "folder-tabs.css",
+        "folder-tabs.html",
+        "folder-tabs.js",
+        "folder-tabs.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "glass-effect-background",
+      "title": "Glass Effect Background",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/glass-effect-background",
+      "reference_mp4": "references/osmo/osmo-glass-effect-background-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/glass-effect-background/demo.html",
+      "description": "Scrollable editorial page with a fixed frosted glass pill navbar and floating glass product preview card that dynamically refract underlying imagery and typography.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "glass-effect-background.css",
+        "glass-effect-background.html",
+        "glass-effect-background.js",
+        "glass-effect-background.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "glass-lens-zoom",
+      "title": "Glass Lens Zoom",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/glass-lens-zoom",
+      "reference_mp4": "references/osmo/osmo-glass-lens-zoom-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/glass-lens-zoom/demo.html",
+      "description": "Interactive circular optical magnifying lens that tracks the pointer across a framed landscape with spherical edge distortion and zoom.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "glass-lens-zoom.css",
+        "glass-lens-zoom.html",
+        "glass-lens-zoom.js",
+        "glass-lens-zoom.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "globe-gallery",
+      "title": "Globe Gallery",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/globe-gallery",
+      "reference_mp4": "references/osmo/osmo-globe-gallery-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/globe-gallery/demo.html",
+      "description": "Dark 3D dense spherical photo globe arranged in latitude/longitude rings with smooth auto-rotation and interactive drag-to-orbit.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "globe-gallery.css",
+        "globe-gallery.html",
+        "globe-gallery.js",
+        "globe-gallery.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "image-glitch-effect",
+      "title": "Image Glitch Effect",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/image-glitch-effect",
+      "reference_mp4": "references/osmo/osmo-image-glitch-effect-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/image-glitch-effect/demo.html",
+      "description": "Interactive pointer-triggered RGB horizontal slice and block glitch displacement canvas over a warm silhouetted portrait.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "image-glitch-effect.css",
+        "image-glitch-effect.html",
+        "image-glitch-effect.js",
+        "image-glitch-effect.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "image-sequence-on-scroll",
+      "title": "Image Sequence on Scroll",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/image-sequence-on-scroll",
+      "reference_mp4": "references/osmo/osmo-image-sequence-on-scroll-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/image-sequence-on-scroll/demo.html",
+      "description": "Sticky full-bleed canvas scrubbing smoothly through a high-frame-count mountain mist flyover sequence synced to scroll with floating narrative captions.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "image-sequence-on-scroll.css",
+        "image-sequence-on-scroll.html",
+        "image-sequence-on-scroll.js",
+        "image-sequence-on-scroll.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "infinite-dome-grid",
+      "title": "Infinite Dome Grid",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/infinite-dome-grid",
+      "reference_mp4": "references/osmo/osmo-infinite-dome-grid-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/infinite-dome-grid/demo.html",
+      "description": "Curved 3D fish-eye dome of infinitely pannable dark portfolio tiles that expand into a split-view detail modal on click.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "infinite-dome-grid.css",
+        "infinite-dome-grid.html",
+        "infinite-dome-grid.js",
+        "infinite-dome-grid.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "liquid-glass-carousel",
+      "title": "Liquid Glass Carousel",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/liquid-glass-carousel",
+      "reference_mp4": "references/osmo/osmo-liquid-glass-carousel-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/liquid-glass-carousel/demo.html",
+      "description": "Warm sand horizontal carousel with concave fisheye edge curvature and subtle chromatic edge refraction, paired with title header and pill counter.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "liquid-glass-carousel.css",
+        "liquid-glass-carousel.html",
+        "liquid-glass-carousel.js",
+        "liquid-glass-carousel.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "logo-stack-loader",
+      "title": "Logo Stack Loader",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/logo-stack-loader",
+      "reference_mp4": "references/osmo/osmo-logo-stack-loader-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/logo-stack-loader/demo.html",
+      "description": "Dark preloader with staggered 3D-echoing brand logo layers, bottom progress bar, and crisp upward curtain reveal onto a light canvas with a centered asterisk.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "logo-stack-loader.css",
+        "logo-stack-loader.html",
+        "logo-stack-loader.js",
+        "logo-stack-loader.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "multi-step-form-receipt",
+      "title": "Multi-Step Form Receipt",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/multi-step-form-receipt",
+      "reference_mp4": "references/osmo/osmo-multi-step-form-receipt-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/multi-step-form-receipt/demo.html",
+      "description": "Interactive 6-step agency inquiry form with pill selections, keyboard shortcuts, smooth step crossfades, and a live-updating serrated paper receipt with barcode.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "multi-step-form-receipt.css",
+        "multi-step-form-receipt.html",
+        "multi-step-form-receipt.js",
+        "multi-step-form-receipt.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "number-odometer",
+      "title": "Number Odometer",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/number-odometer",
+      "reference_mp4": "references/osmo/osmo-number-odometer-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/number-odometer/demo.html",
+      "description": "Dark centered rolling vertical digit-strip odometer animating smoothly between \u20ac0 and \u20ac248.750 with staggered per-column momentum.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "number-odometer.css",
+        "number-odometer.html",
+        "number-odometer.js",
+        "number-odometer.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "parallax-image-layers",
+      "title": "Parallax Image Layers",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/parallax-image-layers",
+      "reference_mp4": "references/osmo/osmo-parallax-image-layers-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/parallax-image-layers/demo.html",
+      "description": "Full-bleed multi-depth mountain hero where sky, snow peak, display headline, and foreground silhouette separate at distinct scroll speeds.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "parallax-image-layers.css",
+        "parallax-image-layers.html",
+        "parallax-image-layers.js",
+        "parallax-image-layers.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "parallax-image-slider-smooothy",
+      "title": "Parallax Image Slider",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/parallax-image-slider-smooothy",
+      "reference_mp4": "references/osmo/osmo-parallax-image-slider-smooothy-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/parallax-image-slider-smooothy/demo.html",
+      "description": "Smooth infinite horizontal drag/wheel slider with inner image counter-parallax as each frame glides across the viewport.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "parallax-image-slider-smooothy.css",
+        "parallax-image-slider-smooothy.html",
+        "parallax-image-slider-smooothy.js",
+        "parallax-image-slider-smooothy.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "pixelated-scroll-transition",
+      "title": "Pixelated Scroll Transition",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/pixelated-scroll-transition",
+      "reference_mp4": "references/osmo/osmo-pixelated-scroll-transition-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/pixelated-scroll-transition/demo.html",
+      "description": "Scroll-scrubbed pixelated block mosaic curtain that covers and reveals full-bleed sections with randomized tile thresholds.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "pixelated-scroll-transition.css",
+        "pixelated-scroll-transition.html",
+        "pixelated-scroll-transition.js",
+        "pixelated-scroll-transition.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "radial-cards-marquee-css",
+      "title": "Radial Cards Marquee",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/radial-cards-marquee-css",
+      "reference_mp4": "references/osmo/osmo-radial-cards-marquee-css-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/radial-cards-marquee-css/demo.html",
+      "description": "Infinite circular Ferris-wheel marquee of tilted dark showcase cards sweeping along the bottom arc beneath a bold headline.",
+      "plugins": [],
+      "files": [
+        "demo.html",
+        "radial-cards-marquee-css.css",
+        "radial-cards-marquee-css.html",
+        "radial-cards-marquee-css.js",
+        "radial-cards-marquee-css.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "scaling-media-on-scroll-sticky",
+      "title": "Scaling Media on Scroll Sticky",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/scaling-media-on-scroll-sticky",
+      "reference_mp4": "references/osmo/osmo-scaling-media-on-scroll-sticky-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/scaling-media-on-scroll-sticky/demo.html",
+      "description": "Sticky centered headline while scattered media tiles emerge from distant blur/scale, pass sharply through mid-plane, and fly past the viewer on scroll.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "scaling-media-on-scroll-sticky.css",
+        "scaling-media-on-scroll-sticky.html",
+        "scaling-media-on-scroll-sticky.js",
+        "scaling-media-on-scroll-sticky.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "spatial-cards-slider-gsap",
+      "title": "Spatial Cards Slider",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/spatial-cards-slider-gsap",
+      "reference_mp4": "references/osmo/osmo-spatial-cards-slider-gsap-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/spatial-cards-slider-gsap/demo.html",
+      "description": "Warm brown 3D spatial card slider with tilted outer cards, Prev/Next pill controls, and active dot pagination.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "spatial-cards-slider-gsap.css",
+        "spatial-cards-slider-gsap.html",
+        "spatial-cards-slider-gsap.js",
+        "spatial-cards-slider-gsap.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "stacking-sticky-cards-bounce",
+      "title": "Stacking Sticky Cards Bounce",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/stacking-sticky-cards-bounce",
+      "reference_mp4": "references/osmo/osmo-stacking-sticky-cards-bounce-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/stacking-sticky-cards-bounce/demo.html",
+      "description": "Warm sand three-card vertical stack that fans, tilts, and bounce-stacks on scroll with springy rotation and scale.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "stacking-sticky-cards-bounce.css",
+        "stacking-sticky-cards-bounce.html",
+        "stacking-sticky-cards-bounce.js",
+        "stacking-sticky-cards-bounce.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "sticky-steps-basic",
+      "title": "Sticky Steps Basic",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/sticky-steps-basic",
+      "reference_mp4": "references/osmo/osmo-sticky-steps-basic-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/sticky-steps-basic/demo.html",
+      "description": "Clean two-column scroll showcase pairing fading left feature steps with a sticky right oval-masked architectural photo crossfade.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "sticky-steps-basic.css",
+        "sticky-steps-basic.html",
+        "sticky-steps-basic.js",
+        "sticky-steps-basic.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "wavy-accordion",
+      "title": "Wavy Accordion",
+      "collection": "decoded-osmo",
+      "source_type": "decoded-from-mp4",
+      "code_dir": "coded-designs/decoded-osmo/wavy-accordion",
+      "reference_mp4": "references/osmo/osmo-wavy-accordion-1440x900.mp4",
+      "demo_html": "coded-designs/decoded-osmo/wavy-accordion/demo.html",
+      "description": "Dark horizontal 5-panel image accordion where expanding a panel bows the dividing vertical edges into smooth concave/convex curves.",
+      "plugins": [
+        "CustomEase"
+      ],
+      "files": [
+        "demo.html",
+        "wavy-accordion.css",
+        "wavy-accordion.html",
+        "wavy-accordion.js",
+        "wavy-accordion.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "deepfrost-hero",
+      "title": "Deepfrost Fjord House Tour",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/deepfrost-hero",
+      "reference_mp4": "references/scout/deepfrost-hero-720.mp4",
+      "demo_html": "coded-designs/decoded-scout/deepfrost-hero/demo.html",
+      "description": "48-frame sticky-scroll Nordic fjord cabin tour flying from snowy exterior into interactive lounge and kitchen room cards.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "deepfrost-hero.css",
+        "deepfrost-hero.html",
+        "deepfrost-hero.js",
+        "deepfrost-hero.jsx",
+        "demo.html",
+        "frames-data.js",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "emberleaf-scroll",
+      "title": "Emberleaf Botanical Scroll",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/emberleaf-scroll",
+      "reference_mp4": "references/scout/emberleaf-scroll-720.mp4",
+      "demo_html": "coded-designs/decoded-scout/emberleaf-scroll/demo.html",
+      "description": "48-frame sticky-scroll botanical-to-perfume parallax showcase distilling autumn ingredients into glazed ceramic vessels.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "emberleaf-scroll.css",
+        "emberleaf-scroll.html",
+        "emberleaf-scroll.js",
+        "emberleaf-scroll.jsx",
+        "frames-data.js",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "axis-game-controller",
+      "title": "Axis / 02 Hardware Teardown",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/axis-game-controller",
+      "reference_mp4": "references/scout/game-controller.mp4",
+      "demo_html": "coded-designs/decoded-scout/axis-game-controller/demo.html",
+      "description": "54-frame sticky-scroll 3D exploded controller teardown with interactive chapter jumps and assemble/disassemble toggle.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "axis-game-controller.css",
+        "axis-game-controller.html",
+        "axis-game-controller.js",
+        "axis-game-controller.jsx",
+        "demo.html",
+        "frames-data.js",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "hadal-deep-sea-compute",
+      "title": "Hadal Deep-Sea Compute",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/hadal-deep-sea-compute",
+      "reference_mp4": "references/scout/hadal-scroll-detail.mp4",
+      "demo_html": "coded-designs/decoded-scout/hadal-deep-sea-compute/demo.html",
+      "description": "56-frame sticky-scroll deep-sea GPU cluster narrative transitioning into a live H100/B200 capacity rebalance calculator.",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "files": [
+        "demo.html",
+        "frames-data.js",
+        "hadal-deep-sea-compute.css",
+        "hadal-deep-sea-compute.html",
+        "hadal-deep-sea-compute.js",
+        "hadal-deep-sea-compute.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "tharsis-mars-window",
+      "title": "Tharsis Orbital Mars Window",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/tharsis-mars-window",
+      "reference_mp4": "references/scout/detail-v1 (1).mp4",
+      "demo_html": "coded-designs/decoded-scout/tharsis-mars-window/demo.html",
+      "description": "Panoramic brushed-metal spacecraft viewport framing a drifting orbital Mars horizon with live ticking telemetry.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "tharsis-mars-window.css",
+        "tharsis-mars-window.html",
+        "tharsis-mars-window.js",
+        "tharsis-mars-window.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "sakura-ronin-intro",
+      "title": "Sakura Ronin Cinematic Hero",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/sakura-ronin-intro",
+      "reference_mp4": "references/scout/detail-v1.mp4",
+      "demo_html": "coded-designs/decoded-scout/sakura-ronin-intro/demo.html",
+      "description": "3-act ink-to-full-color samurai reveal with retracting cinema letterbox bars, calligraphy lockup, and wind-driven sakura petals.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "sakura-ronin-intro.css",
+        "sakura-ronin-intro.html",
+        "sakura-ronin-intro.js",
+        "sakura-ronin-intro.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "emberline-analytics-hero",
+      "title": "Emberline Forge Analytics Hero",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/emberline-analytics-hero",
+      "reference_mp4": "references/scout/detail-v2.mp4",
+      "demo_html": "coded-designs/decoded-scout/emberline-analytics-hero/demo.html",
+      "description": "Live molten plasma forge ring swirling behind an interactive dark SaaS revenue analytics dashboard.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "emberline-analytics-hero.css",
+        "emberline-analytics-hero.html",
+        "emberline-analytics-hero.js",
+        "emberline-analytics-hero.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "distill-ai-comparison",
+      "title": "Distill Laser Token Scanner",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/distill-ai-comparison",
+      "reference_mp4": "references/scout/distill-comparison-720.mp4",
+      "demo_html": "coded-designs/decoded-scout/distill-ai-comparison/demo.html",
+      "description": "Horizontal scrolling marketing cards clipped live by a fiery-orange laser beam with particle sparks into clean HTML tokens.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "distill-ai-comparison.css",
+        "distill-ai-comparison.html",
+        "distill-ai-comparison.js",
+        "distill-ai-comparison.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "obelisk-studio-hero",
+      "title": "Obelisk Studio Monolith Hero",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/obelisk-studio-hero",
+      "reference_mp4": "references/scout/feature.mp4",
+      "demo_html": "coded-designs/decoded-scout/obelisk-studio-hero/demo.html",
+      "description": "Full-bleed expanding misty twilight obsidian monolith hero with interactive discipline switcher and frosted preview card.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "obelisk-studio-hero.css",
+        "obelisk-studio-hero.html",
+        "obelisk-studio-hero.js",
+        "obelisk-studio-hero.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "folio-books-hero",
+      "title": "Folio 3D Cascading Books Hero",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/folio-books-hero",
+      "reference_mp4": "references/scout/folio-books-hero-720.mp4",
+      "demo_html": "coded-designs/decoded-scout/folio-books-hero/demo.html",
+      "description": "Monumental serif wordmark behind a 3D diagonal perspective cascade of hardcover books that lift smoothly on hover.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "folio-books-hero.css",
+        "folio-books-hero.html",
+        "folio-books-hero.js",
+        "folio-books-hero.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "folio-room-library",
+      "title": "Folio Room Interactive Library",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/folio-room-library",
+      "reference_mp4": "references/scout/folio-room-library-720.mp4",
+      "demo_html": "coded-designs/decoded-scout/folio-room-library/demo.html",
+      "description": "Warm editorial radial book wheel with live morphing inline mini-book, 3D hinged cover reveal modal, and Disk/Grid toggle.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "folio-room-library.css",
+        "folio-room-library.html",
+        "folio-room-library.js",
+        "folio-room-library.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    },
+    {
+      "slug": "fruit-club-hoodies",
+      "title": "Fruit Club Color-Flood Store",
+      "collection": "decoded-scout",
+      "source_type": "decoded-from-mp4-scout",
+      "code_dir": "coded-designs/decoded-scout/fruit-club-hoodies",
+      "reference_mp4": "references/scout/fruit-club-hoodies-720.mp4",
+      "demo_html": "coded-designs/decoded-scout/fruit-club-hoodies/demo.html",
+      "description": "4-column color-flood e-commerce hoodie showcase expanding full-bleed on click with size picker and live bag counter.",
+      "plugins": [
+        "gsap"
+      ],
+      "files": [
+        "demo.html",
+        "fruit-club-hoodies.css",
+        "fruit-club-hoodies.html",
+        "fruit-club-hoodies.js",
+        "fruit-club-hoodies.jsx",
+        "webflow-embed.html"
+      ],
+      "audit_status": "verified-chromium-cdp-0-errors"
+    }
+  ],
+  "total_designs": 85
+}
